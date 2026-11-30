@@ -2,7 +2,7 @@
 Contributors: woobewoo
 Tags: currency switcher, multi currency, currency converter, currency, woocommerce
 Tested up to: 7.1
-Stable tag: 2.4.1
+Stable tag: 2.4.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -151,7 +151,7 @@ Please report security bugs found in the source code of the plugin through the [
 
 == Changelog ==
 
-= 2.4.2 - 27/11/2026 =
+= 2.4.2 - 30/11/2026 =
 * Fix - Fixed the default widget layouts for the Currency Switcher and Currency Converter.
 * Fix - Fixed checkbox values not saving correctly in widget settings.
 * Fix - Fixed the Currency Switcher being displayed in the admin widget area.
