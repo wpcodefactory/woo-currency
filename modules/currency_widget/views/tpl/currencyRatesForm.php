@@ -5,20 +5,24 @@
  * @version 2.4.2
  *
  * @author woobewoo
+ *
+ * @package WooBeWoo\WC_Currency_Switcher\Modules
  */
 
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 defined( 'ABSPATH' ) || exit;
 
-	$showFlags = false;
-	if (!empty(frameWcu::_()->getModule('flags'))) {
-		$showFlags = true;
-	}
-	$proFlagsDisabled = !$showFlags ? 'disabled' : '' ;
-	$proFlagsSup =  !$showFlags ? '<sup>PRO</sup>' : '' ;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
+$showFlags = false;
+if ( ! empty( frameWcu::_()->getModule( 'flags' ) ) ) {
+	$showFlags = true;
+}
+$proFlagsDisabled = ! $showFlags ? 'disabled' : '';
+$proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
+
 ?>
 <div class="wcuWidgetRow">
-	<label for="<?php echo esc_attr( $this->widget->get_field_id('title') ); ?>"><?php esc_html_e('Title', 'woo-currency') ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title', 'woo-currency' ); ?></label>
 	<?php
 	htmlWcu::echo_escaped_html(
 		htmlWcu::input(
@@ -33,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
 	?>
 </div>
 <div class="wcuWidgetRow">
-	<label for="<?php echo esc_attr( $this->widget->get_field_id('width') ); ?>"><?php esc_html_e('Width', 'woo-currency') ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'width' ) ); ?>"><?php esc_html_e( 'Width', 'woo-currency' ); ?></label>
 	<?php
 	htmlWcu::echo_escaped_html(
 		htmlWcu::input(
@@ -46,10 +50,10 @@ defined( 'ABSPATH' ) || exit;
 		)
 	);
 	?>
-	<br /><i><?php esc_html_e('for example: 200px, 100%, auto', 'woo-currency')?></i>
+	<br /><i><?php esc_html_e( 'for example: 200px, 100%, auto', 'woo-currency' ); ?></i>
 </div>
 <div class="wcuWidgetRow">
-	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'currency_display' ) ); ?>"><?php esc_html_e('Currency Dropdown Options Text', 'woo-currency') ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'currency_display' ) ); ?>"><?php esc_html_e( 'Currency Dropdown Options Text', 'woo-currency' ); ?></label>
 	<?php
 	htmlWcu::echo_escaped_html(
 		htmlWcu::selectbox(
@@ -65,7 +69,7 @@ defined( 'ABSPATH' ) || exit;
 		)
 	);
 	?>
-	<br /><i><?php esc_html_e("set the currency's display name for currencies dropdown list", 'woo-currency')?></i>
+	<br /><i><?php esc_html_e( "set the currency's display name for currencies dropdown list", 'woo-currency' ); ?></i>
 </div>
 <div class="wcuWidgetRow" style="margin-bottom:0;">
 	<?php
@@ -73,14 +77,14 @@ defined( 'ABSPATH' ) || exit;
 		htmlWcu::checkbox(
 			$this->widget->get_field_name( 'show_flag_dropdown' ),
 			array(
-				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ) . "' " . $proFlagsDisabled . " ",
+				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ) . "' " . $proFlagsDisabled . ' ',
 				'value'   => '1',
 				'checked' => ( $showFlags && isset( $this->data['show_flag_dropdown'] ) ) ? 'checked' : '',
 			)
 		)
 	);
 	?>
-	<label for="<?php echo esc_attr( $this->widget->get_field_id('show_flag_dropdown') ); ?>"><?php esc_html_e('show flag in dropdown', 'woo-currency') ?> <?php echo wp_kses_post( $proFlagsSup ); ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ); ?>"><?php esc_html_e( 'show flag in dropdown', 'woo-currency' ); ?> <?php echo wp_kses_post( $proFlagsSup ); ?></label>
 </div>
 <div class="wcuWidgetRow">
 	<?php
@@ -88,18 +92,19 @@ defined( 'ABSPATH' ) || exit;
 		htmlWcu::checkbox(
 			$this->widget->get_field_name( 'show_flag_currency_list' ),
 			array(
-				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_currency_list' ) ) . "' " . $proFlagsDisabled . " ",
+				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_currency_list' ) ) . "' " . $proFlagsDisabled . ' ',
 				'value'   => '1',
 				'checked' => ( $showFlags && isset( $this->data['show_flag_currency_list'] ) ) ? 'checked' : '',
 			)
 		)
 	);
 	?>
-	<label for="<?php echo esc_attr( $this->widget->get_field_id('show_flag_currency_list') ); ?>"><?php esc_html_e('show flags in currency list', 'woo-currency') ?> <?php echo wp_kses_post( $proFlagsSup ); ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_flag_currency_list' ) ); ?>"><?php esc_html_e( 'show flags in currency list', 'woo-currency' ); ?> <?php echo wp_kses_post( $proFlagsSup ); ?></label>
 </div>
 <div class="wcwuWidgetRow">
-	<label for="<?php echo esc_attr( $this->widget->get_field_id('exclude') ); ?>"><?php esc_html_e('Excluded currencies', 'woo-currency') ?></label><br>
-	<?php htmlWcu::echo_escaped_html(
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'exclude' ) ); ?>"><?php esc_html_e( 'Excluded currencies', 'woo-currency' ); ?></label><br>
+	<?php
+	htmlWcu::echo_escaped_html(
 		htmlWcu::selectlist(
 			$this->widget->get_field_name( 'exclude' ),
 			array(
@@ -111,11 +116,11 @@ defined( 'ABSPATH' ) || exit;
 	);
 	?>
 	<br />
-	<i><?php esc_html_e("The selected currency will not be displayed in the list of switches. Press CTRL + CLICK to toggle select.", 'woo-currency')?></i>
+	<i><?php esc_html_e( 'The selected currency will not be displayed in the list of switches. Press CTRL + CLICK to toggle select.', 'woo-currency' ); ?></i>
 </div>
 <br />
 <div class="wcuWidgetRow">
-	<label for="<?php echo esc_attr( $this->widget->get_field_id('show_on') ); ?>"><?php esc_html_e('Show on', 'woo-currency') ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_on' ) ); ?>"><?php esc_html_e( 'Show on', 'woo-currency' ); ?></label>
 	<?php
 	htmlWcu::echo_escaped_html(
 		htmlWcu::selectbox(
@@ -146,7 +151,7 @@ defined( 'ABSPATH' ) || exit;
 		)
 	);
 	?>
-	<label for="<?php echo esc_attr( $this->widget->get_field_id('show_on_widths') ); ?>" style="display: inline-block; float: left; margin-top: 6px;"><?php esc_html_e('Show on screen widths', 'woo-currency') ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_on_widths' ) ); ?>" style="display: inline-block; float: left; margin-top: 6px;"><?php esc_html_e( 'Show on screen widths', 'woo-currency' ); ?></label>
 	<?php
 	htmlWcu::echo_escaped_html(
 		htmlWcu::selectbox(
@@ -162,7 +167,7 @@ defined( 'ABSPATH' ) || exit;
 		)
 	);
 	?>
-	<span style="float:left; margin:0px 4px; margin-top:6px;"><?php esc_html_e('than', 'woo-currency')?></span>
+	<span style="float:left; margin:0px 4px; margin-top:6px;"><?php esc_html_e( 'than', 'woo-currency' ); ?></span>
 	<?php
 	htmlWcu::echo_escaped_html(
 		htmlWcu::input(
@@ -175,7 +180,7 @@ defined( 'ABSPATH' ) || exit;
 		)
 	);
 	?>
-	<span style="margin-left:3px; margin-top:6px; float:left"><?php esc_html_e('px', 'woo-currency')?></span>
+	<span style="margin-left:3px; margin-top:6px; float:left"><?php esc_html_e( 'px', 'woo-currency' ); ?></span>
 </div>
 <?php
 // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound

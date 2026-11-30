@@ -6,7 +6,7 @@
  *
  * @author woobewoo
  *
- * @package WooBeWoo\WC_Currency_Switcher\Modules\Templates
+ * @package WooBeWoo\WC_Currency_Switcher\Modules
  */
 
 defined( 'ABSPATH' ) || exit;

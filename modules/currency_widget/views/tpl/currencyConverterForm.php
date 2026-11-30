@@ -5,53 +5,55 @@
  * @version 2.4.2
  *
  * @author woobewoo
+ *
+ * @package WooBeWoo\WC_Currency_Switcher\Modules
  */
 
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 ?>
-	<script type="text/javascript">
-        g_wcuCurrencyConverterBtnBgColorTimeoutSet = false;
-        g_wcuCurrencyConverterBtnBgColorLast = '';
-        g_wcuCurrencyConverterBtnTxtColorTimeoutSet = false;
-        g_wcuCurrencyConverterBtnTxtColorLast = '';
-        g_wcuCurrencyConverterBtnBgColorHTimeoutSet = false;
-        g_wcuCurrencyConverterBtnBgColorHLast = '';
+<script type="text/javascript">
+	g_wcuCurrencyConverterBtnBgColorTimeoutSet = false;
+	g_wcuCurrencyConverterBtnBgColorLast = '';
+	g_wcuCurrencyConverterBtnTxtColorTimeoutSet = false;
+	g_wcuCurrencyConverterBtnTxtColorLast = '';
+	g_wcuCurrencyConverterBtnBgColorHTimeoutSet = false;
+	g_wcuCurrencyConverterBtnBgColorHLast = '';
 
-        function wpColorPicker_widget_wcucurrencyconverterwidget3btn_bg_color_change( event, ui )
-        {
-            g_wcuCurrencyConverterBtnBgColorLast = ui.color.toString();
-            if ( !g_wcuCurrencyConverterBtnBgColorTimeoutSet ) {
-                setTimeout( function () {
-                    jQuery( event.target ).parents( 'form:first' ).trigger( 'change' );
-                }, 500 );
-                g_wcuCurrencyConverterBtnBgColorTimeoutSet = true;
-            }
-        }
+	function wpColorPicker_widget_wcucurrencyconverterwidget3btn_bg_color_change( event, ui )
+	{
+		g_wcuCurrencyConverterBtnBgColorLast = ui.color.toString();
+		if ( !g_wcuCurrencyConverterBtnBgColorTimeoutSet ) {
+			setTimeout( function () {
+				jQuery( event.target ).parents( 'form:first' ).trigger( 'change' );
+			}, 500 );
+			g_wcuCurrencyConverterBtnBgColorTimeoutSet = true;
+		}
+	}
 
-        function wpColorPicker_widget_wcucurrencyconverterwidget3btn_txt_color_change( event, ui )
-        {
-            g_wcuCurrencyConverterBtnTxtColorLast = ui.color.toString();
-            if ( !g_wcuCurrencyConverterBtnTxtColorTimeoutSet ) {
-                setTimeout( function () {
-                    jQuery( event.target ).parents( 'form:first' ).trigger( 'change' );
-                }, 500 );
-                g_wcuCurrencyConverterBtnTxtColorTimeoutSet = true;
-            }
-        }
+	function wpColorPicker_widget_wcucurrencyconverterwidget3btn_txt_color_change( event, ui )
+	{
+		g_wcuCurrencyConverterBtnTxtColorLast = ui.color.toString();
+		if ( !g_wcuCurrencyConverterBtnTxtColorTimeoutSet ) {
+			setTimeout( function () {
+				jQuery( event.target ).parents( 'form:first' ).trigger( 'change' );
+			}, 500 );
+			g_wcuCurrencyConverterBtnTxtColorTimeoutSet = true;
+		}
+	}
 
-        function wpColorPicker_widget_wcucurrencyconverterwidget3btn_bg_color_h_change( event, ui )
-        {
-            g_wcuCurrencyConverterBtnBgColorHLast = ui.color.toString();
-            if ( !g_wcuCurrencyConverterBtnBgColorHTimeoutSet ) {
-                setTimeout( function () {
-                    jQuery( event.target ).parents( 'form:first' ).trigger( 'change' );
-                }, 500 );
-                g_wcuCurrencyConverterBtnBgColorHTimeoutSet = true;
-            }
-        }
-	</script>
+	function wpColorPicker_widget_wcucurrencyconverterwidget3btn_bg_color_h_change( event, ui )
+	{
+		g_wcuCurrencyConverterBtnBgColorHLast = ui.color.toString();
+		if ( !g_wcuCurrencyConverterBtnBgColorHTimeoutSet ) {
+			setTimeout( function () {
+				jQuery( event.target ).parents( 'form:first' ).trigger( 'change' );
+			}, 500 );
+			g_wcuCurrencyConverterBtnBgColorHTimeoutSet = true;
+		}
+	}
+</script>
 <?php
 $showFlags = false;
 if ( ! empty( frameWcu::_()->getModule( 'flags' ) ) ) {
@@ -62,7 +64,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 ?>
 	<div class="wcuWidgetRow" style="margin-top:20px;">
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'title' ) ); ?>">
-			<?php esc_html_e( 'Title', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Title', 'woo-currency' ); ?>
 		</label>
 		<?php
 		htmlWcu::echo_escaped_html(
@@ -79,9 +81,10 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 	</div>
 	<div class="wcuWidgetRow">
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'width' ) ); ?>">
-			<?php esc_html_e( 'Width', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Width', 'woo-currency' ); ?>
 		</label>
-		<?php htmlWcu::echo_escaped_html(
+		<?php
+		htmlWcu::echo_escaped_html(
 			htmlWcu::input(
 				$this->widget->get_field_name( 'width' ),
 				array(
@@ -92,11 +95,11 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			)
 		);
 		?>
-		<br/><i><?php esc_html_e( 'for example: 200px, 100%, auto', 'woo-currency' ) ?></i>
+		<br/><i><?php esc_html_e( 'for example: 200px, 100%, auto', 'woo-currency' ); ?></i>
 	</div>
 	<div class="wcuWidgetRow">
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'currency_display' ) ); ?>">
-			<?php esc_html_e( 'Currency Dropdown Options Text', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Currency Dropdown Options Text', 'woo-currency' ); ?>
 		</label>
 		<?php
 		htmlWcu::echo_escaped_html(
@@ -113,7 +116,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			)
 		);
 		?>
-		<br/><i><?php esc_html_e( "set the currency's display name for currencies dropdown list", 'woo-currency' ) ?></i>
+		<br/><i><?php esc_html_e( "set the currency's display name for currencies dropdown list", 'woo-currency' ); ?></i>
 	</div>
 	<div class="wcuWidgetRow" style="margin-bottom:0px;">
 		<?php
@@ -121,7 +124,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			htmlWcu::checkbox(
 				$this->widget->get_field_name( 'show_flag_dropdown' ),
 				array(
-					'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ) . "' " . $proFlagsDisabled . " ",
+					'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ) . "' " . $proFlagsDisabled . ' ',
 					'value'   => '1',
 					'checked' => ( $showFlags && isset( $this->data['show_flag_dropdown'] ) ) ? 'checked' : '',
 				)
@@ -129,12 +132,12 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 		);
 		?>
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ); ?>">
-			<?php esc_html_e( 'show flag in dropdown', 'woo-currency' ) ?><?php echo wp_kses_post( $proFlagsSup ); ?>
+			<?php esc_html_e( 'show flag in dropdown', 'woo-currency' ); ?><?php echo wp_kses_post( $proFlagsSup ); ?>
 		</label>
 	</div>
 	<div class="wcwuWidgetRow">
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'exclude' ) ); ?>">
-			<?php esc_html_e( 'Excluded currencies', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Excluded currencies', 'woo-currency' ); ?>
 		</label><br>
 		<?php
 		htmlWcu::echo_escaped_html(
@@ -149,7 +152,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 		);
 		?>
 		<br/>
-		<i><?php esc_html_e( "The selected currency will not be displayed in the list of switches. Press CTRL + CLICK to toggle select.", 'woo-currency' ) ?></i>
+		<i><?php esc_html_e( 'The selected currency will not be displayed in the list of switches. Press CTRL + CLICK to toggle select.', 'woo-currency' ); ?></i>
 	</div>
 	<br/>
 	<div class="wcuWidgetRow">
@@ -157,9 +160,10 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			style="margin-bottom:10px;"
 			for="<?php echo esc_attr( $this->widget->get_field_id( 'layout' ) ); ?>"
 		>
-			<?php esc_html_e( 'Layout', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Layout', 'woo-currency' ); ?>
 		</label>
-		<?php htmlWcu::echo_escaped_html(
+		<?php
+		htmlWcu::echo_escaped_html(
 			htmlWcu::radiobutton(
 				$this->widget->get_field_name( 'layout' ),
 				array(
@@ -171,7 +175,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			)
 		);
 		?>
-		<span><?php esc_html_e( "Vertical", 'woo-currency' ) ?></span>
+		<span><?php esc_html_e( 'Vertical', 'woo-currency' ); ?></span>
 		<?php
 		htmlWcu::echo_escaped_html(
 			htmlWcu::radiobutton(
@@ -185,11 +189,11 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			)
 		);
 		?>
-		<span><?php esc_html_e( "Horizontal", 'woo-currency' ) ?><?php echo wp_kses_post( $proFlagsSup ); ?></span>
+		<span><?php esc_html_e( 'Horizontal', 'woo-currency' ); ?><?php echo wp_kses_post( $proFlagsSup ); ?></span>
 	</div>
 	<div class="wcuWidgetRow">
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'btn_txt_color' ) ); ?>">
-			<?php esc_html_e( 'Convert Button Text Color', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Convert Button Text Color', 'woo-currency' ); ?>
 		</label>
 		<?php
 		htmlWcu::echo_escaped_html(
@@ -205,7 +209,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 	</div>
 	<div class="wcuWidgetRow">
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'btn_bg_color' ) ); ?>">
-			<?php esc_html_e( 'Convert Button Background Color', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Convert Button Background Color', 'woo-currency' ); ?>
 		</label>
 		<?php
 		htmlWcu::echo_escaped_html(
@@ -221,7 +225,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 	</div>
 	<div class="wcuWidgetRow">
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'btn_bg_color_h' ) ); ?>">
-			<?php esc_html_e( 'Convert Button Background Hover Color', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Convert Button Background Hover Color', 'woo-currency' ); ?>
 		</label>
 		<?php
 		htmlWcu::echo_escaped_html(
@@ -237,7 +241,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 	</div>
 	<div class="wcuWidgetRow">
 		<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_on' ) ); ?>">
-			<?php esc_html_e( 'Show on', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Show on', 'woo-currency' ); ?>
 		</label>
 		<?php
 		htmlWcu::echo_escaped_html(
@@ -257,7 +261,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 		?>
 	</div>
 	<div class="wcuWidgetRow">
-		<?php htmlWcu::echo_escaped_html(
+		<?php
+		htmlWcu::echo_escaped_html(
 			htmlWcu::checkbox(
 				$this->widget->get_field_name( 'show_on_widths' ),
 				array(
@@ -272,24 +277,24 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			for="<?php echo esc_attr( $this->widget->get_field_id( 'show_on_widths' ) ); ?>"
 			style="display: inline-block; float: left; margin-top: 6px;"
 		>
-			<?php esc_html_e( 'Show on screen widths', 'woo-currency' ) ?>
+			<?php esc_html_e( 'Show on screen widths', 'woo-currency' ); ?>
 		</label>
 		<?php
 		htmlWcu::echo_escaped_html(
-			 htmlWcu::selectbox(
-				 $this->widget->get_field_name( 'show_on_screen_compare' ),
-				 array(
-			'value'   => isset( $this->data['show_on_screen_compare'] ) ? esc_attr( $this->data['show_on_screen_compare'] ) : 'name',
-			'options' => array(
-				'less' => esc_html__( 'less', 'woo-currency' ),
-				'more' => esc_html__( 'more', 'woo-currency' ),
-			),
-			'attrs'   => 'id="' . esc_attr( $this->widget->get_field_id( 'show_on_screen_compare' ) ) . '" style="display: inline-block; float: left; width: 60px; margin-left:3px;"',
-		)
-			 )
+			htmlWcu::selectbox(
+				$this->widget->get_field_name( 'show_on_screen_compare' ),
+				array(
+					'value'   => isset( $this->data['show_on_screen_compare'] ) ? esc_attr( $this->data['show_on_screen_compare'] ) : 'name',
+					'options' => array(
+						'less' => esc_html__( 'less', 'woo-currency' ),
+						'more' => esc_html__( 'more', 'woo-currency' ),
+					),
+					'attrs'   => 'id="' . esc_attr( $this->widget->get_field_id( 'show_on_screen_compare' ) ) . '" style="display: inline-block; float: left; width: 60px; margin-left:3px;"',
+				)
+			)
 		);
 		?>
-		<span style="float:left; margin:0px 4px; margin-top:6px;"><?php esc_html_e( 'than', 'woo-currency' ) ?></span>
+		<span style="float:left; margin:0px 4px; margin-top:6px;"><?php esc_html_e( 'than', 'woo-currency' ); ?></span>
 		<?php
 		htmlWcu::echo_escaped_html(
 			htmlWcu::input(
@@ -302,7 +307,7 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			)
 		);
 		?>
-		<span style="margin-left:3px; margin-top:6px; float:left"><?php esc_html_e( 'px', 'woo-currency' ) ?></span>
+		<span style="margin-left:3px; margin-top:6px; float:left"><?php esc_html_e( 'px', 'woo-currency' ); ?></span>
 	</div>
 <?php
 // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
