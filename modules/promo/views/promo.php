@@ -138,13 +138,4 @@ class promoViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions
 		return uriWcu::_(array('baseUrl' => $link, 'from' => 'welcome-page', 'pl' => WCU_CODE));
 	}
 
-	/**
-	 * getTourHtml.
-	 */
-	public function getTourHtml() {
-		$this->assign('contactFormLink', $this->getModule()->getContactLink());
-		$this->assign('finishSiteLink', $this->getModule()->generateMainLink('utm_source=plugin&utm_medium=final_step_b_step&utm_campaign=woocurrency'));
-		return parent::getContent('adminTour');
-	}
-
 }

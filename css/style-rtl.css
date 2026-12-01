@@ -1,7 +1,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Style-RTL CSS
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -16,10 +16,6 @@
 
 #woobewoo-breadcrumbs {
 	left: 0;
-}
-
-.woobewoo-tour-btns .woobewoo-tour-next-btn {
-	float: right;
 }
 
 .woobewoo-plugin .wcuCopyTextCode {

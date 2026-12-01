@@ -30,8 +30,6 @@ class promoWcu extends moduleWcu {
 		dispatcherWcu::addFilter('mainAdminTabs', array($this, 'addAdminTab'));
 		dispatcherWcu::addFilter('subDestList', array($this, 'addSubDestList'));
 		add_action('admin_notices', array($this, 'checkAdminPromoNotices'));
-		// Admin tutorial
-		//add_action('admin_enqueue_scripts', array( $this, 'loadTutorial'));
 	}
 
 	/**
@@ -251,93 +249,6 @@ class promoWcu extends moduleWcu {
 			. '</a>';
 		return $opts;
 	}
-	public function loadTutorial() {
-		// Don't run on WP < 3.3
-		if ( get_bloginfo( 'version' ) < '3.3' )
-			return;
-
-		if ( is_admin() && current_user_can(frameWcu::_()->getModule('adminmenu')->getMainCap()) ) {
-			$this->checkToShowTutorial();
-        }
-	}
-	public function checkToShowTutorial() {
-		if(reqWcu::getVar('tour', 'get') == 'clear-hst') {
-			$this->getModel()->clearTourHst();
-		}
-		$hst = $this->getModel()->getTourHst();
-		if((isset($hst['closed']) && $hst['closed'])
-			|| (isset($hst['finished']) && $hst['finished'])
-		) {
-			return;
-		}
-		$tourData = array();
-		$tourData['tour'] = array(
-			'welcome' => array(
-				'points' => array(
-					'first_welcome' => array(
-						'target' => '#toplevel_page_woo-currency',
-						'options' => array(
-							'position' => array(
-								'edge' => 'bottom',
-								'align' => 'top',
-							),
-						),
-						'show' => 'not_plugin',
-					),
-				),
-			),
-		);
-		$isAdminPage = frameWcu::_()->isAdminPlugOptsPage();
-		$activeTab = frameWcu::_()->getModule('options')->getActiveTab();
-		foreach($tourData['tour'] as $stepId => $step) {
-			foreach($step['points'] as $pointId => $point) {
-				$pointKey = $stepId. '-'. $pointId;
-				if(isset($hst['passed'][ $pointKey ]) && $hst['passed'][ $pointKey ]) {
-					unset($tourData['tour'][ $stepId ]['points'][ $pointId ]);
-					continue;
-				}
-				$show = isset($point['show']) ? $point['show'] : 'plugin';
-				if(!is_array($show))
-					$show = array( $show );
-				if((in_array('plugin', $show) && !$isAdminPage) || (in_array('not_plugin', $show) && $isAdminPage)) {
-					unset($tourData['tour'][ $stepId ]['points'][ $pointId ]);
-					continue;
-				}
-				$showForTabs = false;
-				$hideForTabs = false;
-				foreach($show as $s) {
-					if(strpos($s, 'tab_') === 0) {
-						$showForTabs = true;
-					}
-					if(strpos($s, 'tab_not_') === 0) {
-						$showForTabs = true;
-					}
-				}
-				if($showForTabs && (!in_array('tab_'. $activeTab, $show) || !$isAdminPage)) {
-					unset($tourData['tour'][ $stepId ]['points'][ $pointId ]);
-					continue;
-				}
-				if($hideForTabs && (in_array('tab_not_'. $activeTab, $show) || !$isAdminPage)) {
-					unset($tourData['tour'][ $stepId ]['points'][ $pointId ]);
-					continue;
-				}
-			}
-		}
-		foreach($tourData['tour'] as $stepId => $step) {
-			if(!isset($step['points']) || empty($step['points'])) {
-				unset($tourData['tour'][ $stepId ]);
-			}
-		}
-		if(empty($tourData['tour']))
-			return;
-		$tourData['html'] = $this->getView()->getTourHtml();
-		frameWcu::_()->getModule('templates')->loadCoreJs();
-		wp_enqueue_style( 'wp-pointer' );
-		wp_enqueue_script( 'jquery-ui' );
-		wp_enqueue_script( 'wp-pointer' );
-		frameWcu::_()->addScript(WCU_CODE. 'admin.tour', $this->getModPath(). 'js/admin.tour.js');
-		frameWcu::_()->addJSVar(WCU_CODE. 'admin.tour', 'wcuAdminTourData', $tourData);
-	}
 	public function getContactFormPlgUrl() {
 		return 'http://wordpress.org/support/plugin/contact-form-by-woobewoo';
 	}
@@ -348,6 +259,5 @@ class promoWcu extends moduleWcu {
 		}
 		return $proModule;
 	}
-
 
 }

@@ -107,45 +107,6 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 		$res->ajaxExec();
 	}
 	/**
-	 * addTourStep.
-	 *
-	 * @version 2.4.0
-	 */
-	public function addTourStep() {
-		$res = new responseWcu();
-		if($this->getModel()->addTourStep(reqWcu::get('post'))) {
-			$res->addMessage(__('Information was saved. Thank you!', 'woo-currency'));
-		} else
-			$res->pushError($this->getModel()->getErrors());
-		$res->ajaxExec();
-	}
-	/**
-	 * closeTour.
-	 *
-	 * @version 2.4.0
-	 */
-	public function closeTour() {
-		$res = new responseWcu();
-		if($this->getModel()->closeTour(reqWcu::get('post'))) {
-			$res->addMessage(__('Information was saved. Thank you!', 'woo-currency'));
-		} else
-			$res->pushError($this->getModel()->getErrors());
-		$res->ajaxExec();
-	}
-	/**
-	 * addTourFinish.
-	 *
-	 * @version 2.4.0
-	 */
-	public function addTourFinish() {
-		$res = new responseWcu();
-		if($this->getModel()->addTourFinish(reqWcu::get('post'))) {
-			$res->addMessage(__('Information was saved. Thank you!', 'woo-currency'));
-		} else
-			$res->pushError($this->getModel()->getErrors());
-		$res->ajaxExec();
-	}
-	/**
 	 * getPermissions.
 	 *
 	 * @version 2.4.3
@@ -154,8 +115,7 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 	public function getPermissions() {
 		return array(
 			WCU_USERLEVELS => array(
-				WCU_ADMIN => array('sendContact', 'addNoticeAction',
-					'addStep', 'closeTour', 'addTourFinish')
+				WCU_ADMIN => array('sendContact', 'addNoticeAction')
 			),
 		);
 	}
