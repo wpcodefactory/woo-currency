@@ -31,7 +31,6 @@ class optionsModelWcu extends modelWcu {
 			if(!$ignoreDbUpdate) {
 				$this->_updateOptsInDb();
 			}
-			//frameWcu::_()->getModule('promo')->getModel()->saveUsageStat('option.'. $optKey);
 		}
 	}
 	public function getAll() {

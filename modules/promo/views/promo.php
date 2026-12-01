@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - promoViewWcu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -145,13 +145,6 @@ class promoViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions
 		$this->assign('contactFormLink', $this->getModule()->getContactLink());
 		$this->assign('finishSiteLink', $this->getModule()->generateMainLink('utm_source=plugin&utm_medium=final_step_b_step&utm_campaign=woocurrency'));
 		return parent::getContent('adminTour');
-	}
-
-	/**
-	 * getPluginDeactivation.
-	 */
-	public function getPluginDeactivation() {
-		return parent::getContent('pluginDeactivation');
 	}
 
 }

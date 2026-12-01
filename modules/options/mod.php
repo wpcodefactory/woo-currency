@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - optionsWcu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -48,13 +48,11 @@ class optionsWcu extends moduleWcu {
 	/**
 	 * getAdminPage.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getAdminPage() {
 		if(!installerWcu::isUsed()) {
-			installerWcu::setUsed(); // Show this welcome page - only one time
-			frameWcu::_()->getModule( 'promo' )->getModel()->bigStatAdd( 'Welcome Show' );
-			frameWcu::_()->getModule( 'options' )->getModel()->save( 'plug_welcome_show', time() ); // Remember this
+			installerWcu::setUsed(); // Mark plugin as used - only one time
 		}
 		return $this->getView()->getAdminPage();
 	}

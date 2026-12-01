@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - currencyWcu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -1137,13 +1137,15 @@ class currencyWcu extends moduleWcu {
 		return $tabs;
 	}
 
+	/**
+	 * getCurrencyTabContent.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCurrencyTabContent() {
 		// Just make little notices here
-		frameWcu::_()->getModule('promo')->getModel()->bigStatAdd('Welcome Show');
 		if(!installerWcu::isUsed()) {
-			installerWcu::setUsed(); // Show this welcome page - only one time
-			frameWcu::_()->getModule('promo')->getModel()->bigStatAdd('Welcome Show');
-			frameWcu::_()->getModule('options')->getModel()->save('plug_welcome_show', time()); // Remember this
+			installerWcu::setUsed(); // Mark plugin as used - only one time
 		}
 		$this->getView()->getCurrencyTabContent();
 	}

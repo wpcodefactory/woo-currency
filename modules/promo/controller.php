@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce -  promoControllerWcu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -11,29 +11,6 @@ defined( 'ABSPATH' ) || exit;
 
 class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 
-	/**
-	 * welcomePageSaveInfo.
-	 *
-	 * @version 2.4.0
-	 */
-    public function welcomePageSaveInfo() {
-		$res = new responseWcu();
-		installerWcu::setUsed();
-		if($this->getModel()->welcomePageSaveInfo(reqWcu::get('get'))) {
-			$res->addMessage(__('Information was saved. Thank you!', 'woo-currency'));
-		} else {
-			$res->pushError($this->getModel()->getErrors());
-		}
-		$originalPage = reqWcu::getVar('original_page');
-		$http = isset($_SERVER['HTTPS']) && !empty($_SERVER['HTTPS']) ? 'https://' : 'http://';
-	    $host = isset( $_SERVER['HTTP_HOST'] ) ?
-		    sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) :
-		    '';
-	    if ( strpos( $originalPage, $http . $host ) !== 0 ) {
-			$originalPage = '';
-		}
-		redirectWcu($originalPage);
-	}
 	/**
 	 * sendContact.
 	 *
@@ -100,6 +77,12 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 		}
         $res->ajaxExec();
 	}
+
+	/**
+	 * addNoticeAction.
+	 *
+	 * @version 2.4.3
+	 */
 	public function addNoticeAction() {
 		$res = new responseWcu();
 		$code = reqWcu::getVar('code', 'post');
@@ -120,8 +103,6 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 					}
 					break;
 			}
-			$this->getModel()->saveUsageStat($code. '.'. $choice, true);
-			$this->getModel()->checkAndSend( true );
 		}
 		$res->ajaxExec();
 	}
@@ -165,31 +146,16 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 		$res->ajaxExec();
 	}
 	/**
-	 * saveDeactivateData.
+	 * getPermissions.
 	 *
-	 * @version 2.4.0
-	 */
-	public function saveDeactivateData() {
-		$res = new responseWcu();
-		if($this->getModel()->saveDeactivateData(reqWcu::get('post'))) {
-			$res->addMessage(__('Thank you for Feedback!', 'woo-currency'));
-		} else
-			$res->pushError($this->getModel()->getErrors());
-		$res->ajaxExec();
-	}
-	public function enbStatsOpt() {
-		$res = new responseWcu();
-		frameWcu::_()->getModule('options')->getModel()->save('send_stats', 1);
-		$res->ajaxExec();
-	}
-	/**
+	 * @version 2.4.3
 	 * @see controller::getPermissions();
 	 */
 	public function getPermissions() {
 		return array(
 			WCU_USERLEVELS => array(
-				WCU_ADMIN => array('welcomePageSaveInfo', 'sendContact', 'addNoticeAction',
-					'addStep', 'closeTour', 'addTourFinish', 'saveDeactivateData', 'enbStatsOpt')
+				WCU_ADMIN => array('sendContact', 'addNoticeAction',
+					'addStep', 'closeTour', 'addTourFinish')
 			),
 		);
 	}

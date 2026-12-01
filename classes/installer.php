@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - installerWcu Class
  *
- * @version 2.2.3
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -23,6 +23,8 @@ class installerWcu {
 
 	/**
 	 * init.
+	 *
+	 * @version 2.4.3
 	 */
 	static public function init( $isUpdate = false ) {
 		global $wpdb;
@@ -72,22 +74,6 @@ class installerWcu {
 				(1,'system'),
 				(6,'addons');");
 		}
-		/**
-		 * Plugin usage statistics.
-		 */
-		if(!dbWcu::exist("@__usage_stat")) {
-			dbDelta(dbWcu::prepareQuery("CREATE TABLE `@__usage_stat` (
-			  `id` int(11) NOT NULL AUTO_INCREMENT,
-			  `code` varchar(64) NOT NULL,
-			  `visits` int(11) NOT NULL DEFAULT '0',
-			  `spent_time` int(11) NOT NULL DEFAULT '0',
-			  `modify_timestamp` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			  UNIQUE INDEX `code` (`code`),
-			  PRIMARY KEY (`id`)
-			) DEFAULT CHARSET=utf8"));
-			dbWcu::query("INSERT INTO `@__usage_stat` (code, visits) VALUES ('installed', 1)");
-		}
-
 		$wcuOrdersCurrencies = get_option(WCU_DB_PREF. 'orders_currencies');
 		if (!empty($wcuOrdersCurrencies)) {
 			$wcuOrdersCurrencies = json_decode($wcuOrdersCurrencies, true);
@@ -117,9 +103,10 @@ class installerWcu {
 
 	/**
 	 * delete.
+	 *
+	 * @version 2.4.3
 	 */
 	static public function delete() {
-		self::_checkSendStat( 'delete' );
 		global $wpdb;
 		$wpPrefix = $wpdb->prefix;
 		$wpdb->query( "DROP TABLE IF EXISTS `" . $wpPrefix . WCU_DB_PREF . "modules`" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -132,17 +119,11 @@ class installerWcu {
 
 	/**
 	 * deactivate.
+	 *
+	 * @version 2.4.3
 	 */
 	static public function deactivate() {
-		self::_checkSendStat('deactivate');
 		self::_updateOrdersCurrency();
-	}
-
-	/**
-	 * _checkSendStat.
-	 */
-	static private function _checkSendStat($statCode) {
-
 	}
 
 	/**

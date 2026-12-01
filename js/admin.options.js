@@ -1,7 +1,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Admin Options JS
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -386,6 +386,12 @@ function prepareToPlotDate(data) {
 	}
 	return data;
 }
+
+/**
+ * wcuInitPlugNotices.
+ *
+ * @version 2.4.3
+ */
 function wcuInitPlugNotices() {
 	var $notices = jQuery(".woobewoo-admin-notice");
 	if ($notices && $notices.length) {
@@ -425,15 +431,6 @@ function wcuInitPlugNotices() {
 						.trigger("click");
 					if (!href || href === "" || href === "#") return false;
 				});
-			var $enbStatsBtn = jQuery(this).find(".wcuEnbStatsAdBtn");
-			if ($enbStatsBtn && $enbStatsBtn.length) {
-				$enbStatsBtn.click(function () {
-					jQuery.sendFormWcu({
-						data: { mod: "promo", action: "enbStatsOpt" },
-					});
-					return false;
-				});
-			}
 		});
 	}
 }

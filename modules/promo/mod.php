@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - promoWcu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -11,26 +11,24 @@ defined( 'ABSPATH' ) || exit;
 
 class promoWcu extends moduleWcu {
 	private $_mainLink = '';
-	private $_minDataInStatToSend = 20;	// At least 20 points in table shuld be present before send stats
 	private $_assetsUrl = '';
 	public function __construct($d) {
 		parent::__construct($d);
 		$this->getMainLink();
 		dispatcherWcu::addFilter('jsInitVariables', array($this, 'addMainOpts'));
 	}
+
+	/**
+	 * init.
+	 *
+	 * @version 2.4.3
+	 */
 	public function init() {
 		parent::init();
 
 		add_action('admin_footer', array($this, 'displayAdminFooter'), 9);
-		if(is_admin()) {
-			add_action('init', array($this, 'checkWelcome'));
-			//add_action('init', array($this, 'checkStatisticStatus'));
-			add_action('admin_footer', array($this, 'checkPluginDeactivation'));
-		}
-		//$this->weLoveYou();
 		dispatcherWcu::addFilter('mainAdminTabs', array($this, 'addAdminTab'));
 		dispatcherWcu::addFilter('subDestList', array($this, 'addSubDestList'));
-		dispatcherWcu::addAction('beforeSaveOpts', array($this, 'checkSaveOpts'));
 		add_action('admin_notices', array($this, 'checkAdminPromoNotices'));
 		// Admin tutorial
 		//add_action('admin_enqueue_scripts', array( $this, 'loadTutorial'));
@@ -39,7 +37,7 @@ class promoWcu extends moduleWcu {
 	/**
 	 * checkAdminPromoNotices.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function checkAdminPromoNotices() {
 		if(!frameWcu::_()->isAdminPlugOptsPage())	// Our notices - only for our plugin pages for now
@@ -86,27 +84,9 @@ class promoWcu extends moduleWcu {
 			<a href="#" class="button" data-statistic-code="later">'. __('Nope, maybe later', 'woo-currency'). '</a>
 			<a href="#" class="button" data-statistic-code="hide">'. __('Skip', 'woo-currency'). '</a></p>';
 
-			$enbStatsMsg = sprintf(
-				'<p>%s</p>',
-				sprintf(
-					/* Translators: %s: Link. */
-					__(
-						'You can help us improve our plugin by %s. We will collect only our plugin usage statistics data to understand your needs and make our solution better for you.',
-						'woo-currency'
-					),
-					sprintf(
-						/* Translators: %1$s: URL, %2$s: Text. */
-						'<a href="%1$s" data-statistic-code="hide" class="button button-primary wcuEnbStatsAdBtn">%2$s</a>',
-						esc_url( frameWcu::_()->getModule( 'options' )->getTabUrl( 'settings' ) ),
-						esc_html__( 'enabling Usage Statistics', 'woo-currency' )
-					)
-				)
-			);
-
 			$notices = array(
 				'rate_msg' => array('html' => $rateMsg, 'show_after' => 7 * $day),
 				'enb_promo_link_msg' => array('html' => $enbPromoLinkMsg, 'show_after' => 11 * $day),
-				'enb_stats_msg' => array('html' => $enbStatsMsg, 'show_after' => 5 * $day),
 			);
 			foreach($notices as $nKey => $n) {
 				if($currTime - $startUsage <= $n['show_after']) {
@@ -142,7 +122,6 @@ class promoWcu extends moduleWcu {
 			}
 			$html = '';
 			foreach($notices as $nKey => $n) {
-				$this->getModel()->saveUsageStat($nKey. '.'. 'show', true);
 				$html .= '<div class="updated notice is-dismissible woobewoo-admin-notice" data-code="'. $nKey. '">'. $n['html']. '</div>';
 			}
 			htmlWcu::echo_escaped_html( $html );
@@ -206,33 +185,12 @@ class promoWcu extends moduleWcu {
 			$ref = 'user';
 		return $link;
 	}
-	public function weLoveYou() {
-		//
-	}
+
 	/**
 	 * Public shell for private method
 	 */
 	public function preparePromoLink($link, $ref = '') {
 		return $this->_preparePromoLink($link, $ref);
-	}
-	public function checkStatisticStatus(){
-		// Not used for now - using big data methods
-		/*$canSend = (int) frameWcu::_()->getModule('options')->get('send_stats');
-		if($canSend && frameWcu::_()->getModule('user')->isAdmin()) {
-			// Before this version we had many wrong data collected taht we don't need at all. Let's clear them.
-			if(WCU_VERSION == '1.3.5') {
-				$clearedTrashStatData = (int) get_option(WCU_DB_PREF. 'cleared_trash_stat_data');
-				if(!$clearedTrashStatData) {
-					$this->getModel()->clearUsageStat();
-					update_option(WCU_DB_PREF. 'cleared_trash_stat_data', 1);
-					return;	// We just cleared whole data - so don't need to even check send stats
-				}
-			}
-			$this->getModel()->checkAndSend();
-		}*/
-	}
-	public function getMinStatSend() {
-		return $this->_minDataInStatToSend;
 	}
 	public function getMainLink() {
 		if(empty($this->_mainLink)) {
@@ -283,23 +241,6 @@ class promoWcu extends moduleWcu {
 		}
 		return $isPro;
 	}
-	public function checkWelcome() {
-		$from = reqWcu::getVar('from', 'get');
-		$pl = reqWcu::getVar('pl', 'get');
-		if($from == 'welcome-page' && $pl == WCU_CODE && frameWcu::_()->getModule('user')->isAdmin()) {
-			$welcomeSent = (int) get_option(WCU_DB_PREF. 'welcome_sent');
-			if(!$welcomeSent) {
-				$this->getModel()->welcomePageSaveInfo();
-				update_option(WCU_DB_PREF. 'welcome_sent', 1);
-			}
-			$skipTutorial = (int) reqWcu::getVar('skip_tutorial', 'get');
-			if($skipTutorial) {
-				$tourHst = $this->getModel()->getTourHst();
-				$tourHst['closed'] = 1;
-				$this->getModel()->setTourHst( $tourHst );
-			}
-		}
-	}
 	public function getContactLink() {
 		return $this->getMainLink(). '#contact';
 	}
@@ -309,13 +250,6 @@ class promoWcu extends moduleWcu {
 			. $title
 			. '</a>';
 		return $opts;
-	}
-	public function checkSaveOpts($newValues) {
-		$loveLinkEnb = (int) frameWcu::_()->getModule('options')->get('add_love_link');
-		$loveLinkEnbNew = isset($newValues['opt_values']['add_love_link']) ? (int) $newValues['opt_values']['add_love_link'] : 0;
-		if($loveLinkEnb != $loveLinkEnbNew) {
-			$this->getModel()->saveUsageStat('love_link.'. ($loveLinkEnbNew ? 'enb' : 'dslb'));
-		}
 	}
 	public function loadTutorial() {
 		// Don't run on WP < 3.3
@@ -406,28 +340,6 @@ class promoWcu extends moduleWcu {
 	}
 	public function getContactFormPlgUrl() {
 		return 'http://wordpress.org/support/plugin/contact-form-by-woobewoo';
-	}
-
-	/**
-	 * checkPluginDeactivation.
-	 *
-	 * @version 2.4.0
-	 */
-	public function checkPluginDeactivation() {
-		if(function_exists('get_current_screen')) {
-			$screen = get_current_screen();
-			if($screen && isset($screen->base) && $screen->base == 'plugins') {
-				frameWcu::_()->getModule('templates')->loadCoreJs();
-				frameWcu::_()->getModule('templates')->loadCoreCss();
-				wp_enqueue_style('wp-jquery-ui-dialog');
-				frameWcu::_()->addScript( 'jquery-ui-dialog' );
-				frameWcu::_()->addScript(WCU_CODE. '.admin.plugins', $this->getModPath(). 'js/admin.plugins.js');
-				frameWcu::_()->addJSVar(WCU_CODE. '.admin.plugins', 'wcuPluginsData', array(
-					'plugName' => WCU_PLUG_NAME. '/'. WCU_MAIN_FILE,
-				));
-				htmlWcu::echo_escaped_html( $this->getView()->getPluginDeactivation() );
-			}
-		}
 	}
 	public function getProOptions($returnBool = false) {
 		$proModule = frameWcu::_()->getModule('options_pro');
