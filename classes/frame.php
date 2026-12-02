@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - frameWcu Class
  *
- * @version 2.4.1
+ * @version 2.4.3
  *
  * @author woobewoo
  *
@@ -498,14 +498,6 @@ class frameWcu {
 	// Very interesting thing going here...
 	public function loadPlugins() {
 		require_once ABSPATH . 'wp-includes/pluggable.php';
-	}
-
-	public function loadWPSettings() {
-		require_once ABSPATH . 'wp-settings.php';
-	}
-
-	public function loadLocale() {
-		require_once ABSPATH . 'wp-includes/locale.php';
 	}
 
 	public function moduleActive( $code ) {
