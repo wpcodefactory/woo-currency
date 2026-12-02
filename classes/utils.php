@@ -248,8 +248,14 @@ class utilsWcu {
     static public function getPluginDir($name = '') {
         return WP_PLUGIN_DIR. DS. $name. DS;
     }
+
+    /**
+     * getPluginPath.
+     *
+     * @version 2.4.3
+     */
     static public function getPluginPath($name = '') {
-        return WP_PLUGIN_URL. '/'. $name. '/';
+        return plugins_url( $name . '/' );
     }
     static public function getExtModDir($plugName) {
 		return self::getPluginDir($plugName);

@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Config
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  *
@@ -31,10 +31,10 @@ if ( ! defined( 'DS' ) ) {
 /**
  * Define plugin directories and paths.
  *
- * @version 2.4.0
+ * @version 2.4.3
  */
-define( 'WCU_PLUG_NAME', basename( __DIR__ ) );
-define( 'WCU_DIR', WP_PLUGIN_DIR . DS . WCU_PLUG_NAME . DS );
+define( 'WCU_DIR', plugin_dir_path( __FILE__ ) );
+define( 'WCU_PLUG_NAME', basename( WCU_DIR ) );
 define( 'WCU_TPL_DIR', WCU_DIR . 'tpl' . DS );
 define( 'WCU_CLASSES_DIR', WCU_DIR . 'classes' . DS );
 define( 'WCU_TABLES_DIR', WCU_CLASSES_DIR . 'tables' . DS );
@@ -47,12 +47,13 @@ define( 'WCU_FILES_DIR', WCU_DIR . 'files' . DS );
 define( 'WCU_ADMIN_DIR', ABSPATH . 'wp-admin' . DS );
 
 define( 'WCU_PLUGINS_URL', plugins_url() );
+define( 'WCU_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'WCU_SITE_URL', get_bloginfo( 'wpurl' ) . '/' );
-define( 'WCU_JS_PATH', WCU_PLUGINS_URL . '/' . WCU_PLUG_NAME . '/js/' );
-define( 'WCU_CSS_PATH', WCU_PLUGINS_URL . '/' . WCU_PLUG_NAME . '/css/' );
-define( 'WCU_IMG_PATH', WCU_PLUGINS_URL . '/' . WCU_PLUG_NAME . '/img/' );
-define( 'WCU_MODULES_PATH', WCU_PLUGINS_URL . '/' . WCU_PLUG_NAME . '/modules/' );
-define( 'WCU_TEMPLATES_PATH', WCU_PLUGINS_URL . '/' . WCU_PLUG_NAME . '/templates/' );
+define( 'WCU_JS_PATH', WCU_PLUGIN_URL . 'js/' );
+define( 'WCU_CSS_PATH', WCU_PLUGIN_URL . 'css/' );
+define( 'WCU_IMG_PATH', WCU_PLUGIN_URL . 'img/' );
+define( 'WCU_MODULES_PATH', WCU_PLUGIN_URL . 'modules/' );
+define( 'WCU_TEMPLATES_PATH', WCU_PLUGIN_URL . 'templates/' );
 define( 'WCU_JS_DIR', WCU_DIR . 'js/' );
 
 define( 'WCU_URL', WCU_SITE_URL );
@@ -74,7 +75,7 @@ define( 'WCU_CURRENT', 'current' );
 define( 'WCU_EOL', "\n" );
 
 define( 'WCU_PLUGIN_INSTALLED', true );
-define( 'WCU_VERSION', '2.4.3-dev-20261202-0750' );
+define( 'WCU_VERSION', '2.4.3-dev-20261202-0830' );
 define( 'WCU_DEV_VER', 1 );
 define( 'WCU_USER', 'user' );
 
