@@ -152,6 +152,8 @@ Please report security bugs found in the source code of the plugin through the [
 == Changelog ==
 
 = 2.4.3 - 01/12/2026 =
+* Fix - Fixed multisite activation leaving the wrong site context active.
+* Fix - Created database tables with the WordPress charset and dbDelta-compatible schema.
 * Dev - Removed Mixpanel analytics and all automatic usage tracking.
 * Dev - Removed the unused admin tutorial and tour assets.
 * Dev - Removed unused deprecated date formatting helpers.

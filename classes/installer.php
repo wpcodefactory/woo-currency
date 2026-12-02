@@ -30,6 +30,7 @@ class installerWcu {
 		global $wpdb;
 		$wpPrefix = $wpdb->prefix; /* add to 0.0.3 Version */
 		require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+		$charsetCollate = $wpdb->get_charset_collate();
 		$current_version = get_option($wpPrefix. WCU_DB_PREF. 'db_version', 0);
 		if(!$current_version) {
 			self::$_firstTimeActivated = true;
@@ -38,16 +39,16 @@ class installerWcu {
 		 * modules.
 		 */
 		if (!dbWcu::exist("@__modules")) {
-			dbDelta(dbWcu::prepareQuery("CREATE TABLE IF NOT EXISTS `@__modules` (
+			dbDelta(dbWcu::prepareQuery("CREATE TABLE `@__modules` (
 			  `id` smallint(3) NOT NULL AUTO_INCREMENT,
 			  `code` varchar(32) NOT NULL,
 			  `active` tinyint(1) NOT NULL DEFAULT '0',
 			  `type_id` tinyint(1) NOT NULL DEFAULT '0',
 			  `label` varchar(64) DEFAULT NULL,
 			  `ex_plug_dir` varchar(255) DEFAULT NULL,
-			  PRIMARY KEY (`id`),
-			  UNIQUE INDEX `code` (`code`)
-			) DEFAULT CHARSET=utf8;"));
+			  PRIMARY KEY  (`id`),
+			  UNIQUE KEY `code` (`code`)
+			) " . $charsetCollate . ";"));
 			dbWcu::query("INSERT INTO `@__modules` (id, code, active, type_id, label) VALUES
 				(NULL, 'adminmenu',1,1,'Admin Menu'),
 				(NULL, 'options',1,1,'Options'),
@@ -65,22 +66,24 @@ class installerWcu {
 		 * modules_type.
 		 */
 		if(!dbWcu::exist("@__modules_type")) {
-			dbDelta(dbWcu::prepareQuery("CREATE TABLE IF NOT EXISTS `@__modules_type` (
+			dbDelta(dbWcu::prepareQuery("CREATE TABLE `@__modules_type` (
 			  `id` smallint(3) NOT NULL AUTO_INCREMENT,
 			  `label` varchar(32) NOT NULL,
-			  PRIMARY KEY (`id`)
-			) AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;"));
+			  PRIMARY KEY  (`id`)
+			) " . $charsetCollate . ";"));
 			dbWcu::query("INSERT INTO `@__modules_type` VALUES
 				(1,'system'),
 				(6,'addons');");
 		}
 		$wcuOrdersCurrencies = get_option(WCU_DB_PREF. 'orders_currencies');
-		if (!empty($wcuOrdersCurrencies)) {
+		if (!empty($wcuOrdersCurrencies) && function_exists('wc_get_order')) {
 			$wcuOrdersCurrencies = json_decode($wcuOrdersCurrencies, true);
-			foreach ($wcuOrdersCurrencies as $orderId => $wcuCurrency) {
-				$order = wc_get_order($orderId);
-				if ($order) {
-					$order->set_currency($wcuCurrency);
+			if (is_array($wcuOrdersCurrencies)) {
+				foreach ($wcuOrdersCurrencies as $orderId => $wcuCurrency) {
+					$order = wc_get_order($orderId);
+					if ($order) {
+						$order->set_currency($wcuCurrency);
+					}
 				}
 			}
 			delete_option(WCU_DB_PREF. 'orders_currencies');

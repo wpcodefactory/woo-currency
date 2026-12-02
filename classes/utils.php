@@ -359,8 +359,10 @@ class utilsWcu {
         return $res;
     }
     /**
-     * Activate all CSP Plugins
-     * 
+     * Activate all CSP Plugins.
+     *
+     * @version 2.4.3
+     *
      * @return NULL Check if it's site or multisite and activate.
      */
     static public function activatePlugin() {
@@ -369,15 +371,13 @@ class utilsWcu {
 			add_action('activated_plugin', array(frameWcu::_(), 'savePluginActivationErrors'));
 		}
         if (function_exists('is_multisite') && is_multisite()) {
-			// $orig_id = $wpdb->blogid;
             $blog_id = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             foreach ($blog_id as $id) {
                 if (switch_to_blog($id)) {
                     installerWcu::init();
-                } 
+                    restore_current_blog();
+                }
             }
-			restore_current_blog();
-			// switch_to_blog($orig_id);
             return;
         } else {
             installerWcu::init();
@@ -385,39 +385,43 @@ class utilsWcu {
     }
 
     /**
-     * Delete All CSP Plugins
-     * 
+     * Delete All CSP Plugins.
+     *
+     * @version 2.4.3
+     *
      * @return NULL Check if it's site or multisite and decativate it.
      */
     static public function deletePlugin() {
         global $wpdb;
         if (function_exists('is_multisite') && is_multisite()) {
-			// $orig_id = $wpdb->blogid;
             $blog_id = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             foreach ($blog_id as $id) {
                 if (switch_to_blog($id)) {
                     installerWcu::delete();
-                } 
+                    restore_current_blog();
+                }
             }
-			restore_current_blog();
-			// switch_to_blog($orig_id);
             return;
         } else {
             installerWcu::delete();
         }
     }
+
+	/**
+	 * deactivatePlugin.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function deactivatePlugin() {
 		global $wpdb;
         if (function_exists('is_multisite') && is_multisite()) {
-			// $orig_id = $wpdb->blogid;
             $blog_id = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             foreach ($blog_id as $id) {
                 if (switch_to_blog($id)) {
                     installerWcu::deactivate();
-                } 
+                    restore_current_blog();
+                }
             }
-			restore_current_blog();
-			// switch_to_blog($orig_id);
             return;
         } else {
             installerWcu::deactivate();

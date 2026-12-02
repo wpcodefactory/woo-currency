@@ -551,8 +551,16 @@ class frameWcu {
 		return ( ! $this->getModule( 'license' ) && $this->moduleExists( 'license' ) );
 	}
 
+	/**
+	 * savePluginActivationErrors.
+	 *
+	 * @version 2.4.3
+	 */
 	public function savePluginActivationErrors() {
-		update_option( WCU_CODE . '_plugin_activation_errors', ob_get_contents() );
+		$output = ob_get_contents();
+		if ( ! empty( $output ) ) {
+			update_option( WCU_CODE . '_plugin_activation_errors', $output );
+		}
 	}
 
 	public function getActivationErrors() {
