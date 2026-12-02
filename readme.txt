@@ -154,6 +154,7 @@ Please report security bugs found in the source code of the plugin through the [
 = 2.4.3 - 01/12/2026 =
 * Dev - Removed Mixpanel analytics and all automatic usage tracking.
 * Dev - Removed the unused admin tutorial and tour assets.
+* Dev - Removed unused deprecated date formatting helpers.
 
 = 2.4.2 - 30/11/2026 =
 * Fix - Fixed the default widget layouts for the Currency Switcher and Currency Converter.
