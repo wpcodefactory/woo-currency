@@ -151,6 +151,11 @@ class currencyWcu extends moduleWcu {
 			add_action('woocommerce_checkout_order_processed', array($this, 'controlPrintfulCurrencies'), 9999);
 		}
 
+		if ( class_exists( 'GFForms' ) ) {
+			// Keep Gravity Forms currency request-scoped: do not write a global option from public currency selection requests.
+			add_filter( 'gform_currency', array( $this, 'get_gravity_forms_currency' ), 9999 );
+		}
+
 		dispatcherWcu::addAction('getChildrenMultipleTab', array($this->getView(), 'getChildrenMultipleTab'), 10, 1);
 		dispatcherWcu::addAction('getChildrenOneTab', array($this->getView(), 'getChildrenOneTab'), 10, 1);
 
@@ -709,7 +714,7 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * initCurrency.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function initCurrency() {
 		$currencies = $this->getCurrencies();
@@ -724,10 +729,14 @@ class currencyWcu extends moduleWcu {
 
 		if ( ! is_admin() || ( defined( 'DOING_AJAX' ) && DOING_AJAX ) ) {
 			if ( isset( $_COOKIE[ $this->currencyCookieName ] ) ) {
-				$this->setCurrentCurrency( sanitize_text_field( wp_unslash( $_COOKIE[ $this->currencyCookieName ] ) ) );
+				$cookieCurrency = strtoupper( sanitize_text_field( wp_unslash( $_COOKIE[ $this->currencyCookieName ] ) ) );
+				if ( array_key_exists( $cookieCurrency, $currencies ) ) {
+					$this->setCurrentCurrency( $cookieCurrency );
+				}
 			}
 
-			$currency = isset( $_GET['currency'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['currency'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			// Public display preference switch. It only updates the visitor's own cookie and never writes an option or other server-side state.
+			$currency = isset( $_GET['currency'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['currency'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public, non-privileged, whitelisted against configured currencies.
 			if (
 				'' !== $currency &&
 				array_key_exists( $currency, $currencies )
@@ -859,10 +868,16 @@ class currencyWcu extends moduleWcu {
 			}
 		}
 		$this->currentCurrency = $currency;
+	}
 
-		if (class_exists('GFForms')) {
-			update_option('rg_gforms_currency', $currency);
-		}
+	/**
+	 * get_gravity_forms_currency.
+	 *
+	 * @version 2.4.3
+	 * @since   2.4.3
+	 */
+	public function get_gravity_forms_currency( $currency ) {
+		return ! empty( $this->currentCurrency ) ? $this->currentCurrency : $currency;
 	}
 
 	public function resetCurrentCurrency($notCookies = false) {
@@ -1001,7 +1016,7 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * checkWoocommerceEmailActions.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function checkWoocommerceEmailActions($email_actions) {
 		global $post;
@@ -1011,8 +1026,9 @@ class currencyWcu extends moduleWcu {
 				$this->setCurrentCurrency($currency);
 			}
 		} else {
-			if ( isset( $_POST['order_status'] ) and isset( $_POST['post_ID'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
-				$currency = $this->getWcuOrderCurrency( absint( $_POST['post_ID'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+			$post_id = $this->get_verified_order_update_post_id();
+			if ( $post_id ) {
+				$currency = $this->getWcuOrderCurrency( $post_id );
 				if ( ! empty( $currency ) ) {
 					$this->setCurrentCurrency( $currency );
 				}
@@ -1020,6 +1036,49 @@ class currencyWcu extends moduleWcu {
 		}
 
 		return $email_actions;
+	}
+
+	/**
+	 * Get an order ID from a verified order update request.
+	 *
+	 * Supports both legacy post-based orders and HPOS order edit requests.
+	 *
+	 * @version 2.4.3
+	 * @since   2.4.3
+	 */
+	private function get_verified_order_update_post_id() {
+		if ( ! isset( $_POST['order_status'], $_POST['post_ID'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			return 0;
+		}
+
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return 0;
+		}
+
+		$post_id = absint( $_POST['post_ID'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( ! $post_id ) {
+			return 0;
+		}
+
+		$nonce_valid = false;
+
+		// Legacy order edit screen.
+		if ( isset( $_POST['woocommerce_meta_nonce'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$nonce_valid = wp_verify_nonce(
+				sanitize_text_field( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ),
+				'woocommerce_save_data'
+			);
+		}
+
+		// HPOS order edit screen.
+		if ( ! $nonce_valid && isset( $_POST['_wpnonce'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$nonce_valid = wp_verify_nonce(
+				sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ),
+				'update-order_' . $post_id
+			);
+		}
+
+		return $nonce_valid ? $post_id : 0;
 	}
 
 	public function setCorrectOrderCurrency($order_items, $order) {
@@ -1086,18 +1145,24 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * checkAdminActionPostOrder.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function checkAdminActionPostOrder() {
-		if ( isset( $_GET['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$post_id = absint( $_GET['post'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$post    = get_post( $post_id );
-			if ( is_object( $post ) and utilsWcu::isOrderType( $post->ID ) ) {
-				$currency = $this->getWcuOrderCurrency( $post->ID );
-				if ( ! empty( $currency ) ) {
-					$this->setCurrentCurrency( $currency );
-					$this->beforeOrderTotals();
-				}
+		if ( ! isset( $_GET['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin screen load.
+			return;
+		}
+
+		$post_id = absint( $_GET['post'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! $post_id || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		$post = get_post( $post_id );
+		if ( is_object( $post ) and utilsWcu::isOrderType( $post->ID ) ) {
+			$currency = $this->getWcuOrderCurrency( $post->ID );
+			if ( ! empty( $currency ) ) {
+				$this->setCurrentCurrency( $currency );
+				$this->beforeOrderTotals();
 			}
 		}
 	}

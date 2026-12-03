@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - templatesWcu Class
  *
- * @version 2.4.1
+ * @version 2.4.3
  *
  * @author woobewoo
  *
@@ -58,6 +58,11 @@ class templatesWcu extends moduleWcu {
 		$this->loadTooltipster();
 	}
 
+	/**
+	 * loadCoreJs.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadCoreJs() {
 		static $loaded = false;
 		if ( ! $loaded ) {
@@ -82,6 +87,7 @@ class templatesWcu extends moduleWcu {
 				$jsData['isPro']     = frameWcu::_()->getModule( 'promo' )->isPro();
 				$jsData['mainLink']  = frameWcu::_()->getModule( 'promo' )->getMainLink();
 				$jsData['isPreview'] = true;
+				$jsData['ajaxNonce'] = wp_create_nonce( 'woobewoo_cs_ajax_nonce' );
 			}
 			$jsData = dispatcherWcu::applyFilters( 'jsInitVariables', $jsData );
 			frameWcu::_()->addJSVar( 'coreWcu', 'WCU_DATA', $jsData );

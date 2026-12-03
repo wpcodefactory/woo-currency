@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - currencyControllerWcu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -17,12 +17,15 @@ class currencyControllerWcu extends controllerWcu {
 	 * @version 2.2.6
 	 */
 	public function saveCurrencyTab() {
-		if (!current_user_can(frameWcu::_()->getModule('adminmenu')->getMainCap())) {
-			wp_send_json_error(__('You are not allowed to perform this action.', 'woo-currency'));
-		}
-		check_ajax_referer('wbw_currency_nonce', '_wbw_currency_nonce');
 
 		$res = new responseWcu();
+		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
+			return $res->ajaxExec();
+		}
+		check_ajax_referer( 'wbw_currency_nonce', '_wbw_currency_nonce' );
+
+
 		$module = $this->getModule();
 		$currencies = reqWcu::getVar($module->currencyDbOpt);
 		$options = reqWcu::getVar($module->optionsDbOpt);
@@ -51,9 +54,17 @@ class currencyControllerWcu extends controllerWcu {
 
 	/**
 	 * saveCurrenciesList.
+	 *
+	 * @version 2.4.3
 	 */
 	public function saveCurrenciesList() {
-		$res = new responseWcu();
+		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
+
+		$res  = new responseWcu();
+		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
+			return $res->ajaxExec();
+		}
 
 		parse_str(reqWcu::getVar('currencies', 'all', ''), $currencies);
 
@@ -65,11 +76,17 @@ class currencyControllerWcu extends controllerWcu {
 	/**
 	 * getCurrencyRate.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getCurrencyRate() {
+		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
 
-		$res = new responseWcu();
+		$res  = new responseWcu();
+		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
+			return $res->ajaxExec();
+		}
+
 		$fromCurrency = reqWcu::getVar('default_currency');
 		$toCurrency = reqWcu::getVar('currency_name');
 		$rate = $this->getModel()->getCurrencyRate($fromCurrency, $toCurrency);

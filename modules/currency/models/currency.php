@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - currencyModelWcu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,7 @@ class currencyModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConven
 	/**
 	 * saveCurrencies.
 	 *
-	 * @version 2.3.1
+	 * @version 2.4.3
 	 *
 	 * @param $data
 	 *
@@ -37,7 +37,11 @@ class currencyModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConven
 			foreach($currencies as $key => $c) {
 				$currencies[$key]['title'] = utilsWcu::escape($currencies[$key]['title']);
 				if($currencies[$key]['rate'] == 1) {
-					update_option('woocommerce_currency', sanitize_text_field(wp_unslash($currencies[$key]['name'])));
+					$currencyCode = sanitize_text_field(wp_unslash($currencies[$key]['name']));
+					update_option( 'woocommerce_currency', $currencyCode );
+					if ( class_exists( 'GFForms' ) ) {
+						update_option( 'rg_gforms_currency', $currencyCode );
+					}
 				}
 				if (isset($currencies[$key]['symbol'])) {
 					$currencies[$key]['symbol'] = apply_filters('wcu_get_change_custom_symbol', sanitize_text_field(wp_unslash($currencies[$key]['symbol'])), $key);

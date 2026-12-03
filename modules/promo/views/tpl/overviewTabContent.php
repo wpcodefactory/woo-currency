@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Overview Tab Content
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -115,6 +115,7 @@ defined( 'ABSPATH' ) || exit;
 										)
 									);
 									?>
+									<?php wp_nonce_field( 'woobewoo_cs_ajax_nonce' ); ?>
 									<button class="button button-primary button-hero" style="float: right; margin: 10px 0;height:35px;">
 										<i class="fa fa-upload"></i>
 										<?php esc_html_e('Send email', 'woo-currency')?>

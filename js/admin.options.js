@@ -408,6 +408,7 @@ function wcuInitPlugNotices() {
 								action: "addNoticeAction",
 								code: $notice.data("code"),
 								choice: "hide",
+								_wpnonce: WCU_DATA.ajaxNonce,
 							},
 						});
 					}
@@ -423,6 +424,7 @@ function wcuInitPlugNotices() {
 							action: "addNoticeAction",
 							code: $notice.data("code"),
 							choice: jQuery(this).data("statistic-code"),
+							_wpnonce: WCU_DATA.ajaxNonce,
 						},
 					});
 					$notice

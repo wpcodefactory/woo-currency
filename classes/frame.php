@@ -180,7 +180,7 @@ class frameWcu {
 	/**
 	 * Check permissions for action in controller by $code
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 *
 	 * @param string $code   Code of controller that need to be checked.
 	 * @param string $action Action that need to be checked.
@@ -243,7 +243,7 @@ class frameWcu {
 				if ( ! empty( $noncedMethods ) ) {
 					$noncedMethods = array_map( 'strtolower', $noncedMethods );
 					if ( in_array( $action, $noncedMethods ) ) {
-						$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : reqCfs::getVar( '_wpnonce' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+						$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : reqWcu::getVar( '_wpnonce' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 						if ( ! wp_verify_nonce( $nonce, $action ) ) {
 							die();
 						}

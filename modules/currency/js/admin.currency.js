@@ -1,7 +1,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Admin Currency JS
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -127,6 +127,7 @@ jQuery(document).ready(function ($) {
 				data: {
 					mod: "currency",
 					action: "getCurrencyRate",
+					_wpnonce: WCU_DATA.ajaxNonce,
 					currency_name: parent.find('[name="wcu_currencies[name][]"]').val(),
 					default_currency: form
 						.find('[name="wcu_currencies[etalon][]"][value="1"]')
@@ -548,9 +549,17 @@ function wcuLookPreviewAjax(moduleName) {
 			break;
 	}
 
+	var appendData = {
+		mod: divClass,
+		action: moduleName,
+	};
+	if (moduleName === "drawCurrencySwitcherAjax") {
+		appendData._wpnonce = WCU_DATA.ajaxNonce;
+	}
+
 	jQuery("#mainform").sendFormWcu({
 		data: jQuery(".form-table.moduleName" + divClass).serializeAnythingWcu(),
-		appendData: { mod: divClass, action: moduleName },
+		appendData: appendData,
 		onSuccess: function (res) {
 			if (!res.error) {
 				if (res.error) {

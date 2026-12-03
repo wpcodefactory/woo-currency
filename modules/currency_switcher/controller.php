@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - currency_switcherControllerWcu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -14,10 +14,17 @@ class currency_switcherControllerWcu extends controllerWcu { // phpcs:ignore Wor
 	/**
 	 * drawCurrencySwitcherAjax.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function drawCurrencySwitcherAjax() {
+		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
+
 		$res  = new responseWcu();
+		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
+			return $res->ajaxExec();
+		}
+
 		$data = escHtmlRecursively( reqWcu::get( 'post' ) );
 
 		if ( isset( $data ) && $data ) {

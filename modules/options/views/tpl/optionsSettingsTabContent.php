@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Options Settings Tab Content
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -115,6 +115,7 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 		<?php htmlWcu::echo_escaped_html( htmlWcu::hidden( 'mod', array( 'value' => 'options' ) ) ); ?>
 		<?php htmlWcu::echo_escaped_html( htmlWcu::hidden( 'action', array( 'value' => 'saveGroup' ) ) ); ?>
+		<?php wp_nonce_field( 'woobewoo_cs_ajax_nonce' ); ?>
 	</form>
 </section>
 <?php
