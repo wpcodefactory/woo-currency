@@ -1,10 +1,10 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - filegeneratorWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Filegenerator Class
+ *
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Class to generate fiels and output them in attachment by http (https) protocol
  */
-class filegeneratorWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Filegenerator { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
     static protected $_instances = array();
     protected $_filename = '';
     protected $_data = '';
@@ -23,10 +23,15 @@ class filegeneratorWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGl
         $this->_data = $data;
         $this->_type = strtolower($type);
     }
+    /**
+     * getInstance.
+     *
+     * @version 2.4.3
+     */
     static public function getInstance($filename, $data, $type) {
         $name = md5($filename. $data. $type);
         if(!isset(self::$_instances[$name])) {
-            self::$_instances[$name] = new filegeneratorWcu($filename, $data, $type);
+            self::$_instances[$name] = new WooBeWoo_CS_Filegenerator($filename, $data, $type);
         }
         return self::$_instances[$name];
     }

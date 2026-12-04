@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - pagesWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Pages Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class pagesWcu extends moduleWcu {
+class WooBeWoo_CS_Pages extends WooBeWoo_CS_Module {
     /**
      * Check if current page is Login page
      *

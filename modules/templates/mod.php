@@ -1,46 +1,49 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - templatesWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Templates Class
  *
  * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Modules
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class templatesWcu extends moduleWcu {
+class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 
 	protected $_styles = array();
 
 	/**
 	 * Init.
 	 *
-	 * @version 2.4.1
+	 * @version 2.4.3
 	 */
 	public function init() {
 		if ( is_admin() ) {
-			if ( $isAdminPlugOptsPage = frameWcu::_()->isAdminPlugOptsPage() ) {
+			if ( $isAdminPlugOptsPage = WooBeWoo_CS_Frame::_()->isAdminPlugOptsPage() ) {
 				$this->loadCoreJs();
 				$this->loadAdminCoreJs();
 				$this->loadCoreCss();
 				add_action( 'admin_enqueue_scripts', array( $this, 'load_selectwoo' ) );
-				frameWcu::_()->addScript( 'adminOptionsWcu', WCU_JS_PATH . 'admin.options.js', array(), false, true );
+				WooBeWoo_CS_Frame::_()->addScript( 'adminOptionsWcu', WCU_JS_PATH . 'admin.options.js', array(), false, true );
 				add_action( 'admin_enqueue_scripts', array( $this, 'loadMediaScripts' ) );
 				add_action( 'init', array( $this, 'connectAdditionalAdminAssets' ) );
 				// Some common styles - that need to be on all admin pages - be careful with them.
-				frameWcu::_()->addStyle( 'woobewoo-for-all-admin-' . WCU_CODE, WCU_CSS_PATH . 'woobewoo-for-all-admin.css' );
+				WooBeWoo_CS_Frame::_()->addStyle( 'woobewoo-for-all-admin-' . WCU_CODE, WCU_CSS_PATH . 'woobewoo-for-all-admin.css' );
 			}
-			frameWcu::_()->addScript( 'adminStartWcu', WCU_JS_PATH . 'admin.wcu.start.js', array(), false, true );
+			WooBeWoo_CS_Frame::_()->addScript( 'adminStartWcu', WCU_JS_PATH . 'admin.wcu.start.js', array(), false, true );
 		}
 		parent::init();
 	}
 
+	/**
+	 * connectAdditionalAdminAssets.
+	 *
+	 * @version 2.4.3
+	 */
 	public function connectAdditionalAdminAssets() {
 		if ( is_rtl() ) {
-			frameWcu::_()->addStyle( 'styleWcu-rtl', WCU_CSS_PATH . 'style-rtl.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'styleWcu-rtl', WCU_CSS_PATH . 'style-rtl.css' );
 		}
 	}
 
@@ -50,11 +53,16 @@ class templatesWcu extends moduleWcu {
 		}
 	}
 
+	/**
+	 * loadAdminCoreJs.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadAdminCoreJs() {
-		frameWcu::_()->addScript( 'jquery-ui-dialog' );
-		frameWcu::_()->addScript( 'jquery-ui-slider' );
-		frameWcu::_()->addScript( 'wp-color-picker' );
-		frameWcu::_()->addScript( 'icheck', WCU_JS_PATH . 'icheck.min.js' );
+		WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-dialog' );
+		WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-slider' );
+		WooBeWoo_CS_Frame::_()->addScript( 'wp-color-picker' );
+		WooBeWoo_CS_Frame::_()->addScript( 'icheck', WCU_JS_PATH . 'icheck.min.js' );
 		$this->loadTooltipster();
 	}
 
@@ -66,10 +74,10 @@ class templatesWcu extends moduleWcu {
 	public function loadCoreJs() {
 		static $loaded = false;
 		if ( ! $loaded ) {
-			frameWcu::_()->addScript( 'jquery' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jquery' );
 			$suf = WCU_MINIFY_ASSETS ? '.min' : '';
-			frameWcu::_()->addScript( 'commonWcu', WCU_JS_PATH . 'common' . $suf . '.js' );
-			frameWcu::_()->addScript( 'coreWcu', WCU_JS_PATH . 'core' . $suf . '.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'commonWcu', WCU_JS_PATH . 'common' . $suf . '.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'coreWcu', WCU_JS_PATH . 'core' . $suf . '.js' );
 
 			$ajaxurl = admin_url( 'admin-ajax.php' );
 			$jsData  = array(
@@ -79,31 +87,46 @@ class templatesWcu extends moduleWcu {
 				'loader'   => WCU_LOADER_IMG,
 				'close'    => WCU_IMG_PATH . 'cross.gif',
 				'ajaxurl'  => $ajaxurl,
-				'options'  => frameWcu::_()->getModule( 'options' )->getAllowedPublicOptions(),
+				'options'  => WooBeWoo_CS_Frame::_()->getModule( 'options' )->getAllowedPublicOptions(),
 				'WCU_CODE' => WCU_CODE,
 				'jsPath'   => WCU_JS_PATH,
 			);
 			if ( is_admin() ) {
-				$jsData['isPro']     = frameWcu::_()->getModule( 'promo' )->isPro();
-				$jsData['mainLink']  = frameWcu::_()->getModule( 'promo' )->getMainLink();
+				$jsData['isPro']     = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->isPro();
+				$jsData['mainLink']  = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getMainLink();
 				$jsData['isPreview'] = true;
 				$jsData['ajaxNonce'] = wp_create_nonce( 'woobewoo_cs_ajax_nonce' );
 			}
-			$jsData = dispatcherWcu::applyFilters( 'jsInitVariables', $jsData );
-			frameWcu::_()->addJSVar( 'coreWcu', 'WCU_DATA', $jsData );
+			$jsData = WooBeWoo_CS_Dispatcher::applyFilters( 'jsInitVariables', $jsData );
+			WooBeWoo_CS_Frame::_()->addJSVar( 'coreWcu', 'WCU_DATA', $jsData );
 			$loaded = true;
 		}
 	}
 
+	/**
+	 * loadTooltipster.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadTooltipster() {
-		frameWcu::_()->addScript( 'tooltipster', FrameWcu::_()->getModule( 'templates' )->getModPath() . 'lib/tooltipster/jquery.tooltipster.min.js' );
-		frameWcu::_()->addStyle( 'tooltipster', FrameWcu::_()->getModule( 'templates' )->getModPath() . 'lib/tooltipster/tooltipster.css' );
+		WooBeWoo_CS_Frame::_()->addScript( 'tooltipster', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'lib/tooltipster/jquery.tooltipster.min.js' );
+		WooBeWoo_CS_Frame::_()->addStyle( 'tooltipster', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'lib/tooltipster/tooltipster.css' );
 	}
 
+	/**
+	 * loadSlimscroll.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadSlimscroll() {
-		frameWcu::_()->addScript( 'jquery.slimscroll', WCU_JS_PATH . 'slimscroll.min.js' );
+		WooBeWoo_CS_Frame::_()->addScript( 'jquery.slimscroll', WCU_JS_PATH . 'slimscroll.min.js' );
 	}
 
+	/**
+	 * loadCoreCss.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadCoreCss() {
 		$this->_styles = array(
 			'styleWcu'         => array(
@@ -127,43 +150,58 @@ class templatesWcu extends moduleWcu {
 		);
 		foreach ( $this->_styles as $s => $sInfo ) {
 			if ( ! empty( $sInfo['path'] ) ) {
-				frameWcu::_()->addStyle( $s, $sInfo['path'] );
+				WooBeWoo_CS_Frame::_()->addStyle( $s, $sInfo['path'] );
 			} else {
-				frameWcu::_()->addStyle( $s );
+				WooBeWoo_CS_Frame::_()->addStyle( $s );
 			}
 		}
 		$this->loadFontAwesome();
 	}
 
+	/**
+	 * loadJqueryUi.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadJqueryUi() {
 		static $loaded = false;
 		if ( ! $loaded ) {
-			frameWcu::_()->addStyle( 'jquery-ui', WCU_CSS_PATH . 'jquery-ui.min.css' );
-			frameWcu::_()->addStyle( 'jquery-ui.structure', WCU_CSS_PATH . 'jquery-ui.structure.min.css' );
-			frameWcu::_()->addStyle( 'jquery-ui.theme', WCU_CSS_PATH . 'jquery-ui.theme.min.css' );
-			frameWcu::_()->addStyle( 'jquery-slider', WCU_CSS_PATH . 'jquery-slider.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui', WCU_CSS_PATH . 'jquery-ui.min.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui.structure', WCU_CSS_PATH . 'jquery-ui.structure.min.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui.theme', WCU_CSS_PATH . 'jquery-ui.theme.min.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-slider', WCU_CSS_PATH . 'jquery-slider.css' );
 			$loaded = true;
 		}
 	}
 
+	/**
+	 * loadJqGrid.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadJqGrid() {
 		static $loaded = false;
 		if ( ! $loaded ) {
 			$this->loadJqueryUi();
-			frameWcu::_()->addScript( 'jq-grid', FrameWcu::_()->getModule( 'templates' )->getModPath() . 'lib/jqgrid/jquery.jqGrid.min.js' );
-			frameWcu::_()->addStyle( 'jq-grid', FrameWcu::_()->getModule( 'templates' )->getModPath() . 'lib/jqgrid/ui.jqgrid.css' );
-			$langToLoad       = utilsWcu::getLangCode2Letter();
+			WooBeWoo_CS_Frame::_()->addScript( 'jq-grid', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'lib/jqgrid/jquery.jqGrid.min.js' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jq-grid', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'lib/jqgrid/ui.jqgrid.css' );
+			$langToLoad       = WooBeWoo_CS_Utils::getLangCode2Letter();
 			$availableLocales = array( 'ar', 'bg', 'bg1251', 'cat', 'cn', 'cs', 'da', 'de', 'dk', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'gl', 'he', 'hr', 'hr1250', 'hu', 'id', 'is', 'it', 'ja', 'kr', 'lt', 'mne', 'nl', 'no', 'pl', 'pt', 'pt', 'ro', 'ru', 'sk', 'sr', 'sr', 'sv', 'th', 'tr', 'tw', 'ua', 'vi' );
 			if ( ! in_array( $langToLoad, $availableLocales ) ) {
 				$langToLoad = 'en';
 			}
-			frameWcu::_()->addScript( 'jq-grid-lang', FrameWcu::_()->getModule( 'templates' )->getModPath() . 'lib/jqgrid/i18n/grid.locale-' . $langToLoad . '.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jq-grid-lang', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'lib/jqgrid/i18n/grid.locale-' . $langToLoad . '.js' );
 			$loaded = true;
 		}
 	}
 
+	/**
+	 * loadFontAwesome.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadFontAwesome() {
-		frameWcu::_()->addStyle( 'font-awesomeWcu', FrameWcu::_()->getModule( 'templates' )->getModPath() . 'css/font-awesome.min.css' );
+		WooBeWoo_CS_Frame::_()->addStyle( 'font-awesomeWcu', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'css/font-awesome.min.css' );
 	}
 
 	/**
@@ -181,57 +219,82 @@ class templatesWcu extends moduleWcu {
 		wp_enqueue_style( 'select2' );
 	}
 
+	/**
+	 * loadDatePicker.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadDatePicker() {
-		frameWcu::_()->addScript( 'jquery-ui-datepicker' );
+		WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-datepicker' );
 	}
 
+	/**
+	 * loadJqplot.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadJqplot() {
 		static $loaded = false;
 		if ( ! $loaded ) {
-			$jqplotDir = FrameWcu::_()->getModule( 'templates' )->getModPath() . 'lib/jqplot/';
+			$jqplotDir = WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'lib/jqplot/';
 
-			frameWcu::_()->addStyle( 'jquery.jqplot', $jqplotDir . 'jquery.jqplot.min.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery.jqplot', $jqplotDir . 'jquery.jqplot.min.css' );
 
-			frameWcu::_()->addScript( 'jplot', $jqplotDir . 'jquery.jqplot.min.js' );
-			frameWcu::_()->addScript( 'jqplot.canvasAxisLabelRenderer', $jqplotDir . 'jqplot.canvasAxisLabelRenderer.min.js' );
-			frameWcu::_()->addScript( 'jqplot.canvasTextRenderer', $jqplotDir . 'jqplot.canvasTextRenderer.min.js' );
-			frameWcu::_()->addScript( 'jqplot.dateAxisRenderer', $jqplotDir . 'jqplot.dateAxisRenderer.min.js' );
-			frameWcu::_()->addScript( 'jqplot.canvasAxisTickRenderer', $jqplotDir . 'jqplot.canvasAxisTickRenderer.min.js' );
-			frameWcu::_()->addScript( 'jqplot.highlighter', $jqplotDir . 'jqplot.highlighter.min.js' );
-			frameWcu::_()->addScript( 'jqplot.cursor', $jqplotDir . 'jqplot.cursor.min.js' );
-			frameWcu::_()->addScript( 'jqplot.barRenderer', $jqplotDir . 'jqplot.barRenderer.min.js' );
-			frameWcu::_()->addScript( 'jqplot.categoryAxisRenderer', $jqplotDir . 'jqplot.categoryAxisRenderer.min.js' );
-			frameWcu::_()->addScript( 'jqplot.pointLabels', $jqplotDir . 'jqplot.pointLabels.min.js' );
-			frameWcu::_()->addScript( 'jqplot.pieRenderer', $jqplotDir . 'jqplot.pieRenderer.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jplot', $jqplotDir . 'jquery.jqplot.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.canvasAxisLabelRenderer', $jqplotDir . 'jqplot.canvasAxisLabelRenderer.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.canvasTextRenderer', $jqplotDir . 'jqplot.canvasTextRenderer.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.dateAxisRenderer', $jqplotDir . 'jqplot.dateAxisRenderer.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.canvasAxisTickRenderer', $jqplotDir . 'jqplot.canvasAxisTickRenderer.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.highlighter', $jqplotDir . 'jqplot.highlighter.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.cursor', $jqplotDir . 'jqplot.cursor.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.barRenderer', $jqplotDir . 'jqplot.barRenderer.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.categoryAxisRenderer', $jqplotDir . 'jqplot.categoryAxisRenderer.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.pointLabels', $jqplotDir . 'jqplot.pointLabels.min.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jqplot.pieRenderer', $jqplotDir . 'jqplot.pieRenderer.min.js' );
 			$loaded = true;
 		}
 	}
 
+	/**
+	 * loadSortable.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadSortable() {
 		static $loaded = false;
 		if ( ! $loaded ) {
-			frameWcu::_()->addScript( 'jquery-ui-core' );
-			frameWcu::_()->addScript( 'jquery-ui-widget' );
-			frameWcu::_()->addScript( 'jquery-ui-mouse' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-core' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-widget' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-mouse' );
 
-			frameWcu::_()->addScript( 'jquery-ui-draggable' );
-			frameWcu::_()->addScript( 'jquery-ui-sortable' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-draggable' );
+			WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-sortable' );
 			$loaded = true;
 		}
 	}
 
+	/**
+	 * loadMagicAnims.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadMagicAnims() {
 		static $loaded = false;
 		if ( ! $loaded ) {
-			frameWcu::_()->addStyle( 'magic.anim', FrameWcu::_()->getModule( 'templates' )->getModPath() . 'css/magic.min.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'magic.anim', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'css/magic.min.css' );
 			$loaded = true;
 		}
 	}
 
+	/**
+	 * loadBootstrapSimple.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadBootstrapSimple() {
 		static $loaded = false;
 		if ( ! $loaded ) {
-			frameWcu::_()->addStyle( 'bootstrap-simple', WCU_CSS_PATH . 'bootstrap-simple.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'bootstrap-simple', WCU_CSS_PATH . 'bootstrap-simple.css' );
 			$loaded = true;
 		}
 	}

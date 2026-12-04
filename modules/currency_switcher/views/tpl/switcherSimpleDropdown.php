@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - switcher Simple Dropdown
  *
- * @version 2.4.0
+ * @version 2.4.3
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -121,7 +121,7 @@ foreach($this->displayRulesTab as $p) {
 
 </style>
 <div class="wcuCurrencySwitcherSimpleDropdown wcuCurrencySwitcher <?php echo esc_attr( $side_simple )?> <?php echo esc_attr( $layout ); ?> wcuCsdShow_<?php echo esc_attr( $show ); ?> wcuCsdToggleSwitcher_<?php echo esc_attr( $toggle_switcher ); ?> wcuCsdIconType_<?php echo esc_attr( $icon_type ); ?> wcuCsdIconSize_<?php echo esc_attr( $icon_size ); ?> wcuCsdShowBorder_<?php echo esc_attr( $show_border ); ?>" data-type="<?php echo esc_attr( $type ); ?>" style="display: none;">
-	<?php dispatcherWcu::doAction('beforeCurrencySwitcherList', $this->optionsParams); ?>
+	<?php WooBeWoo_CS_Dispatcher::doAction('beforeCurrencySwitcherList', $this->optionsParams); ?>
 	<ul>
 
 		<?php if ( ( ($layout === "horizontal") && ($side_simple === "left") ) || ($layout === "vertical") ) { ?>

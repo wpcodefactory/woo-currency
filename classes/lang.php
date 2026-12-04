@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - langWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Lang Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class langWcu {
+class WooBeWoo_CS_Lang {
 	static private $_codeStorage = array();
 	static private $_data = array();
 	/**

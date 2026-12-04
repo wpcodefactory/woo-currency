@@ -1,32 +1,37 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - validatorWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Validator Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class validatorWcu {
+class WooBeWoo_CS_Validator {
     static public $errors = array();
+    /**
+     * validate.
+     *
+     * @version 2.4.3
+     */
     static public function validate($field, $label = '', $validate = array()) {
         self::$errors = array();
-        if(is_object($field) && get_class($field) != 'fieldWcu') {
+        if(is_object($field) && get_class($field) != 'WooBeWoo_CS_Field') {
             $value = $field;
-            $field = new fieldWcuWcu('noMatter');
+            $field = new WooBeWoo_CS_Field( 'noMatter' );
             $field->label = $label;
             $field->setValue($value);
             $field->setValidation($validate);
         }
         if(!empty($field->validate)) {
             foreach($field->validate as $v) {
-                 if(method_exists('validatorWcu', $v))
+                 if(method_exists('WooBeWoo_CS_Validator', $v))
                     self::$v($field);
             }
         }
-        if(method_exists('validatorWcu', $field->type)) {
+        if(method_exists('WooBeWoo_CS_Validator', $field->type)) {
             $validate = $field->type;
             self::$validate($field);
         }
@@ -213,11 +218,11 @@ class validatorWcu {
     /**
      * getProductValidationMethods.
      *
-     * @version 2.4.0
+     * @version 2.4.3
      */
 	static public function getProductValidationMethods() {
 		$res = array();
-		$all = get_class_methods( 'validatorWcu' );
+		$all = get_class_methods( 'WooBeWoo_CS_Validator' );
 		foreach ( $all as $m ) {
 			if ( in_array( $m, array( 'int', 'none', 'string' ) ) ) {
 				$res[ $m ] = $m;
@@ -230,12 +235,12 @@ class validatorWcu {
 	/**
 	 * getUserValidationMethods.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	static public function getUserValidationMethods() {
 		// here validation for user fields
 		$res = array();
-		$all = get_class_methods( 'validatorWcu' );
+		$all = get_class_methods( 'WooBeWoo_CS_Validator' );
 		foreach ( $all as $m ) {
 			if ( in_array( $m, array( 'int', 'none', 'string', 'email', 'validLen' ) ) ) {
 				$res[ $m ] = $m;

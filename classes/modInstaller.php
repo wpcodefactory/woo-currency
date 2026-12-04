@@ -1,23 +1,23 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - modInstallerWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Mod_Installer Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class modInstallerWcu {
+class WooBeWoo_CS_Mod_Installer {
     static private $_current = array();
     /**
-     * Install new moduleWcu into plugin
-     * @param string $module new moduleWcu data (@see classes/tables/modules.php)
+     * Install new WooBeWoo_CS_Module into plugin
+     * @param string $module new WooBeWoo_CS_Module data (@see classes/tables/modules.php)
      * @param string $path path to the main plugin file from what module is installed
      * @return bool true - if install success, else - false
      *
-     * @version 2.4.0
+     * @version 2.4.3
      */
     static public function install($module, $path) {
         $exPlugDest = explode('plugins', $path);
@@ -33,46 +33,51 @@ class modInstallerWcu {
                 else
                     $filesMoved = true;     //Those modules doesn't need to move their files
                 if($filesMoved) {
-                    if(frameWcu::_()->getTable('modules')->exists($module['code'], 'code')) {
-                        frameWcu::_()->getTable('modules')->delete(array('code' => $module['code']));
+                    if(WooBeWoo_CS_Frame::_()->getTable('modules')->exists($module['code'], 'code')) {
+                        WooBeWoo_CS_Frame::_()->getTable('modules')->delete(array('code' => $module['code']));
                     }
 					if($module['code'] != 'license')
 						$module['active'] = 0;
-                    frameWcu::_()->getTable('modules')->insert($module);
+                    WooBeWoo_CS_Frame::_()->getTable('modules')->insert($module);
                     self::_runModuleInstall($module);
                     self::_installTables($module);
                     return true;
                 } else {
-	                errorsWcu::push(
+	                WooBeWoo_CS_Errors::push(
 						sprintf(
 							/* Translators: %s: Code. */
 							__( 'Move files for %s failed', 'woo-currency' ),
 							$module['code']
 						),
-						errorsWcu::MOD_INSTALL
+						WooBeWoo_CS_Errors::MOD_INSTALL
 	                );
                 }
             } else
-	            errorsWcu::push(
+	            WooBeWoo_CS_Errors::push(
 					sprintf(
 						/* Translators: %s: Code. */
 						__( '%s is not plugin module', 'woo-currency' ),
 						$module['code']
 					),
-					errorsWcu::MOD_INSTALL
+					WooBeWoo_CS_Errors::MOD_INSTALL
 	            );
         }
         return false;
     }
+    /**
+     * _runModuleInstall.
+     *
+     * @version 2.4.3
+     */
     static protected function _runModuleInstall($module, $action = 'install') {
         $moduleLocationDir = WCU_MODULES_DIR;
         if(!empty($module['ex_plug_dir']))
-            $moduleLocationDir = utilsWcu::getPluginDir( $module['ex_plug_dir'] );
+            $moduleLocationDir = WooBeWoo_CS_Utils::getPluginDir( $module['ex_plug_dir'] );
         if(is_dir($moduleLocationDir. $module['code'])) {
-			if(!class_exists($module['code']. strFirstUp(WCU_CODE))) {
-				importClassWcu($module['code']. strFirstUp(WCU_CODE), $moduleLocationDir. $module['code']. DS. 'mod.php');
-			}
             $moduleClass = toeGetClassNameWcu($module['code']);
+			if(!class_exists($moduleClass)) {
+				importClassWcu($moduleClass, $moduleLocationDir. $module['code']. DS. 'mod.php');
+			}
             $moduleObj = new $moduleClass($module);
             if($moduleObj) {
                 $moduleObj->$action();
@@ -90,7 +95,7 @@ class modInstallerWcu {
     /**
      * Move files to plugin modules directory.
      *
-     * @version 2.4.0
+     * @version 2.4.3
      *
      * @param string $code code for module
      * @param string $path path from what module will be moved
@@ -99,11 +104,11 @@ class modInstallerWcu {
 	static public function moveFiles( $code, $path ) {
 		if ( ! is_dir( WCU_MODULES_DIR . $code ) ) {
 			if ( wp_mkdir_p( WCU_MODULES_DIR . $code ) ) {
-				utilsWcu::copyDirectories( $path, WCU_MODULES_DIR . $code );
+				WooBeWoo_CS_Utils::copyDirectories( $path, WCU_MODULES_DIR . $code );
 
 				return true;
 			} else {
-				errorsWcu::push(
+				WooBeWoo_CS_Errors::push(
 					sprintf(
 						/* Translators: %s: Directory path. */
 						__( 'Cannot create module directory. Try to set permission to %s directory 755 or 777', 'woo-currency' ),
@@ -117,11 +122,16 @@ class modInstallerWcu {
 
 		return false;
 	}
+    /**
+     * _getPluginLocations.
+     *
+     * @version 2.4.3
+     */
     static private function _getPluginLocations() {
         $locations = array();
-        $plug = reqWcu::getVar('plugin');
+        $plug = WooBeWoo_CS_Req::getVar('plugin');
         if(empty($plug)) {
-            $plug = reqWcu::getVar('checked');
+            $plug = WooBeWoo_CS_Req::getVar('checked');
             $plug = $plug[0];
         }
         $locations['plugPath'] = plugin_basename( trim( $plug ) );
@@ -134,10 +144,10 @@ class modInstallerWcu {
 	/**
 	 * _getModulesFromXml.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     static private function _getModulesFromXml($xmlPath) {
-        if($xml = utilsWcu::getXml($xmlPath)) {
+        if($xml = WooBeWoo_CS_Utils::getXml($xmlPath)) {
             if(isset($xml->modules) && isset($xml->modules->mod)) {
                 $modules = array();
                 $xmlMods = $xml->modules->children();
@@ -145,13 +155,13 @@ class modInstallerWcu {
                     $modules[] = $mod;
                 }
                 if(empty($modules))
-                    errorsWcu::push(__('No modules were found in XML file', 'woo-currency'), errorsWcu::MOD_INSTALL);
+                    WooBeWoo_CS_Errors::push(__('No modules were found in XML file', 'woo-currency'), WooBeWoo_CS_Errors::MOD_INSTALL);
                 else
                     return $modules;
             } else
-                errorsWcu::push(__('Invalid XML file', 'woo-currency'), errorsWcu::MOD_INSTALL);
+                WooBeWoo_CS_Errors::push(__('Invalid XML file', 'woo-currency'), WooBeWoo_CS_Errors::MOD_INSTALL);
         } else
-            errorsWcu::push(__('No XML file were found', 'woo-currency'), errorsWcu::MOD_INSTALL);
+            WooBeWoo_CS_Errors::push(__('No XML file were found', 'woo-currency'), WooBeWoo_CS_Errors::MOD_INSTALL);
         return false;
     }
 
@@ -162,38 +172,38 @@ class modInstallerWcu {
 	 * @param string $path path to plugin file where modules is stored (__FILE__ for example)
 	 *
 	 * @return bool true if check ok, else - false
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	static public function check( $extPlugName = '' ) {
 		if ( WCU_TEST_MODE ) {
-			add_action( 'activated_plugin', array( frameWcu::_(), 'savePluginActivationErrors' ) );
+			add_action( 'activated_plugin', array( WooBeWoo_CS_Frame::_(), 'savePluginActivationErrors' ) );
 		}
 		$locations = self::_getPluginLocations();
 		if ( $modules = self::_getModulesFromXml( $locations['xmlPath'] ) ) {
 			foreach ( $modules as $m ) {
-				$modDataArr = utilsWcu::xmlNodeAttrsToArr( $m );
+				$modDataArr = WooBeWoo_CS_Utils::xmlNodeAttrsToArr( $m );
 				if ( ! empty( $modDataArr ) ) {
-					//If module Exists - just activate it, we can't check this using frameWcu::moduleExists because this will not work for multy-site WP
-					if ( frameWcu::_()->getTable( 'modules' )->exists( $modDataArr['code'], 'code' ) /*frameWcu::_()->moduleExists($modDataArr['code'])*/ ) {
+					//If module Exists - just activate it, we can't check this using WooBeWoo_CS_Frame::moduleExists because this will not work for multy-site WP
+					if ( WooBeWoo_CS_Frame::_()->getTable( 'modules' )->exists( $modDataArr['code'], 'code' ) /*WooBeWoo_CS_Frame::_()->moduleExists($modDataArr['code'])*/ ) {
 						self::activate( $modDataArr );
 					} else {                                           //  if not - install it
 						if ( ! self::install( $modDataArr, $locations['plugDir'] ) ) {
-							errorsWcu::push(
+							WooBeWoo_CS_Errors::push(
 								sprintf(
 									/* Translators: %s: Code. */
 									__( 'Install %s failed', 'woo-currency' ),
 									$modDataArr['code']
 								),
-								errorsWcu::MOD_INSTALL
+								WooBeWoo_CS_Errors::MOD_INSTALL
 							);
 						}
 					}
 				}
 			}
 		} else {
-			errorsWcu::push( __( 'Error Activate module', 'woo-currency' ), errorsWcu::MOD_INSTALL );
+			WooBeWoo_CS_Errors::push( __( 'Error Activate module', 'woo-currency' ), WooBeWoo_CS_Errors::MOD_INSTALL );
 		}
-		if ( errorsWcu::haveErrors( errorsWcu::MOD_INSTALL ) ) {
+		if ( WooBeWoo_CS_Errors::haveErrors( WooBeWoo_CS_Errors::MOD_INSTALL ) ) {
 			self::displayErrors();
 
 			return false;
@@ -214,24 +224,24 @@ class modInstallerWcu {
     /**
      * Deactivate module after deactivating external plugin.
      *
-     * @version 2.4.0
+     * @version 2.4.3
      */
     static public function deactivate() {
         $locations = self::_getPluginLocations();
         if($modules = self::_getModulesFromXml($locations['xmlPath'])) {
             foreach($modules as $m) {
-                $modDataArr = utilsWcu::xmlNodeAttrsToArr($m);
-                if(frameWcu::_()->moduleActive($modDataArr['code'])) { //If module is active - then deacivate it
-                    if(frameWcu::_()->getModule('options')->getModel('modules')->put(array(
-                        'id' => frameWcu::_()->getModule($modDataArr['code'])->getID(),
+                $modDataArr = WooBeWoo_CS_Utils::xmlNodeAttrsToArr($m);
+                if(WooBeWoo_CS_Frame::_()->moduleActive($modDataArr['code'])) { //If module is active - then deacivate it
+                    if(WooBeWoo_CS_Frame::_()->getModule('options')->getModel('modules')->put(array(
+                        'id' => WooBeWoo_CS_Frame::_()->getModule($modDataArr['code'])->getID(),
                         'active' => 0,
                     ))->error) {
-                        errorsWcu::push(__('Error Deactivation module', 'woo-currency'), errorsWcu::MOD_INSTALL);
+                        WooBeWoo_CS_Errors::push(__('Error Deactivation module', 'woo-currency'), WooBeWoo_CS_Errors::MOD_INSTALL);
                     }
                 }
             }
         }
-        if(errorsWcu::haveErrors(errorsWcu::MOD_INSTALL)) {
+        if(WooBeWoo_CS_Errors::haveErrors(WooBeWoo_CS_Errors::MOD_INSTALL)) {
             self::displayErrors(false);
             return false;
         }
@@ -240,21 +250,21 @@ class modInstallerWcu {
 	/**
 	 * activate.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     static public function activate($modDataArr) {
         $locations = self::_getPluginLocations();
         if($modules = self::_getModulesFromXml($locations['xmlPath'])) {
             foreach($modules as $m) {
-                $modDataArr = utilsWcu::xmlNodeAttrsToArr($m);
-                if(!frameWcu::_()->moduleActive($modDataArr['code'])) { //If module is not active - then acivate it
-                    if(frameWcu::_()->getModule('options')->getModel('modules')->put(array(
+                $modDataArr = WooBeWoo_CS_Utils::xmlNodeAttrsToArr($m);
+                if(!WooBeWoo_CS_Frame::_()->moduleActive($modDataArr['code'])) { //If module is not active - then acivate it
+                    if(WooBeWoo_CS_Frame::_()->getModule('options')->getModel('modules')->put(array(
                         'code' => $modDataArr['code'],
                         'active' => 1,
                     ))->error) {
-                        errorsWcu::push(__('Error Activating module', 'woo-currency'), errorsWcu::MOD_INSTALL);
+                        WooBeWoo_CS_Errors::push(__('Error Activating module', 'woo-currency'), WooBeWoo_CS_Errors::MOD_INSTALL);
                     } else {
-						$dbModData = frameWcu::_()->getModule('options')->getModel('modules')->get(array('code' => $modDataArr['code']));
+						$dbModData = WooBeWoo_CS_Frame::_()->getModule('options')->getModel('modules')->get(array('code' => $modDataArr['code']));
 						if(!empty($dbModData) && !empty($dbModData[0])) {
 							$modDataArr['ex_plug_dir'] = $dbModData[0]['ex_plug_dir'];
 						}
@@ -267,10 +277,10 @@ class modInstallerWcu {
     /**
      * Display all errors for module installer, must be used ONLY if You realy need it.
      *
-     * @version 2.4.0
+     * @version 2.4.3
      */
 	static public function displayErrors( $exit = true ) {
-		$errors = errorsWcu::get( errorsWcu::MOD_INSTALL );
+		$errors = WooBeWoo_CS_Errors::get( WooBeWoo_CS_Errors::MOD_INSTALL );
 		foreach ( $errors as $e ) {
 			echo '<b style="color: red;">' . esc_html( $e ) . '</b><br />';
 		}
@@ -278,41 +288,56 @@ class modInstallerWcu {
 			exit();
 		}
 	}
+    /**
+     * uninstall.
+     *
+     * @version 2.4.3
+     */
     static public function uninstall() {
         $locations = self::_getPluginLocations();
         if($modules = self::_getModulesFromXml($locations['xmlPath'])) {
             foreach($modules as $m) {
-                $modDataArr = utilsWcu::xmlNodeAttrsToArr($m);
+                $modDataArr = WooBeWoo_CS_Utils::xmlNodeAttrsToArr($m);
                 self::_uninstallTables($modDataArr);
-                frameWcu::_()->getModule('options')->getModel('modules')->delete(array('code' => $modDataArr['code']));
-                utilsWcu::deleteDir(WCU_MODULES_DIR. $modDataArr['code']);
+                WooBeWoo_CS_Frame::_()->getModule('options')->getModel('modules')->delete(array('code' => $modDataArr['code']));
+                WooBeWoo_CS_Utils::deleteDir(WCU_MODULES_DIR. $modDataArr['code']);
             }
         }
     }
+    /**
+     * _uninstallTables.
+     *
+     * @version 2.4.3
+     */
     static protected  function _uninstallTables($module) {
         if(is_dir(WCU_MODULES_DIR. $module['code']. DS. 'tables')) {
-            $tableFiles = utilsWcu::getFilesList(WCU_MODULES_DIR. $module['code']. DS. 'tables');
+            $tableFiles = WooBeWoo_CS_Utils::getFilesList(WCU_MODULES_DIR. $module['code']. DS. 'tables');
             if(!empty($tableNames)) {
                 foreach($tableFiles as $file) {
                     $tableName = str_replace('.php', '', $file);
-                    if(frameWcu::_()->getTable($tableName))
-                        frameWcu::_()->getTable($tableName)->uninstall();
+                    if(WooBeWoo_CS_Frame::_()->getTable($tableName))
+                        WooBeWoo_CS_Frame::_()->getTable($tableName)->uninstall();
                 }
             }
         }
     }
+    /**
+     * _installTables.
+     *
+     * @version 2.4.3
+     */
     static public function _installTables($module, $action = 'install') {
 		$modDir = empty($module['ex_plug_dir']) ? 
             WCU_MODULES_DIR. $module['code']. DS :
-            utilsWcu::getPluginDir($module['ex_plug_dir']). $module['code']. DS;
+            WooBeWoo_CS_Utils::getPluginDir($module['ex_plug_dir']). $module['code']. DS;
         if(is_dir($modDir. 'tables')) {
-            $tableFiles = utilsWcu::getFilesList($modDir. 'tables');
+            $tableFiles = WooBeWoo_CS_Utils::getFilesList($modDir. 'tables');
             if(!empty($tableFiles)) {
-                frameWcu::_()->extractTables($modDir. 'tables'. DS);
+                WooBeWoo_CS_Frame::_()->extractTables($modDir. 'tables'. DS);
                 foreach($tableFiles as $file) {
                     $tableName = str_replace('.php', '', $file);
-                    if(frameWcu::_()->getTable($tableName))
-                        frameWcu::_()->getTable($tableName)->$action();
+                    if(WooBeWoo_CS_Frame::_()->getTable($tableName))
+                        WooBeWoo_CS_Frame::_()->getTable($tableName)->$action();
                 }
             }
         }

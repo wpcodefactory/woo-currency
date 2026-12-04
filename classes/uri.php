@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - uriWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Uri Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class uriWcu {
+class WooBeWoo_CS_Uri {
 	/**
 	 * Tell link form method to replace symbols for special html caracters only for ONE output
 	 */

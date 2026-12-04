@@ -5,8 +5,6 @@
  * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -75,7 +73,7 @@ define( 'WCU_CURRENT', 'current' );
 define( 'WCU_EOL', "\n" );
 
 define( 'WCU_PLUGIN_INSTALLED', true );
-define( 'WCU_VERSION', '2.4.3-dev-20261203-2110' );
+define( 'WCU_VERSION', '2.4.3-dev-202612040925' );
 define( 'WCU_DEV_VER', 1 );
 define( 'WCU_USER', 'user' );
 

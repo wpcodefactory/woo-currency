@@ -1,6 +1,6 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currencyWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency Class
  *
  * @version 2.4.3
  *
@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class currencyWcu extends moduleWcu {
+class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 
 	public $currencyTabSlug = 'wcu_currency';
 	// it is better to use wp_options because woocommerce hooks need to already created table to try to get Currency Tab content
@@ -46,14 +46,14 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * Init method.
 	 *
-	 * @version 2.3.0
+	 * @version 2.4.3
 	 */
 	public function init() {
 		parent::init();
 
 		$this->initCurrency();
 
-		if ($optionsProModule = frameWcu::_()->getModule('options_pro')) {
+		if ($optionsProModule = WooBeWoo_CS_Frame::_()->getModule('options_pro')) {
 			$this->optionsPro = $optionsProModule->getModel()->getOptionsPro();
 		}
 
@@ -156,8 +156,8 @@ class currencyWcu extends moduleWcu {
 			add_filter( 'gform_currency', array( $this, 'get_gravity_forms_currency' ), 9999 );
 		}
 
-		dispatcherWcu::addAction('getChildrenMultipleTab', array($this->getView(), 'getChildrenMultipleTab'), 10, 1);
-		dispatcherWcu::addAction('getChildrenOneTab', array($this->getView(), 'getChildrenOneTab'), 10, 1);
+		WooBeWoo_CS_Dispatcher::addAction('getChildrenMultipleTab', array($this->getView(), 'getChildrenMultipleTab'), 10, 1);
+		WooBeWoo_CS_Dispatcher::addAction('getChildrenOneTab', array($this->getView(), 'getChildrenOneTab'), 10, 1);
 
 		add_action('widgets_init', array($this, 'overrideWcWidgetLayeredNavFilters'), 11);
 
@@ -225,9 +225,14 @@ class currencyWcu extends moduleWcu {
 		return $data;
 	}
 
+	/**
+	 * getFormatLocalizedPrice.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getFormatLocalizedPrice( $formated, $price ) {
 		global $theorder, $post;
-		if ( 0 != $price && is_admin() && is_object( $theorder ) && is_object( $post ) && utilsWcu::isOrderType($post->ID) ) {
+		if ( 0 != $price && is_admin() && is_object( $theorder ) && is_object( $post ) && WooBeWoo_CS_Utils::isOrderType($post->ID) ) {
 			$currentCurrency = $this->getCurrentCurrency();
 			$orderCurrency   = $theorder->get_currency();
 			if ( $currentCurrency !== $orderCurrency ) {
@@ -240,6 +245,11 @@ class currencyWcu extends moduleWcu {
 		return $formated;
 	}
 
+	/**
+	 * setOrderRate.
+	 *
+	 * @version 2.4.3
+	 */
 	public function setOrderRate( $currencies ) {
 		global $theorder;
 		$orderId       = null;
@@ -253,7 +263,7 @@ class currencyWcu extends moduleWcu {
 			$orderCurrency = $theorder->get_currency();
 		}
 		if ( ! is_null( $orderId ) && ! is_null( $orderCurrency ) ) {
-			$rate = utilsWcu::getOrderMeta($orderId, 'wcu_order_rate');
+			$rate = WooBeWoo_CS_Utils::getOrderMeta($orderId, 'wcu_order_rate');
 			if ( '' !== $rate && isset( $currencies[ $orderCurrency ] ) ) {
 				$currencies[ $orderCurrency ]['rate_custom'] = $rate;
 			}
@@ -519,7 +529,7 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * convertCustomCurrencies.
 	 *
-	 * @version 2.2.8
+	 * @version 2.4.3
 	 *
 	 * @param int|WC_Order $id Order or order ID.
 	 *
@@ -539,7 +549,7 @@ class currencyWcu extends moduleWcu {
 			$this->setCurrentCurrency( $paymentCurrency, true );
 			$paymentTotal = WC()->cart->get_total( 'edit' );
 
-			utilsWcu::updateOrderMeta($id, array('wcu_order_currency' => $paymentCurrency, 'wcu_order_total' => $paymentTotal));
+			WooBeWoo_CS_Utils::updateOrderMeta($id, array('wcu_order_currency' => $paymentCurrency, 'wcu_order_total' => $paymentTotal));
 
 			$this->setCurrentCurrency( $currentCurrency, true );
 		}
@@ -548,7 +558,7 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * controlPayPalSupportedCurrencies.
 	 *
-	 * @version 2.2.8
+	 * @version 2.4.3
 	 *
 	 * @param int|WC_Order $id Order or order ID.
 	 *
@@ -561,12 +571,12 @@ class currencyWcu extends moduleWcu {
 			$id = $id->get_id();
 		}
 		$currentCurrency = $this->getCurrentCurrency();
-		utilsWcu::updateOrderMeta($id, array('wcu_order_currency' => $currentCurrency, 'wcu_order_total' => WC()->cart->get_total('edit')));
+		WooBeWoo_CS_Utils::updateOrderMeta($id, array('wcu_order_currency' => $currentCurrency, 'wcu_order_total' => WC()->cart->get_total('edit')));
 		$options = $this->getModel()->getOptions();
 		if ( isset( $options['options']['save_order_rate'] ) && '1' === $options['options']['save_order_rate'] ) {
 			$currencies = $this->getCurrencies();
 			if ( isset( $currencies[ $currentCurrency ]['rate'] ) ) {
-				utilsWcu::updateOrderMeta($id, array('wcu_order_rate' => $currencies[$currentCurrency]['rate']));
+				WooBeWoo_CS_Utils::updateOrderMeta($id, array('wcu_order_rate' => $currencies[$currentCurrency]['rate']));
 			}
 		}
 
@@ -585,8 +595,13 @@ class currencyWcu extends moduleWcu {
 		}
 	}
 
+	/**
+	 * controlPrintfulCurrencies.
+	 *
+	 * @version 2.4.3
+	 */
 	public function controlPrintfulCurrencies( $id ) {
-		utilsWcu::updateOrderMeta($id, array('wcu_order_currency' => $this->getCurrentCurrency(), 'wcu_order_total' => $this->getCurrencyPrice(WC()->cart->get_total('edit'))));
+		WooBeWoo_CS_Utils::updateOrderMeta($id, array('wcu_order_currency' => $this->getCurrentCurrency(), 'wcu_order_total' => $this->getCurrencyPrice(WC()->cart->get_total('edit'))));
 
 		$order = wc_get_order($id);
 		$shippingMethod = $order->get_shipping_method();
@@ -918,11 +933,16 @@ class currencyWcu extends moduleWcu {
 		return $this->getModel()->getCurrencyPriceFormat($format);
 	}
 
+	/**
+	 * getTotalCurrencyPrice.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getTotalCurrencyPrice($price, $order) {
 		if ( is_object( $order ) ) {
 			self::$orderId = $order->get_id();
 			self::$orderCurrency = $order->get_currency();
-			$meta = utilsWcu::getOrderMeta(self::$orderId, '_order_total');
+			$meta = WooBeWoo_CS_Utils::getOrderMeta(self::$orderId, '_order_total');
 			if ( ! empty( $meta ) ) {
 				$price = $meta;
 			}
@@ -935,11 +955,16 @@ class currencyWcu extends moduleWcu {
 		return $this->getModel()->getCurrencyPrice($price, null);
 	}
 
+	/**
+	 * getCurrencyPrice.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCurrencyPrice($price, $product = null) {
 		if (is_checkout_pay_page()) {
 			return $price;
 		}
-		$tooltipModule = frameWcu::_()->getModule('currency_tooltip');
+		$tooltipModule = WooBeWoo_CS_Frame::_()->getModule('currency_tooltip');
 		if ( isset($tooltipModule) ) {
 			$tooltipModule->addTooltipHiddenField($price);
 		}
@@ -1020,7 +1045,7 @@ class currencyWcu extends moduleWcu {
 	 */
 	public function checkWoocommerceEmailActions($email_actions) {
 		global $post;
-		if (is_object($post) AND utilsWcu::isOrderType($post->ID)) {
+		if (is_object($post) AND WooBeWoo_CS_Utils::isOrderType($post->ID)) {
 			$currency = $this->getWcuOrderCurrency($post->ID);
 			if (!empty($currency)) {
 				$this->setCurrentCurrency($currency);
@@ -1130,8 +1155,13 @@ class currencyWcu extends moduleWcu {
 		return '';
 	}
 
+	/**
+	 * checkThePostOrder.
+	 *
+	 * @version 2.4.3
+	 */
 	public function checkThePostOrder($post) {
-		if (is_object($post) AND utilsWcu::isOrderType($post->ID)) {
+		if (is_object($post) AND WooBeWoo_CS_Utils::isOrderType($post->ID)) {
 			$currency = $this->getWcuOrderCurrency($post->ID);
 			if (!empty($currency)) {
 				$this->setCurrentCurrency($currency);
@@ -1158,7 +1188,7 @@ class currencyWcu extends moduleWcu {
 		}
 
 		$post = get_post( $post_id );
-		if ( is_object( $post ) and utilsWcu::isOrderType( $post->ID ) ) {
+		if ( is_object( $post ) and WooBeWoo_CS_Utils::isOrderType( $post->ID ) ) {
 			$currency = $this->getWcuOrderCurrency( $post->ID );
 			if ( ! empty( $currency ) ) {
 				$this->setCurrentCurrency( $currency );
@@ -1209,8 +1239,8 @@ class currencyWcu extends moduleWcu {
 	 */
 	public function getCurrencyTabContent() {
 		// Just make little notices here
-		if(!installerWcu::isUsed()) {
-			installerWcu::setUsed(); // Mark plugin as used - only one time
+		if(!WooBeWoo_CS_Installer::isUsed()) {
+			WooBeWoo_CS_Installer::setUsed(); // Mark plugin as used - only one time
 		}
 		$this->getView()->getCurrencyTabContent();
 	}
@@ -1261,13 +1291,13 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * getAllPagesListForSelect.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getAllPagesListForSelect() {
 		global $wpdb;
 		// We are not using wp methods here - as list can be very large - and it can take too much memory
 		$postTypesForPostsList = array('page', 'post', 'product', 'blog', 'grp_pages', 'documentation');
-		$allPages = dbWcu::get("SELECT ID, post_title FROM $wpdb->posts WHERE post_type IN ('". implode("','", $postTypesForPostsList). "') AND post_status IN ('publish','draft') ORDER BY post_title");
+		$allPages = WooBeWoo_CS_Db::get("SELECT ID, post_title FROM $wpdb->posts WHERE post_type IN ('". implode("','", $postTypesForPostsList). "') AND post_status IN ('publish','draft') ORDER BY post_title");
 		$array = array( WCU_HOME_PAGE_ID => __('Main Home page', 'woo-currency') );
 		if (!empty($allPages)) {
 			foreach ($allPages as $p) {
@@ -1277,10 +1307,15 @@ class currencyWcu extends moduleWcu {
 		return $array;
 	}
 
+	/**
+	 * getAllPagesListForSelectByType.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getAllPagesListForSelectByType($type) {
 		global $wpdb;
 		$postTypesForPostsList = array('page', 'post', 'product', 'blog', 'grp_pages', 'documentation');
-		$allPages = dbWcu::get("SELECT ID, post_title FROM $wpdb->posts WHERE post_type = '$type' AND post_status IN ('publish','draft') ORDER BY post_title");
+		$allPages = WooBeWoo_CS_Db::get("SELECT ID, post_title FROM $wpdb->posts WHERE post_type = '$type' AND post_status IN ('publish','draft') ORDER BY post_title");
 		$array = array();
 		if (!empty($allPages)) {
 			foreach ($allPages as $p) {
@@ -1372,9 +1407,14 @@ class currencyWcu extends moduleWcu {
 		return $show;
 	}
 
+	/**
+	 * getShowModule.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getShowModule($moduleName, $moduleIsPro = false) {
-		if ( !empty($moduleIsPro) && $moduleIsPro && frameWcu::_()->getModule('options_pro') ) {
-			$options = frameWcu::_()->getModule('options_pro')->getModel()->getOptionsPro();
+		if ( !empty($moduleIsPro) && $moduleIsPro && WooBeWoo_CS_Frame::_()->getModule('options_pro') ) {
+			$options = WooBeWoo_CS_Frame::_()->getModule('options_pro')->getModel()->getOptionsPro();
 		} else {
 			$options = $this->getModel()->getOptions();
 		}
@@ -1409,7 +1449,7 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * drawModuleAjax.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function drawModuleAjax( $moduleName, $data, $isPro = false ) {
 		$moduleName = isset( $moduleName ) ? $moduleName : '';
@@ -1435,19 +1475,19 @@ class currencyWcu extends moduleWcu {
 					$templateTypeDesign = isset( $data[ $moduleName ][ 'design_tab' ][ 'design' ] ) ? $data[ $moduleName ][ 'design_tab' ][ 'design' ] : '';
 					$templateTypeStyle = strtolower(isset( $data[ $moduleName ][ 'design_tab' ][ 'design' ] ) ? '.' . $data[ $moduleName ][ 'design_tab' ][ 'design' ] : '');
 				}
-				$styleLink = frameWcu::_()->getModule( $moduleName )->getModPath() . 'css/switcher.' . $templateType . $templateTypeStyle . '.css';
-				$styleLink2 = frameWcu::_()->getModule( $moduleName )->getModPath() . 'css/frontend.switcher.css';
-				$scriptLink = frameWcu::_()->getModule( $moduleName )->getModPath() . 'js/frontend.switcher.js';
+				$styleLink = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'css/switcher.' . $templateType . $templateTypeStyle . '.css';
+				$styleLink2 = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'css/frontend.switcher.css';
+				$scriptLink = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'js/frontend.switcher.js';
 			}
 
 			if ($moduleName === 'currency_converter') {
-				$styleLink = frameWcu::_()->getModule( $moduleName )->getModPath() . 'css/currency.converter.css';
-				$scriptLink = frameWcu::_()->getModule( $moduleName )->getModPath() . 'js/frontend.currency.converter.js';
+				$styleLink = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'css/currency.converter.css';
+				$scriptLink = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'js/frontend.currency.converter.js';
 			}
 
 			if ($moduleName === 'currency_rates') {
-				$styleLink = frameWcu::_()->getModule( $moduleName )->getModPath() . 'css/currency.rates.css';
-				$scriptLink = frameWcu::_()->getModule( $moduleName )->getModPath() . 'js/frontend.currency.rates.js';
+				$styleLink = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'css/currency.rates.css';
+				$scriptLink = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'js/frontend.currency.rates.js';
 			}
 
 			if ( ! empty( $styleLink2 ) ) {
@@ -1460,7 +1500,7 @@ class currencyWcu extends moduleWcu {
 				$scripts[] = $scriptLink;
 			}
 
-			$resHtml .= frameWcu::_()->getModule( $moduleName )->drawModule( $data );
+			$resHtml .= WooBeWoo_CS_Frame::_()->getModule( $moduleName )->drawModule( $data );
 		}
 
 		return array(
@@ -1472,18 +1512,28 @@ class currencyWcu extends moduleWcu {
 		);
 	}
 
+	/**
+	 * getWcuOrderCurrency.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getWcuOrderCurrency( $orderId ) {
-		$currency = utilsWcu::getOrderMeta($orderId, 'wcu_order_currency');
+		$currency = WooBeWoo_CS_Utils::getOrderMeta($orderId, 'wcu_order_currency');
 		if (empty($currency)) {
-			$currency = utilsWcu::getOrderMeta($orderId, '_order_currency');
+			$currency = WooBeWoo_CS_Utils::getOrderMeta($orderId, '_order_currency');
 		}
 
 		return $currency;
 	}
 
+	/**
+	 * getDefaultOptions.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getDefaultOptions() {
 
-		$optionsProModule = frameWcu::_()->getModule('options_pro');
+		$optionsProModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
 		if ($optionsProModule) {
 			$optionsPro = $optionsProModule->getProModuleDefaultOptions();
 		}
@@ -1502,7 +1552,7 @@ class currencyWcu extends moduleWcu {
 				'flag_enabled'           => '0',
 				'disable_uris'           => '',
 			),
-			'currency_switcher' => frameWcu::_()->getModule('currency_switcher')->getDefaultOptions(),
+			'currency_switcher' => WooBeWoo_CS_Frame::_()->getModule('currency_switcher')->getDefaultOptions(),
 		);
 
 		if (!empty($optionsPro) && $optionsPro) {
@@ -1515,7 +1565,7 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * getOptionsParams.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getOptionsParams() {
 		// row_classes - specific classes for option row.
@@ -1535,7 +1585,7 @@ class currencyWcu extends moduleWcu {
 		// row_hide - the value of parent option, when child option will be hidden
 		// row_hide_with_all - hide sub-option when currency switcher is disabled (it is useful for sub options of base switcher's options)
 
-		$optionsProModule = frameWcu::_()->getModule('options_pro');
+		$optionsProModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
 		if ($optionsProModule) {
 			$optionsPro = $optionsProModule->getProModuleOptionsParams();
 			if (method_exists($optionsProModule, 'getProCurrencyAgregator')) {
@@ -1543,7 +1593,7 @@ class currencyWcu extends moduleWcu {
 			}
 		}
 
-		$updateRates = frameWcu::_()->getModule('update_rates');
+		$updateRates = WooBeWoo_CS_Frame::_()->getModule('update_rates');
 
 		$options = array(
 			'currencies' => array(),
@@ -1748,7 +1798,7 @@ class currencyWcu extends moduleWcu {
 					'label' => __('Disable URIs', 'woo-currency'),
 				),
 			),
-			'currency_switcher' => frameWcu::_()->getModule('currency_switcher')->getOptionsParams(),
+			'currency_switcher' => WooBeWoo_CS_Frame::_()->getModule('currency_switcher')->getOptionsParams(),
 		);
 
 		if (!empty($optionsPro) && $optionsPro) {
@@ -1776,6 +1826,11 @@ class currencyWcu extends moduleWcu {
 		);
 	}
 
+	/**
+	 * getCurrencySymbolsList.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCurrencySymbolsList($isMerge = true) {
 		$currencySymbols = array(
 			'USD' => '&#36;',
@@ -1931,7 +1986,7 @@ class currencyWcu extends moduleWcu {
 		);
 		$cryptoCurrencyList = $this->getCryptoCurrencyList();
 		$currencySymbols = array_merge( $currencySymbols, $cryptoCurrencyList);
-		$customSymbols = frameWcu::_()->getModule('custom_symbols');
+		$customSymbols = WooBeWoo_CS_Frame::_()->getModule('custom_symbols');
 		if ( $customSymbols && $isMerge && $currencyUserSymbols = $customSymbols->getModel()->getCurrencyUserSymbols() ) {
 					if (!empty($currencyUserSymbols) && $currencyUserSymbols) {
 						$currencySymbols = array_merge($currencyUserSymbols, $currencySymbols);
@@ -1984,17 +2039,27 @@ class currencyWcu extends moduleWcu {
 		return str_replace($rus, $lat, $str);
 	}
 
+	/**
+	 * overrideWcWidgetLayeredNavFilters.
+	 *
+	 * @version 2.4.3
+	 */
 	public function overrideWcWidgetLayeredNavFilters() {
 		if (class_exists('WC_Widget_Layered_Nav_Filters')) {
 			unregister_widget('WC_Widget_Layered_Nav_Filters');
 			include(WCU_MODULES_DIR . 'currency/includes/class-wcu_widget_layered_nav_filters.php');
-			register_widget( 'Wcu_Widget_Layered_Nav_Filters' );
+			register_widget( 'WooBeWoo_CS_Widget_Layered_Nav_Filters' );
 		}
 	}
 
+	/**
+	 * loadProductsFilter.
+	 *
+	 * @version 2.4.3
+	 */
 	public function loadProductsFilter( $q ) {
-		$countryCode  = frameWcu::_()->getModule( 'geoip_rules' )->getUserCountryCode();
-		$currencyCode = frameWcu::_()->getModule( 'geoip_rules' )->getCurrencyCodeByCountry( $countryCode );
+		$countryCode  = WooBeWoo_CS_Frame::_()->getModule( 'geoip_rules' )->getUserCountryCode();
+		$currencyCode = WooBeWoo_CS_Frame::_()->getModule( 'geoip_rules' )->getCurrencyCodeByCountry( $countryCode );
 		if ( '' !== $currencyCode ) {
 			$metaQuery[] = array( 'key' => 'wcu_currency_unavailable_' . $currencyCode, 'compare' => 'NOT EXISTS' );
 			if ( $q instanceof WP_Query ) {
@@ -2011,12 +2076,12 @@ class currencyWcu extends moduleWcu {
 	/**
 	 * checkAvailabilityForCountry.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function checkAvailabilityForCountry( $preempt, $wp_query ) {
 		if (is_single()) {
-			$countryCode  = frameWcu::_()->getModule( 'geoip_rules' )->getUserCountryCode();
-			$currencyCode = frameWcu::_()->getModule( 'geoip_rules' )->getCurrencyCodeByCountry( $countryCode );
+			$countryCode  = WooBeWoo_CS_Frame::_()->getModule( 'geoip_rules' )->getUserCountryCode();
+			$currencyCode = WooBeWoo_CS_Frame::_()->getModule( 'geoip_rules' )->getCurrencyCodeByCountry( $countryCode );
 			if ( '' !== $currencyCode ) {
 				$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 				$isUnavailable = get_post_meta( url_to_postid( $request_uri ), 'wcu_currency_unavailable_' . $currencyCode );

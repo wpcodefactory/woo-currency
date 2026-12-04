@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - reqWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Req Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class reqWcu {
+class WooBeWoo_CS_Req {
     static protected $_requestData;
     static protected $_requestMethod;
 
@@ -23,8 +23,13 @@ class reqWcu {
 		// Empty for now
     }
 
+	/**
+	 * startSession.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function startSession() {
-		if(!utilsWcu::isSessionStarted()) {
+		if(!WooBeWoo_CS_Utils::isSessionStarted()) {
 			session_start();
 		}
 	}
@@ -37,7 +42,7 @@ class reqWcu {
 	 * @param mixed $default default value - will be returned if $name wasn't found
 	 *
 	 * @return mixed value of a variable, if didn't found - $default (NULL by default)
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 *
 	 */
 	static public function getVar( $name, $from = 'all', $default = null ) {
@@ -88,7 +93,7 @@ class reqWcu {
 					$value =  map_deep( wp_unslash( $_SERVER[ $name ] ), 'sanitize_text_field' );
 					if ( is_string( $value ) && strpos( $value, '_JSON:' ) === 0 ) {
 						$value = explode( '_JSON:', $value );
-						$value = WooBeWoo_PF_Utils::jsonDecode( array_pop( $value ) );
+						$value = WooBeWoo_CS_Utils::jsonDecode( array_pop( $value ) );
 					}
 					return $value;
 				}
@@ -98,7 +103,7 @@ class reqWcu {
 					$value = map_deep( wp_unslash( $_COOKIE[ $name ] ), 'sanitize_text_field' );
 					if ( is_string( $value ) && strpos( $value, '_JSON:' ) === 0 ) {
 						$value = explode( '_JSON:', $value );
-						$value = WooBeWoo_PF_Utils::jsonDecode( array_pop( $value ) );
+						$value = WooBeWoo_CS_Utils::jsonDecode( array_pop( $value ) );
 					}
 
 					return $value;
@@ -112,6 +117,11 @@ class reqWcu {
 		$val = self::getVar($name, $from);
 		return empty($val);
 	}
+    /**
+     * setVar.
+     *
+     * @version 2.4.3
+     */
     static public function setVar($name, $val, $in = 'input', $params = array()) {
         $in = strtolower($in);
         switch($in) {
@@ -128,7 +138,7 @@ class reqWcu {
 				$expire = isset($params['expire']) ? time() + $params['expire'] : 0;
 				$path = isset($params['path']) ? $params['path'] : '/';
 				if(is_array($val) || is_object($val)) {
-					$saveVal = '_JSON:'. utilsWcu::jsonEncode( $val );
+					$saveVal = '_JSON:'. WooBeWoo_CS_Utils::jsonEncode( $val );
 				} else {
 					$saveVal = $val;
 				}

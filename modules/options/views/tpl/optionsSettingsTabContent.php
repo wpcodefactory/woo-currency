@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 	<form id="wcuSettingsForm" class="wcuInputsWithDescrForm">
 		<div class="woobewoo-item woobewoo-panel">
 			<div id="containerWrapper">
-				<a href="<?php echo esc_url( frameWcu::_()->getModule( 'currency' )->getCurrencyTabUrl() ); ?>" class="button button-primary">
+				<a href="<?php echo esc_url( WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getCurrencyTabUrl() ); ?>" class="button button-primary">
 					<?php esc_html_e( 'Go to Woo Currency Settings', 'woo-currency' ); ?>
 				</a><br/>
 				<span class="description">
@@ -68,12 +68,12 @@ defined( 'ABSPATH' ) || exit;
 													printf(
 														/* Translators: %s: Date. */
 														esc_html__( 'Turned On %s', 'woo-currency' ),
-														esc_html( dateWcu::_( $opt['changed_on'] ) )
+														esc_html( WooBeWoo_CS_Date::_( $opt['changed_on'] ) )
 													) :
 													printf(
 														/* Translators: %s: Date. */
 														esc_html__( 'Turned Off %s', 'woo-currency' ),
-														esc_html( dateWcu::_( $opt['changed_on'] ) )
+														esc_html( WooBeWoo_CS_Date::_( $opt['changed_on'] ) )
 													);
 												?>
 											</span>
@@ -90,7 +90,7 @@ defined( 'ABSPATH' ) || exit;
 										<i class="fa fa-question woobewoo-tooltip" title="<?php echo esc_html( $opt['desc'] ); ?>"></i>
 									</td>
 									<td class="col-w-1perc">
-										<?php htmlWcu::echo_escaped_html( htmlWcu::$htmlType( 'opt_values[' . $optKey . ']', $htmlOpts ) ); ?>
+										<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::$htmlType( 'opt_values[' . $optKey . ']', $htmlOpts ) ); ?>
 									</td>
 									<td class="col-w-60perc">
 										<div id="wcuFormOptDetails_<?php echo esc_attr( $optKey ); ?>" class="wcuOptDetailsShell">
@@ -113,8 +113,8 @@ defined( 'ABSPATH' ) || exit;
 				<div style="clear: both;"></div>
 			</div>
 		</div>
-		<?php htmlWcu::echo_escaped_html( htmlWcu::hidden( 'mod', array( 'value' => 'options' ) ) ); ?>
-		<?php htmlWcu::echo_escaped_html( htmlWcu::hidden( 'action', array( 'value' => 'saveGroup' ) ) ); ?>
+		<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'mod', array( 'value' => 'options' ) ) ); ?>
+		<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'action', array( 'value' => 'saveGroup' ) ) ); ?>
 		<?php wp_nonce_field( 'woobewoo_cs_ajax_nonce' ); ?>
 	</form>
 </section>

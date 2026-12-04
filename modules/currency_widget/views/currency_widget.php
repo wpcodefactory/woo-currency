@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currency_widgetViewWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Widget_View Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class currency_widgetViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 	public function displayForm($data, $widget, $template) {
 		$this->addCommonValidation();
 		$this->addCommonAdminAssets();
@@ -19,14 +19,14 @@ class currency_widgetViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingC
 	/**
 	 * displayWidget.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function displayWidget($instance, $template) {
 		if(class_exists('WooCommerce')) {
 			wp_enqueue_script( 'wp-color-picker' );
 			wp_enqueue_style( 'wp-color-picker' );
-			frameWcu::_()->getModule('templates')->loadCoreJs();
-			frameWcu::_()->addScript( 'frontend-currency-widget', $this->getModule()->getModPath() . 'js/frontend-currency-widget.js' );
+			WooBeWoo_CS_Frame::_()->getModule('templates')->loadCoreJs();
+			WooBeWoo_CS_Frame::_()->addScript( 'frontend-currency-widget', $this->getModule()->getModPath() . 'js/frontend-currency-widget.js' );
 
 			$show = false;
 			$showOn = !empty($instance['show_on']) ? $instance['show_on'] : 'both';
@@ -58,7 +58,7 @@ class currency_widgetViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingC
 				$showFlags = false;
 				$moduleFlags = false;
 
-				if (!empty(frameWcu::_()->getModule('flags'))) {
+				if (!empty(WooBeWoo_CS_Frame::_()->getModule('flags'))) {
 					if ( ($showAs === 'flags') || $showFlagDropdown || $showFlagCurrencyList ) {
 						$showFlags = true;
 					}
@@ -82,9 +82,9 @@ class currency_widgetViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingC
 				$this->assign('moduleFlags', $moduleFlags);
 				$this->assign('showFlags', $showFlags);
 				$this->assign('randId', $randId);
-				$this->assign('currentCurrency', frameWcu::_()->getModule('currency')->getCurrentCurrency());
-				frameWcu::_()->getModule('templates')->loadFontAwesome();
-				frameWcu::_()->addStyle('widget.' . $template, $this->getModule()->getModPath(). 'css/widget.' . $template . '.css');
+				$this->assign('currentCurrency', WooBeWoo_CS_Frame::_()->getModule('currency')->getCurrentCurrency());
+				WooBeWoo_CS_Frame::_()->getModule('templates')->loadFontAwesome();
+				WooBeWoo_CS_Frame::_()->addStyle('widget.' . $template, $this->getModule()->getModPath(). 'css/widget.' . $template . '.css');
 
 				return parent::getContent($template . 'Widget');
 
@@ -92,8 +92,13 @@ class currency_widgetViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingC
 
 		}
 	}
+	/**
+	 * addCommonAdminAssets.
+	 *
+	 * @version 2.4.3
+	 */
 	public function addCommonAdminAssets() {
-		frameWcu::_()->addStyle('wcu.widgets', $this->getModule()->getModPath(). 'css/wcu.widgets.css');
+		WooBeWoo_CS_Frame::_()->addStyle('wcu.widgets', $this->getModule()->getModPath(). 'css/wcu.widgets.css');
 	}
 	/**
 	 * addCommonValidation.
@@ -106,12 +111,17 @@ class currency_widgetViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingC
 		}
 		return false;
 	}
+	/**
+	 * getCurrenciesOpts.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCurrenciesOpts($template, $labelType, $showFlags) {
-		$currencies = frameWcu::_()->getModule('currency')->getModel()->getCurrencies();
-		$currencySymbols = frameWcu::_()->getModule('currency')->getCurrencySymbols();
-		$options = frameWcu::_()->getModule('currency')->getModel()->getOptions();
+		$currencies = WooBeWoo_CS_Frame::_()->getModule('currency')->getModel()->getCurrencies();
+		$currencySymbols = WooBeWoo_CS_Frame::_()->getModule('currency')->getCurrencySymbols();
+		$options = WooBeWoo_CS_Frame::_()->getModule('currency')->getModel()->getOptions();
 		if ( $showFlags ) {
-			$flagsList = frameWcu::_()->getModule('flags')->getFlagsList();
+			$flagsList = WooBeWoo_CS_Frame::_()->getModule('flags')->getFlagsList();
 		}
 		$currenciesOpts = array();
 		foreach($currencies as $c) {

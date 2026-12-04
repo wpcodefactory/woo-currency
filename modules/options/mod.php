@@ -1,6 +1,6 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - optionsWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Options Class
  *
  * @version 2.4.3
  *
@@ -9,14 +9,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class optionsWcu extends moduleWcu {
+class WooBeWoo_CS_Options extends WooBeWoo_CS_Module {
 	private $_tabs = array();
 	private $_options = array();
 	private $_optionsToCategoires = array(); // For faster search
 
+	/**
+	 * init.
+	 *
+	 * @version 2.4.3
+	 */
 	public function init() {
 		add_action('init', array($this, 'initAllOptValues'), 99); // It should be init after all languages was inited (frame::connectLang)
-		dispatcherWcu::addFilter('mainAdminTabs', array($this, 'addAdminTab'));
+		WooBeWoo_CS_Dispatcher::addFilter('mainAdminTabs', array($this, 'addAdminTab'));
 	}
 	public function initAllOptValues() {
 		// Just to make sure - that we loaded all default options values
@@ -51,8 +56,8 @@ class optionsWcu extends moduleWcu {
 	 * @version 2.4.3
 	 */
 	public function getAdminPage() {
-		if(!installerWcu::isUsed()) {
-			installerWcu::setUsed(); // Mark plugin as used - only one time
+		if(!WooBeWoo_CS_Installer::isUsed()) {
+			WooBeWoo_CS_Installer::setUsed(); // Mark plugin as used - only one time
 		}
 		return $this->getView()->getAdminPage();
 	}
@@ -73,11 +78,11 @@ class optionsWcu extends moduleWcu {
 	/**
 	 * getTabs.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getTabs() {
 		if(empty($this->_tabs)) {
-			$this->_tabs = dispatcherWcu::applyFilters('mainAdminTabs', array());
+			$this->_tabs = WooBeWoo_CS_Dispatcher::applyFilters('mainAdminTabs', array());
 			foreach($this->_tabs as $tabKey => $tab) {
 				if(!isset($this->_tabs[ $tabKey ]['url'])) {
 					$this->_tabs[ $tabKey ]['url'] = $this->getTabUrl( $tabKey );
@@ -103,14 +108,24 @@ class optionsWcu extends moduleWcu {
 	public function getTabContent() {
 		return $this->getView()->getTabContent();
 	}
+	/**
+	 * getActiveTab.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getActiveTab() {
-		$reqTab = sanitize_text_field(reqWcu::getVar('tab'));
+		$reqTab = sanitize_text_field(WooBeWoo_CS_Req::getVar('tab'));
 		return empty($reqTab) ? 'settings' : $reqTab;
 	}
+	/**
+	 * getTabUrl.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getTabUrl($tab = '') {
 		static $mainUrl;
 		if(empty($mainUrl)) {
-			$mainUrl = frameWcu::_()->getModule('adminmenu')->getMainLink();
+			$mainUrl = WooBeWoo_CS_Frame::_()->getModule('adminmenu')->getMainLink();
 		}
 		return empty($tab) ? $mainUrl : $mainUrl. '&tab='. $tab;
 	}
@@ -131,7 +146,7 @@ class optionsWcu extends moduleWcu {
 	/**
 	 * getAll.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getAll() {
 		if(empty($this->_options)) {
@@ -139,7 +154,7 @@ class optionsWcu extends moduleWcu {
 			 if (empty($defSendmailPath) && !stristr($defSendmailPath, 'sendmail')) {
 				$defSendmailPath = '/usr/sbin/sendmail';
 			}
-			$this->_options = dispatcherWcu::applyFilters('optionsDefine', array(
+			$this->_options = WooBeWoo_CS_Dispatcher::applyFilters('optionsDefine', array(
 				'general' => array(
 					'label' => __('General', 'woo-currency'),
 					'opts' => array(
@@ -147,12 +162,12 @@ class optionsWcu extends moduleWcu {
 					),
 				),
 			));
-			$isPro = frameWcu::_()->getModule('promo')->isPro();
+			$isPro = WooBeWoo_CS_Frame::_()->getModule('promo')->isPro();
 			foreach($this->_options as $catKey => $cData) {
 				foreach($cData['opts'] as $optKey => $opt) {
 					$this->_optionsToCategoires[ $optKey ] = $catKey;
 					if(isset($opt['pro']) && !$isPro) {
-						$this->_options[ $catKey ]['opts'][ $optKey ]['pro'] = frameWcu::_()->getModule('promo')->generateMainLink('utm_source=plugin&utm_medium='. $optKey. '&utm_campaign=woo-currency');
+						$this->_options[ $catKey ]['opts'][ $optKey ]['pro'] = WooBeWoo_CS_Frame::_()->getModule('promo')->generateMainLink('utm_source=plugin&utm_medium='. $optKey. '&utm_campaign=woo-currency');
 					}
 				}
 			}

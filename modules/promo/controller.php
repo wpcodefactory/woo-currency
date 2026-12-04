@@ -1,6 +1,6 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce -  promoControllerWcu Class
+ * WBW Currency Switcher for WooCommerce -  WooBeWoo_CS_Promo_Controller Class
  *
  * @version 2.4.3
  *
@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Promo_Controller extends WooBeWoo_CS_Controller { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 
 	/**
 	 * sendContact.
@@ -19,8 +19,8 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 	public function sendContact() {
 		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
 
-		$res  = new responseWcu();
-		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+		$res  = new WooBeWoo_CS_Response();
+		if ( ! current_user_can( WooBeWoo_CS_Frame::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
 			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
 			return $res->ajaxExec();
 		}
@@ -31,7 +31,7 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 			$res->pushError( __( 'Please don\'t send contact requests so often - wait for response for your previous requests.', 'woo-currency' ) );
 			$res->ajaxExec();
 		}
-        $data = reqWcu::get('post');
+        $data = WooBeWoo_CS_Req::get('post');
         $fields = $this->getModule()->getContactFormFields();
 		foreach($fields as $fName => $fData) {
 			$validate = isset($fData['validate']) ? $fData['validate'] : false;
@@ -75,10 +75,10 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 					$data[ $fName ] = $fData['options'][ $data[ $fName ] ];
                 $msg .= '<b>'. $fData['label']. '</b>: '. nl2br($data[ $fName ]). '<br />';
             }
-			if(frameWcu::_()->getModule('mail')->send('support@woobewoo.zendesk.com', $data['subject'], $msg, $data['name'], $data['email'])) {
+			if(WooBeWoo_CS_Frame::_()->getModule('mail')->send('support@woobewoo.zendesk.com', $data['subject'], $msg, $data['name'], $data['email'])) {
 				update_option(WCU_CODE. '_last__time_contact_send', $time);
 			} else {
-				$res->pushError( frameWcu::_()->getModule('mail')->getMailErrors() );
+				$res->pushError( WooBeWoo_CS_Frame::_()->getModule('mail')->getMailErrors() );
 			}
 			
 		}
@@ -93,16 +93,16 @@ class promoControllerWcu extends controllerWcu { // phpcs:ignore WordPress.Namin
 	public function addNoticeAction() {
 		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
 
-		$res  = new responseWcu();
-		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+		$res  = new WooBeWoo_CS_Response();
+		if ( ! current_user_can( WooBeWoo_CS_Frame::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
 			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
 			return $res->ajaxExec();
 		}
 
-		$code = reqWcu::getVar('code', 'post');
-		$choice = reqWcu::getVar('choice', 'post');
+		$code = WooBeWoo_CS_Req::getVar('code', 'post');
+		$choice = WooBeWoo_CS_Req::getVar('choice', 'post');
 		if(!empty($code) && !empty($choice)) {
-			$optModel = frameWcu::_()->getModule('options')->getModel();
+			$optModel = WooBeWoo_CS_Frame::_()->getModule('options')->getModel();
 			switch($choice) {
 				case 'hide':
 					$optModel->save('hide_'. $code, 1);

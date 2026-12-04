@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - fieldWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Field Class
  *
  * @author woobewoo
  *
- * @version 2.4.0
+ * @version 2.4.3
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class fieldWcu {
+class WooBeWoo_CS_Field {
 
 	public $name        = '';
 	public $html        = '';
@@ -33,7 +33,7 @@ class fieldWcu {
 	/**
 	 * Name of method in table object to prepare data before insert / update operations
 	 */
-	public $adapt = array('htmlWcu' => '', 'dbFrom' => '', 'dbTo' => '');
+	public $adapt = array('html' => '', 'dbFrom' => '', 'dbTo' => '');
 
 	/**
 	 * Init database field representation
@@ -88,13 +88,16 @@ class fieldWcu {
 
 	/**
 	 * Set $value property.
+	 *
+	 * @version 2.4.3
+	 *
 	 * Sure - it is public and can be set directly, but it can be more
 	 * comfortable to use this method in future
 	 * @param mixed $value value to be set
 	 */
 	public function setValue($value, $fromDB = false) {
 		if(isset($this->adapt['dbFrom']) && $this->adapt['dbFrom'] && $fromDB)
-			$value = fieldAdapterWcu::_($value, $this->adapt['dbFrom'], fieldAdapterWcu::DB);
+			$value = WooBeWoo_CS_Field_Adapter::_($value, $this->adapt['dbFrom'], WooBeWoo_CS_Field_Adapter::DB);
 		$this->value = $value;
 	}
 
@@ -141,10 +144,10 @@ class fieldWcu {
 	/**
 	 * drawHtml.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function drawHtml($tag, $id) {
-		if(method_exists('htmlWcu', $this->html)) {
+		if(method_exists('WooBeWoo_CS_Html', $this->html)) {
 			$method = $this->html;
 			if(!empty($this->value))
 				$this->htmlParams['value'] = $this->value;
@@ -154,13 +157,13 @@ class fieldWcu {
 				}
 			}
 			if($this->adapt['html']) {
-				fieldAdapterWcu::_($this, $this->adapt['html'], fieldAdapterWcu::HTML);
+				WooBeWoo_CS_Field_Adapter::_($this, $this->adapt['html'], WooBeWoo_CS_Field_Adapter::HTML);
 			}
 			$params = $this->processParams($tag, $id);
 			if ($params != '')
 				return $params;
 			if ($this->name == 'default_value') {
-				$optionsFromDb = frameWcu::_()->getModule('optionsWcu')->getHelper()->getOptions($id);
+				$optionsFromDb = WooBeWoo_CS_Frame::_()->getModule('options')->getHelper()->getOptions($id);
 				if (!empty($optionsFromDb)) {
 					$options = array(0 => __('Select', 'woo-currency'));
 					foreach($optionsFromDb as $k => $v)
@@ -169,10 +172,10 @@ class fieldWcu {
 					$this->htmlParams['optionsWcu'] = $options;
 				}
 			}
-			$htmlContent = htmlWcu::$method($this->name, $this->htmlParams);
+			$htmlContent = WooBeWoo_CS_Html::$method($this->name, $this->htmlParams);
 			if(!empty($this->errorEl)) {
 				if(is_bool($this->errorEl))
-					$errorEl = '<div class="toeErrorForField toe_'. htmlWcu::nameToClassId($this->name). '"></div>';
+					$errorEl = '<div class="toeErrorForField toe_'. WooBeWoo_CS_Html::nameToClassId($this->name). '"></div>';
 				else    //if it is string
 					$errorEl = $this->errorEl;
 				$htmlContent .= $errorEl;
@@ -185,16 +188,16 @@ class fieldWcu {
 	/**
 	 * displayValue.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function displayValue( $echo = false ) {
 		$value = '';
 		switch($this->html) {
 			case 'countryList':
-				$value = fieldAdapterWcu::displayCountry($this->value);
+				$value = WooBeWoo_CS_Field_Adapter::displayCountry($this->value);
 				break;
 			case 'statesList':
-				$value = fieldAdapterWcu::displayState($this->value);
+				$value = WooBeWoo_CS_Field_Adapter::displayState($this->value);
 				break;
 			case 'checkboxlist':
 				$options = $this->getHtmlParam('optionsWcu');
@@ -240,7 +243,7 @@ class fieldWcu {
 				break;
 		}
 		if ( $echo ) {
-			htmlWcu::echo_escaped_html( $value );
+			WooBeWoo_CS_Html::echo_escaped_html( $value );
 		} else {
 			return $value;
 		}
@@ -249,19 +252,19 @@ class fieldWcu {
 	/**
 	 * showValue.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function showValue() {
-		htmlWcu::echo_escaped_html( $this->displayValue() );
+		WooBeWoo_CS_Html::echo_escaped_html( $this->displayValue() );
 	}
 
 	/**
 	 * display.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function display($tag = 1, $id = 0) {
-		htmlWcu::echo_escaped_html( $this->drawHtml($tag, $id) );
+		WooBeWoo_CS_Html::echo_escaped_html( $this->drawHtml($tag, $id) );
 	}
 
 	public function addHtmlParam($name, $value) {
@@ -284,7 +287,9 @@ class fieldWcu {
 	}
 
 	/**
-	 * Function to display userfields in front-end
+	 * Function to display userfields in front-end.
+	 *
+	 * @version 2.4.3
 	 *
 	 * @param string $name
 	 * @param mixed $fieldValue
@@ -292,7 +297,7 @@ class fieldWcu {
 	 */
 	public function viewField($name, $fieldValue = '') {
 		$method = $this->html;
-		$options = frameWcu::_()->getModule('optionsWcu')->getHelper()->getOptions($this->id);
+		$options = WooBeWoo_CS_Frame::_()->getModule('options')->getHelper()->getOptions($this->id);
 		$attrs = '';
 		if (is_object($this->htmlParams['attr']) && count($this->htmlParams['attr']) > 0) {
 			foreach ($this->htmlParams['attr'] as $attribute=>$value) {
@@ -311,9 +316,9 @@ class fieldWcu {
 		}
 		$params = array('optionsWcu'=>$options, 'attrs' => $attrs, 'value' => $fieldValue, 'checked' => $checked);
 		$output = '';
-		if(method_exists('htmlWcu', $method)) {
-			$output .= htmlWcu::$method($name, $params);
-			$output .= htmlWcu::hidden('extra_field['.$this->name.']',array('value'=>$this->id));
+		if(method_exists('WooBeWoo_CS_Html', $method)) {
+			$output .= WooBeWoo_CS_Html::$method($name, $params);
+			$output .= WooBeWoo_CS_Html::hidden('extra_field['.$this->name.']',array('value'=>$this->id));
 		}
 		return $output;
 	}
@@ -328,11 +333,14 @@ class fieldWcu {
 	}
 
 	/**
-	 * Check if the element exists in array
+	 * Check if the element exists in array.
+	 *
+	 * @version 2.4.3
+	 *
 	 * @param array $param
 	 */
 	function checkVarFromParam($param, $element) {
-		return utilsWcu::xmlAttrToStr($param, $element);
+		return WooBeWoo_CS_Utils::xmlAttrToStr($param, $element);
 	}
 
 	/**
@@ -381,17 +389,17 @@ class fieldWcu {
 	/**
 	 * Displays the config options for given module.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 *
 	 * @param string $module
 	 * @param array $addDefaultOptions - if you want to add some additionsl options - specify it here
 	 */
 	public function drawConfig($module, $additionalOptions = array()) {
-		if(!frameWcu::_()->getModule($module))
+		if(!WooBeWoo_CS_Frame::_()->getModule($module))
 			return false;
 		// check for xml file with params structure
-		if(frameWcu::_()->getModule($module)->isExternal())
-			$config_xml = frameWcu::_()->getModule($module)->getModDir(). 'mod.xml';
+		if(WooBeWoo_CS_Frame::_()->getModule($module)->isExternal())
+			$config_xml = WooBeWoo_CS_Frame::_()->getModule($module)->getModDir(). 'mod.xml';
 		else
 			$config_xml = WCU_MODULES_DIR.$module.DS.'mod.xml';
 
@@ -449,7 +457,7 @@ class fieldWcu {
 							$hmodule = $module;
 						}
 						// calling the helper class
-						$helper = frameWcu::_()->getModule($hmodule)->getHelper();
+						$helper = WooBeWoo_CS_Frame::_()->getModule($hmodule)->getHelper();
 						if ($helper) {
 							// calling the helper method for current option
 							if (method_exists($helper, $helper_name))
@@ -477,7 +485,7 @@ class fieldWcu {
 						$output .= '<a class="toeOptTip" tip="' . $configOptions[ $key ]['description'] . '"></a>';
 					}
 					$output .= '</label><br />';
-					$output .= htmlWcu::$method($name,$htmlParams).'<br />';
+					$output .= WooBeWoo_CS_Html::$method($name,$htmlParams).'<br />';
 					$output .= '</div>';
 				}
 				$i++;
@@ -490,10 +498,10 @@ class fieldWcu {
 	/**
 	 * displayConfig.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function displayConfig( $module ) {
-		htmlWcu::echo_escaped_html( $this->drawConfig( $module ) );
+		WooBeWoo_CS_Html::echo_escaped_html( $this->drawConfig( $module ) );
 	}
 
 	/**

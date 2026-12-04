@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currencyViewWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_View Class
  *
- * @version 2.2.1
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class currencyViewWcu extends viewWcu {
+class WooBeWoo_CS_Currency_View extends WooBeWoo_CS_View {
 
 	/**
 	 * moduleTab.
@@ -142,7 +142,7 @@ class currencyViewWcu extends viewWcu {
 	/**
 	 * getCurrencyTabContent.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getCurrencyTabContent() {
 
@@ -152,31 +152,31 @@ class currencyViewWcu extends viewWcu {
 		$defOptions = $module->getDefaultOptions();
 		$currencies = $model->getCurrencies();
 
-		$customSymbolsModule = frameWcu::_()->getModule('custom_symbols');
+		$customSymbolsModule = WooBeWoo_CS_Frame::_()->getModule('custom_symbols');
 		if($customSymbolsModule){
 			$currenciesSymbols = $customSymbolsModule->getModel()->getCurrencyUserSymbols();
 		}
 
-		$flagsModule = frameWcu::_()->getModule('flags');
+		$flagsModule = WooBeWoo_CS_Frame::_()->getModule('flags');
 		if($flagsModule){
 			$this->assign('flagsModule', $flagsModule);
 		}
 
-		$optionsProModule = frameWcu::_()->getModule('options_pro');
+		$optionsProModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
 		if($optionsProModule){
 			$this->assign('optionsProModule', $optionsProModule);
 		}
 
 		$currencies = array_merge(array(array()), $currencies);
-		frameWcu::_()->getModule('templates')->loadBootstrapSimple();
-		frameWcu::_()->getModule('templates')->loadFontAwesome();
-		frameWcu::_()->addStyle('admin.currency', $module->getModPath() . 'css/admin.currency.css');
-		frameWcu::_()->addScript('wp.tabs', WCU_JS_PATH. 'wp.tabs.js');
-		frameWcu::_()->addScript('admin.currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'));
+		WooBeWoo_CS_Frame::_()->getModule('templates')->loadBootstrapSimple();
+		WooBeWoo_CS_Frame::_()->getModule('templates')->loadFontAwesome();
+		WooBeWoo_CS_Frame::_()->addStyle('admin.currency', $module->getModPath() . 'css/admin.currency.css');
+		WooBeWoo_CS_Frame::_()->addScript('wp.tabs', WCU_JS_PATH. 'wp.tabs.js');
+		WooBeWoo_CS_Frame::_()->addScript('admin.currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'));
 
-		frameWcu::_()->addScript('cookie.handler', WCU_JS_PATH. 'CookieHandler.js');
-		frameWcu::_()->addScript('admin.currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'cookie.handler', 'currency.flag_handler'));
-		frameWcu::_()->addJSVar('admin.currency', 'wcuCssPath', WCU_CSS_PATH);
+		WooBeWoo_CS_Frame::_()->addScript('cookie.handler', WCU_JS_PATH. 'CookieHandler.js');
+		WooBeWoo_CS_Frame::_()->addScript('admin.currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'cookie.handler', 'currency.flag_handler'));
+		WooBeWoo_CS_Frame::_()->addJSVar('admin.currency', 'wcuCssPath', WCU_CSS_PATH);
 
 		$this->assign('curDbOpt', $module->currencyDbOpt);
 		$this->assign('optDbOpt', $module->optionsDbOpt);
@@ -187,13 +187,15 @@ class currencyViewWcu extends viewWcu {
 		$this->assign('defPos', 'left');
 		$this->assign('customSymbolsModule', $customSymbolsModule);
 		$this->assign('modulePath', $module->getModPath() );
-		$this->assign('pluginLink', frameWcu::_()->getModule('promo')->getMainLink() );
+		$this->assign('pluginLink', WooBeWoo_CS_Frame::_()->getModule('promo')->getMainLink() );
 
 		parent::display('currencyTabContent');
 	}
 
 	/**
 	 * getChildrenOneTab.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getChildrenOneTab($array) {
 		$module      = $this->getModule();
@@ -202,9 +204,9 @@ class currencyViewWcu extends viewWcu {
 		if (
 			!empty($moduleIsPro) &&
 			$moduleIsPro &&
-			frameWcu::_()->getModule('options_pro')
+			WooBeWoo_CS_Frame::_()->getModule('options_pro')
 		) {
-			$options = frameWcu::_()->getModule('options_pro')->getModel()->getOptionsPro();
+			$options = WooBeWoo_CS_Frame::_()->getModule('options_pro')->getModel()->getOptionsPro();
 		} else {
 			$options = $model->getOptions();
 		}
@@ -217,6 +219,8 @@ class currencyViewWcu extends viewWcu {
 
 	/**
 	 * getChildrenMultipleTab.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getChildrenMultipleTab($array) {
 		$module          = $this->getModule();
@@ -225,9 +229,9 @@ class currencyViewWcu extends viewWcu {
 		$showPreviewAjax = !empty($array[3]) ? $array[3] : false;
 		if (
 			$moduleIsPro &&
-			frameWcu::_()->getModule('options_pro')
+			WooBeWoo_CS_Frame::_()->getModule('options_pro')
 		) {
-			$options = frameWcu::_()->getModule('options_pro')->getModel()->getOptionsPro();
+			$options = WooBeWoo_CS_Frame::_()->getModule('options_pro')->getModel()->getOptionsPro();
 		} else {
 			$options = $model->getOptions();
 		}

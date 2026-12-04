@@ -242,7 +242,7 @@ function wcuInitCustomCheckRadio(selector) {
 			radioClass: "iradio_minimal",
 		})
 		.on("ifChanged", function (e) {
-			// for checkboxHiddenVal type, see class htmlWcu
+			// for checkboxHiddenVal type, see class WooBeWoo_CS_Html
 			jQuery(this).trigger("change");
 			if (jQuery(this).hasClass("cbox")) {
 				var parentRow = jQuery(this).parents(".jqgrow:first");

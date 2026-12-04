@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - optionsViewWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Options_View Class
  *
- * @version 2.2.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class optionsViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 
 	/**
 	 * tabs.
@@ -98,6 +98,8 @@ class optionsViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventio
 
 	/**
 	 * getAdminPage.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getAdminPage() {
 		$tabs = $this->getModule()->getTabs();
@@ -112,14 +114,14 @@ class optionsViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventio
 				$activeTab = $tab['child_of'];
 			}
 		}
-		frameWcu::_()->addJSVar('adminOptionsWcu', 'wcuActiveTab', $activeTab);
+		WooBeWoo_CS_Frame::_()->addJSVar('adminOptionsWcu', 'wcuActiveTab', $activeTab);
 		$this->assign('tabs', $tabs);
 		$this->assign('activeTab', $activeTab);
 		$this->assign('content', $content);
 		$this->assign('mainUrl', $this->getModule()->getTabUrl());
 		$this->assign('activeParentTabs', $activeParentTabs);
-		$this->assign('breadcrumbs', frameWcu::_()->getModule('admin_nav')->getView()->getBreadcrumbs());
-		$this->assign('mainLink', frameWcu::_()->getModule('promo')->getMainLink());
+		$this->assign('breadcrumbs', WooBeWoo_CS_Frame::_()->getModule('admin_nav')->getView()->getBreadcrumbs());
+		$this->assign('mainLink', WooBeWoo_CS_Frame::_()->getModule('promo')->getMainLink());
 
 		parent::display('optionsAdminPage');
 	}
@@ -137,9 +139,11 @@ class optionsViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventio
 
 	/**
 	 * getTabContent.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getTabContent() {
-		frameWcu::_()->addScript('admin.mainoptions', $this->getModule()->getModPath(). 'js/admin.mainoptions.js');
+		WooBeWoo_CS_Frame::_()->addScript('admin.mainoptions', $this->getModule()->getModPath(). 'js/admin.mainoptions.js');
 		return parent::getContent('optionsAdminMain');
 	}
 
@@ -174,14 +178,16 @@ class optionsViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventio
 
 	/**
 	 * getSettingsTabContent.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getSettingsTabContent() {
-		frameWcu::_()->addScript('admin.settings', $this->getModule()->getModPath(). 'js/admin.settings.js');
-		frameWcu::_()->getModule('templates')->loadJqueryUi();
+		WooBeWoo_CS_Frame::_()->addScript('admin.settings', $this->getModule()->getModPath(). 'js/admin.settings.js');
+		WooBeWoo_CS_Frame::_()->getModule('templates')->loadJqueryUi();
 
-		$options = frameWcu::_()->getModule('options')->getAll();
+		$options = WooBeWoo_CS_Frame::_()->getModule('options')->getAll();
 		$this->assign('options', $options);
-		$this->assign('exportAllSubscribersUrl', uriWcu::mod('subscribe', 'getWpCsvList'));
+		$this->assign('exportAllSubscribersUrl', WooBeWoo_CS_Uri::mod('subscribe', 'getWpCsvList'));
 		return parent::getContent('optionsSettingsTabContent');
 	}
 

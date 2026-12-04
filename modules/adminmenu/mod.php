@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - adminmenuWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Adminmenu Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class adminmenuWcu extends moduleWcu {
+class WooBeWoo_CS_Adminmenu extends WooBeWoo_CS_Module {
 	protected $_mainSlug = 'woo-currency';
 	private $_mainCap = 'manage_options';
     public function init() {
@@ -38,20 +38,25 @@ class adminmenuWcu extends moduleWcu {
 		array_push($links, '<a title="'. __('Spread the word!', 'woo-currency'). '" href="https://plus.google.com/share?url='. urlencode($mainLink). '" target="_blank" class="dashicons-before dashicons-googleplus"></a>');
 		return $links;
 	}
+	/**
+	 * initMenu.
+	 *
+	 * @version 2.4.3
+	 */
 	public function initMenu() {
 		$mainCap = $this->getMainCap();
-		$mainSlug = dispatcherWcu::applyFilters('adminMenuMainSlug', $this->_mainSlug);
+		$mainSlug = WooBeWoo_CS_Dispatcher::applyFilters('adminMenuMainSlug', $this->_mainSlug);
 		$mainMenuPageOptions = array(
 			'page_title' => WCU_WP_PLUGIN_NAME,
 			'menu_title' => WCU_WP_PLUGIN_NAME,
 			'capability' => $mainCap,
 			'menu_slug' => $mainSlug,
-			'function' => array(frameWcu::_()->getModule('options'), 'getAdminPage'));
-		$mainMenuPageOptions = dispatcherWcu::applyFilters('adminMenuMainOption', $mainMenuPageOptions);
+			'function' => array(WooBeWoo_CS_Frame::_()->getModule('options'), 'getAdminPage'));
+		$mainMenuPageOptions = WooBeWoo_CS_Dispatcher::applyFilters('adminMenuMainOption', $mainMenuPageOptions);
         add_menu_page($mainMenuPageOptions['page_title'], $mainMenuPageOptions['menu_title'], $mainMenuPageOptions['capability'], $mainMenuPageOptions['menu_slug'], $mainMenuPageOptions['function'], 'dashicons-products');
 		//remove duplicated WP menu item
 		add_submenu_page($mainMenuPageOptions['menu_slug'], '', '', $mainMenuPageOptions['capability'], $mainMenuPageOptions['menu_slug'], $mainMenuPageOptions['function']);
-		$tabs = frameWcu::_()->getModule('options')->getTabs();
+		$tabs = WooBeWoo_CS_Frame::_()->getModule('options')->getTabs();
 		$subMenus = array();
 		foreach($tabs as $tKey => $tab) {
 			if($tKey == 'main_page') continue;	// Top level menu item - is main page, avoid place it 2 times
@@ -62,18 +67,28 @@ class adminmenuWcu extends moduleWcu {
 				'title' => $tab['label'], 'capability' => $mainCap, 'menu_slug' => 'admin.php?page='. $mainSlug. '&tab='. $tKey, 'function' => '',
 			);
 		}
-		$subMenus = dispatcherWcu::applyFilters('adminMenuOptions', $subMenus);
+		$subMenus = WooBeWoo_CS_Dispatcher::applyFilters('adminMenuOptions', $subMenus);
 		foreach($subMenus as $opt) {
 			add_submenu_page($mainSlug, $opt['title'], $opt['title'], $opt['capability'], $opt['menu_slug'], $opt['function']);
 		}
 	}
+	/**
+	 * getMainLink.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getMainLink() {
-		return uriWcu::_(array('baseUrl' => admin_url('admin.php'), 'page' => $this->getMainSlug()));
+		return WooBeWoo_CS_Uri::_(array('baseUrl' => admin_url('admin.php'), 'page' => $this->getMainSlug()));
 	}
 	public function getMainSlug() {
 		return $this->_mainSlug;
 	}
+	/**
+	 * getMainCap.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getMainCap() {
-		return dispatcherWcu::applyFilters('adminMenuAccessCap', $this->_mainCap);
+		return WooBeWoo_CS_Dispatcher::applyFilters('adminMenuAccessCap', $this->_mainCap);
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Children One Tab
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -40,7 +40,7 @@ if (!empty($moduleIsPro) && $moduleIsPro) {
             </td>
             <td class="col-md-7 forminp">
                 <?php $htmlField = $opt['html'];?>
-                <?php htmlWcu::echo_escaped_html( htmlWcu::$htmlField( "{$optionsDb}[{$index}][{$key}]", $opt['params'] ) ); ?>
+                <?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::$htmlField( "{$optionsDb}[{$index}][{$key}]", $opt['params'] ) ); ?>
             </td>
         </tr>
         <?php }?>

@@ -1,6 +1,6 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currencyControllerWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Controller Class
  *
  * @version 2.4.3
  *
@@ -9,17 +9,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class currencyControllerWcu extends controllerWcu {
+class WooBeWoo_CS_Currency_Controller extends WooBeWoo_CS_Controller {
 
 	/**
 	 * saveCurrencyTab.
 	 *
-	 * @version 2.2.6
+	 * @version 2.4.3
 	 */
 	public function saveCurrencyTab() {
 
-		$res = new responseWcu();
-		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+		$res = new WooBeWoo_CS_Response();
+		if ( ! current_user_can( WooBeWoo_CS_Frame::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
 			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
 			return $res->ajaxExec();
 		}
@@ -27,26 +27,26 @@ class currencyControllerWcu extends controllerWcu {
 
 
 		$module = $this->getModule();
-		$currencies = reqWcu::getVar($module->currencyDbOpt);
-		$options = reqWcu::getVar($module->optionsDbOpt);
+		$currencies = WooBeWoo_CS_Req::getVar($module->currencyDbOpt);
+		$options = WooBeWoo_CS_Req::getVar($module->optionsDbOpt);
 
 		$this->getModel()->saveCurrencies($currencies);
 
-		$customSymbolsModule = frameWcu::_()->getModule('custom_symbols');
+		$customSymbolsModule = WooBeWoo_CS_Frame::_()->getModule('custom_symbols');
 		if ($customSymbolsModule) {
-			$currenciesSymbols = reqWcu::getVar($customSymbolsModule->currencyDbOptSymbols);
+			$currenciesSymbols = WooBeWoo_CS_Req::getVar($customSymbolsModule->currencyDbOptSymbols);
 			$customSymbolsModule->getModel('custom_symbols')->saveCurrenciesSymbols($currenciesSymbols);
 		}
 
-		$optionsProModule = frameWcu::_()->getModule('options_pro');
+		$optionsProModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
 		if ($optionsProModule) {
-			$optionsPro = reqWcu::getVar($module->optionsDbOptPro);
+			$optionsPro = WooBeWoo_CS_Req::getVar($module->optionsDbOptPro);
 			$optionsProModule->getModel()->saveOptionsProParams($optionsPro);
 		}
 
 		$this->getModel()->saveOptions($options);
 
-		$updateRates = frameWcu::_()->getModule('update_rates');
+		$updateRates = WooBeWoo_CS_Frame::_()->getModule('update_rates');
 		$module->getModel()::$savedCurrencies = null;
 
 		return $res->ajaxExec();
@@ -60,13 +60,13 @@ class currencyControllerWcu extends controllerWcu {
 	public function saveCurrenciesList() {
 		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
 
-		$res  = new responseWcu();
-		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+		$res  = new WooBeWoo_CS_Response();
+		if ( ! current_user_can( WooBeWoo_CS_Frame::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
 			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
 			return $res->ajaxExec();
 		}
 
-		parse_str(reqWcu::getVar('currencies', 'all', ''), $currencies);
+		parse_str(WooBeWoo_CS_Req::getVar('currencies', 'all', ''), $currencies);
 
 		$this->getModel()->saveCurrencies($currencies[$this->getModule()->currencyDbOpt]);
 
@@ -81,14 +81,14 @@ class currencyControllerWcu extends controllerWcu {
 	public function getCurrencyRate() {
 		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
 
-		$res  = new responseWcu();
-		if ( ! current_user_can( frameWcu::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
+		$res  = new WooBeWoo_CS_Response();
+		if ( ! current_user_can( WooBeWoo_CS_Frame::_()->getModule( 'adminmenu' )->getMainCap() ) ) {
 			$res->pushError( esc_html__( 'You are not allowed to perform this action.', 'woo-currency' ) );
 			return $res->ajaxExec();
 		}
 
-		$fromCurrency = reqWcu::getVar('default_currency');
-		$toCurrency = reqWcu::getVar('currency_name');
+		$fromCurrency = WooBeWoo_CS_Req::getVar('default_currency');
+		$toCurrency = WooBeWoo_CS_Req::getVar('currency_name');
 		$rate = $this->getModel()->getCurrencyRate($fromCurrency, $toCurrency);
 
 		if ($rate) {

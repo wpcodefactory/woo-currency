@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Currency Converter Widget
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -95,8 +95,8 @@ if ( ! $this->moduleFlags ) {
 			) { ?>
 				<div class="wcuCol-md-12 wcuCol-xs-12 wcuMargin">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							"amount",
 							array(
 								'type'  => 'text',
@@ -107,8 +107,8 @@ if ( ! $this->moduleFlags ) {
 					);
 					?>
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::hidden(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::hidden(
 							"precision",
 							array(
 								'value' => 4,
@@ -188,8 +188,8 @@ if ( ! $this->moduleFlags ) {
 
 				<div class="wcuCol-md-12 wcuCol-xs-12 wcuMargin">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							"result",
 							array(
 								'type'  => 'text',
@@ -208,8 +208,8 @@ if ( ! $this->moduleFlags ) {
 			) { ?>
 				<div class="wcuCol-md-5 wcuCol-xs-12 wcuMargin">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							"amount",
 							array(
 								'type'  => 'text',
@@ -220,8 +220,8 @@ if ( ! $this->moduleFlags ) {
 					);
 					?>
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::hidden(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::hidden(
 							"precision",
 							array(
 								'value' => 4,
@@ -271,8 +271,8 @@ if ( ! $this->moduleFlags ) {
 
 				<div class="wcuCol-md-5 wcuCol-xs-12 wcuMargin">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							'result',
 							array(
 								'type'  => 'text',
@@ -312,8 +312,8 @@ if ( ! $this->moduleFlags ) {
 
 			<div class="wcuCol-md-12 wcuCol-xs-12 wcuMargin">
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::button(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::button(
 						array(
 							'value' => esc_html__( 'Convert', 'woo-currency' ),
 							'attrs' => 'class="wcuCurrencyConvertBtn wcuCol-md-12 wcuCol-xs-12 wcuMargin"',

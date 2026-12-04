@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Switcher Floating
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -201,7 +201,7 @@ foreach ($this->displayRulesTab as $p) {
 	data-type="<?php echo esc_attr( $type ); ?>"
 	style="display:none;"
 >
-	<?php dispatcherWcu::doAction('beforeCurrencySwitcherList', $this->optionsParams); ?>
+	<?php WooBeWoo_CS_Dispatcher::doAction('beforeCurrencySwitcherList', $this->optionsParams); ?>
 	   <?php if ( isset($floating_panel_header_show) && ($floating_panel_header_show) ) {?>
 			<div class="wcuHeader">
 				<?php if ( isset( $floating_panel_header_text ) ) { ?>

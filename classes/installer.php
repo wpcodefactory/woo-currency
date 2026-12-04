@@ -1,6 +1,6 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - installerWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Installer Class
  *
  * @version 2.4.3
  *
@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class installerWcu {
+class WooBeWoo_CS_Installer {
 
 	/**
 	 * update_to_version_method.
@@ -38,8 +38,8 @@ class installerWcu {
 		/**
 		 * modules.
 		 */
-		if (!dbWcu::exist("@__modules")) {
-			dbDelta(dbWcu::prepareQuery("CREATE TABLE `@__modules` (
+		if (!WooBeWoo_CS_Db::exist("@__modules")) {
+			dbDelta(WooBeWoo_CS_Db::prepareQuery("CREATE TABLE `@__modules` (
 			  `id` smallint(3) NOT NULL AUTO_INCREMENT,
 			  `code` varchar(32) NOT NULL,
 			  `active` tinyint(1) NOT NULL DEFAULT '0',
@@ -49,7 +49,7 @@ class installerWcu {
 			  PRIMARY KEY  (`id`),
 			  UNIQUE KEY `code` (`code`)
 			) " . $charsetCollate . ";"));
-			dbWcu::query("INSERT INTO `@__modules` (id, code, active, type_id, label) VALUES
+			WooBeWoo_CS_Db::query("INSERT INTO `@__modules` (id, code, active, type_id, label) VALUES
 				(NULL, 'adminmenu',1,1,'Admin Menu'),
 				(NULL, 'options',1,1,'Options'),
 				(NULL, 'user',1,1,'Users'),
@@ -65,13 +65,13 @@ class installerWcu {
 		/**
 		 * modules_type.
 		 */
-		if(!dbWcu::exist("@__modules_type")) {
-			dbDelta(dbWcu::prepareQuery("CREATE TABLE `@__modules_type` (
+		if(!WooBeWoo_CS_Db::exist("@__modules_type")) {
+			dbDelta(WooBeWoo_CS_Db::prepareQuery("CREATE TABLE `@__modules_type` (
 			  `id` smallint(3) NOT NULL AUTO_INCREMENT,
 			  `label` varchar(32) NOT NULL,
 			  PRIMARY KEY  (`id`)
 			) " . $charsetCollate . ";"));
-			dbWcu::query("INSERT INTO `@__modules_type` VALUES
+			WooBeWoo_CS_Db::query("INSERT INTO `@__modules_type` VALUES
 				(1,'system'),
 				(6,'addons');");
 		}

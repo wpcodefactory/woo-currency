@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - responseWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Response Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class responseWcu {
+class WooBeWoo_CS_Response {
     public $code = 0;
     public $error = false;
     public $errors = array();
@@ -20,8 +20,13 @@ class responseWcu {
 	 * Marker to set data not in internal $data var, but set it as object parameters
 	 */
 	private $_ignoreShellData = false;
+	/**
+	 * getReqType.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getReqType() {
-		return reqWcu::getVar('reqType');
+		return WooBeWoo_CS_Req::getVar('reqType');
 	}
 	public function isAjax() {
 		return $this->getReqType() == 'ajax';
@@ -71,7 +76,9 @@ class responseWcu {
         }
     }
     /**
-     * Alias for responseWcu::addError, @see addError method
+     * Alias for WooBeWoo_CS_Response::addError, @see addError method
+     *
+     * @version 2.4.3
      */
     public function pushError($error, $key = '') {
         return $this->addError($error, $key);

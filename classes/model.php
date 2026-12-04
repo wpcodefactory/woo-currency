@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - modelWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Model Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-abstract class modelWcu extends baseObjectWcu {
+abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
     protected $_data = array();
 	protected $_code = '';
     
@@ -48,8 +48,13 @@ abstract class modelWcu extends baseObjectWcu {
     public function getCode() {
         return $this->_code;
     }
+	/**
+	 * getModule.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getModule() {
-		return frameWcu::_()->getModule( $this->_code );
+		return WooBeWoo_CS_Frame::_()->getModule( $this->_code );
 	}
 	
 	protected function _setTbl($tbl) {
@@ -102,10 +107,15 @@ abstract class modelWcu extends baseObjectWcu {
 	public function getLastGetCount() {
 		return $this->_lastGetCount;
 	}
+	/**
+	 * getFromTbl.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getFromTbl($params = array()) {
 		$this->_lastGetCount = 0;
 		$tbl = isset($params['tbl']) ? $params['tbl'] : $this->_tbl;
-		$table = frameWcu::_()->getTable( $tbl );
+		$table = WooBeWoo_CS_Frame::_()->getTable( $tbl );
 		$this->_buildQuery( $table );
 		$return = isset($params['return']) ? $params['return'] : 'all';
 		$data = $table->get($this->_selectFields, $this->_where, '', $return);
@@ -146,9 +156,14 @@ abstract class modelWcu extends baseObjectWcu {
 		if(empty($clear) || in_array('groupBy', $clear))
 			$this->_groupBy = '';
 	}
+	/**
+	 * getCount.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCount($params = array()) {
 		$tbl = isset($params['tbl']) ? $params['tbl'] : $this->_tbl;
-		$table = frameWcu::_()->getTable( $tbl );
+		$table = WooBeWoo_CS_Frame::_()->getTable( $tbl );
 		$this->setSelectFields('COUNT(*) AS total');
 		$this->_buildQuery( $table );
 		$data = (int) $table->get($this->_selectFields, $this->_where, '', 'one');
@@ -158,9 +173,14 @@ abstract class modelWcu extends baseObjectWcu {
 	protected function _afterGetFromTbl( $row ) {	// You can re-define this method in your own model
 		return $row;
 	}
+	/**
+	 * _buildQuery.
+	 *
+	 * @version 2.4.3
+	 */
 	protected function _buildQuery($table = null) {
 		if(!$table)
-			$table = frameWcu::_()->getTable( $this->_tbl );
+			$table = WooBeWoo_CS_Frame::_()->getTable( $this->_tbl );
 		if(!empty($this->_orderBy)) {
 			$order = $this->_orderBy;
 			if(!empty($this->_sortOrder))
@@ -178,7 +198,7 @@ abstract class modelWcu extends baseObjectWcu {
 	/**
 	 * removeGroup.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function removeGroup($ids) {
 		if(!is_array($ids))
@@ -186,7 +206,7 @@ abstract class modelWcu extends baseObjectWcu {
 		// Remove all empty values
 		$ids = array_filter(array_map('intval', $ids));
 		if(!empty($ids)) {
-			if(frameWcu::_()->getTable( $this->_tbl )->delete(array('additionalCondition' => 'id IN ('. implode(',', $ids). ')'))) {
+			if(WooBeWoo_CS_Frame::_()->getTable( $this->_tbl )->delete(array('additionalCondition' => 'id IN ('. implode(',', $ids). ')'))) {
 				return true;
 			} else 
 				$this->pushError (__('Database error detected', 'woo-currency'));
@@ -200,10 +220,10 @@ abstract class modelWcu extends baseObjectWcu {
 	/**
 	 * delete.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function delete($params = array()) {
-		if(frameWcu::_()->getTable( $this->_tbl )->delete( $params )) {
+		if(WooBeWoo_CS_Frame::_()->getTable( $this->_tbl )->delete( $params )) {
 			return true;
 		} else 
 			$this->pushError (__('Database error detected', 'woo-currency'));
@@ -213,13 +233,18 @@ abstract class modelWcu extends baseObjectWcu {
 		$data = $this->setWhere(array($this->_idField => $id))->getFromTbl();
 		return empty($data) ? false : array_shift($data);
 	}
+	/**
+	 * insert.
+	 *
+	 * @version 2.4.3
+	 */
 	public function insert($data) {
 		$data = $this->_dataSave($data, false);
-		$id = frameWcu::_()->getTable( $this->_tbl )->insert( $data );
+		$id = WooBeWoo_CS_Frame::_()->getTable( $this->_tbl )->insert( $data );
 		if($id) {
 			return $id;
 		}
-		$this->pushError(frameWcu::_()->getTable( $this->_tbl )->getErrors());
+		$this->pushError(WooBeWoo_CS_Frame::_()->getTable( $this->_tbl )->getErrors());
 		return false;
 	}
 	/**
@@ -237,12 +262,17 @@ abstract class modelWcu extends baseObjectWcu {
 			$this->pushError(__('Empty or invalid ID', 'woo-currency'));
 		return false;
 	}
+	/**
+	 * update.
+	 *
+	 * @version 2.4.3
+	 */
 	public function update($data, $where) {
 		$data = $this->_dataSave($data, true);
-		if(frameWcu::_()->getTable( $this->_tbl )->update( $data, $where )) {
+		if(WooBeWoo_CS_Frame::_()->getTable( $this->_tbl )->update( $data, $where )) {
 			return true;
 		}
-		$this->pushError(frameWcu::_()->getTable( $this->_tbl )->getErrors());
+		$this->pushError(WooBeWoo_CS_Frame::_()->getTable( $this->_tbl )->getErrors());
 		return false;
 	}
 	protected function _dataSave($data, $update = false) {

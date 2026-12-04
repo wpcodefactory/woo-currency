@@ -1,44 +1,49 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - modulesModelWcu class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Modules_Model class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class modulesModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Modules_Model extends WooBeWoo_CS_Model { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 	public function __construct() {
 		$this->_setTbl('modules');
 	}
+    /**
+     * get.
+     *
+     * @version 2.4.3
+     */
     public function get($d = array()) {
         if(isset($d['id']) && $d['id'] && is_numeric($d['id'])) {
-            $fields = frameWcu::_()->getTable('modules')->fillFromDB($d['id'])->getFields();
+            $fields = WooBeWoo_CS_Frame::_()->getTable('modules')->fillFromDB($d['id'])->getFields();
             $fields['types'] = array();
-            $types = frameWcu::_()->getTable('modules_type')->fillFromDB();
+            $types = WooBeWoo_CS_Frame::_()->getTable('modules_type')->fillFromDB();
             foreach($types as $t) {
                 $fields['types'][$t['id']->value] = $t['label']->value;
             }
             return $fields;
         } elseif(!empty($d)) {
-            $data = frameWcu::_()->getTable('modules')->get('*', $d);
+            $data = WooBeWoo_CS_Frame::_()->getTable('modules')->get('*', $d);
             return $data;
         } else {
-            return frameWcu::_()->getTable('modules')
-                ->innerJoin(frameWcu::_()->getTable('modules_type'), 'type_id')
-                ->getAll(frameWcu::_()->getTable('modules')->alias().'.*, '. frameWcu::_()->getTable('modules_type')->alias(). '.label as type');
+            return WooBeWoo_CS_Frame::_()->getTable('modules')
+                ->innerJoin(WooBeWoo_CS_Frame::_()->getTable('modules_type'), 'type_id')
+                ->getAll(WooBeWoo_CS_Frame::_()->getTable('modules')->alias().'.*, '. WooBeWoo_CS_Frame::_()->getTable('modules_type')->alias(). '.label as type');
         }
     }
 
 	/**
 	 * put.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     public function put($d = array()) {
-        $res = new responseWcu();
+        $res = new WooBeWoo_CS_Response();
         $id = $this->_getIDFromReq($d);
         $d = prepareParamsWcu($d);
         if(is_numeric($id) && $id) {
@@ -47,10 +52,10 @@ class modulesModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConvent
            /* else
                  $d['active'] = 0;*/
             
-            if(frameWcu::_()->getTable('modules')->update($d, array('id' => $id))) {
+            if(WooBeWoo_CS_Frame::_()->getTable('modules')->update($d, array('id' => $id))) {
                 $res->messages[] = __('Module Updated', 'woo-currency');
-                $mod = frameWcu::_()->getTable('modules')->getById($id);
-                $newType = frameWcu::_()->getTable('modules_type')->getById($mod['type_id'], 'label');
+                $mod = WooBeWoo_CS_Frame::_()->getTable('modules')->getById($id);
+                $newType = WooBeWoo_CS_Frame::_()->getTable('modules_type')->getById($mod['type_id'], 'label');
                 $newType = $newType['label'];
                 $res->data = array(
                     'id' => $id, 
@@ -60,7 +65,7 @@ class modulesModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConvent
                     'active' => $mod['active'], 
                 );
             } else {
-                if($tableErrors = frameWcu::_()->getTable('modules')->getErrors()) {
+                if($tableErrors = WooBeWoo_CS_Frame::_()->getTable('modules')->getErrors()) {
                     $res->errors = array_merge($res->errors, $tableErrors);
                 } else
                     $res->errors[] = __('Module Update Failed', 'woo-currency');

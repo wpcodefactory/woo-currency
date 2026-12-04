@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Admin Footer
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 		<a target="_blank" href="http://wordpress.org/plugins/<?php echo esc_attr( $this->pluginSlug ); ?>/changelog/"><?php echo esc_attr( WCU_VERSION ); ?></a>
 	</div>
 	<div class="wcuAdminFooterCell">|</div>
-	<?php  if(!frameWcu::_()->getModule(implode('', array('l','ic','e','ns','e')))) {?>
+	<?php  if(!WooBeWoo_CS_Frame::_()->getModule(implode('', array('l','ic','e','ns','e')))) {?>
 	<div class="wcuAdminFooterCell">
 		<?php esc_html_e('Go', 'woo-currency')?>&nbsp;<a target="_blank" href="<?php echo esc_url( $this->getModule()->getMainLink() ); ?>"><?php esc_html_e('PRO', 'woo-currency')?></a>
 	</div>

@@ -1,13 +1,13 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currencyModelWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Model Class
  *
  * @version 2.4.3
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class currencyModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 
 	public static $savedCurrencies = null;
 
@@ -35,7 +35,7 @@ class currencyModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConven
 			}
 
 			foreach($currencies as $key => $c) {
-				$currencies[$key]['title'] = utilsWcu::escape($currencies[$key]['title']);
+				$currencies[$key]['title'] = WooBeWoo_CS_Utils::escape($currencies[$key]['title']);
 				if($currencies[$key]['rate'] == 1) {
 					$currencyCode = sanitize_text_field(wp_unslash($currencies[$key]['name']));
 					update_option( 'woocommerce_currency', $currencyCode );
@@ -118,6 +118,11 @@ class currencyModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConven
 		return $format;
 	}
 
+	/**
+	 * getCurrencyPrice.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCurrencyPrice($price, $product = null) {
 		$module           = $this->getModule();
 		$currencies       = $this->getCurrencies();
@@ -133,7 +138,7 @@ class currencyModelWcu extends modelWcu { // phpcs:ignore WordPress.NamingConven
 		$exchangeFee      = isset($currencies[$currentCurrency]['exchange_fee']) ? $currencies[$currentCurrency]['exchange_fee'] : 0;
 
 		if($currentCurrency != $defaultCurrency) {
-			$newPrice = dispatcherWcu::applyFilters('getManualPrice', $price, $currentCurrency, $product);
+			$newPrice = WooBeWoo_CS_Dispatcher::applyFilters('getManualPrice', $price, $currentCurrency, $product);
 			if ($newPrice !== false) {
 				if ($newPrice === true) {
 					return $price;

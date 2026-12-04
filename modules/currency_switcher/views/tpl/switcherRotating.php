@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Switcher Rotating
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -99,7 +99,7 @@ foreach($this->displayRulesTab as $p) {
 </style>
 
 <div id="wcuCurrencySwitcherRotating" class="wcuCurrencySwitcher <?php echo esc_attr( $side_rotating ); ?> <?php echo esc_attr( $layout ); ?>  wcuRotToggleSwitcher_<?php echo esc_attr( $toggle_switcher ); ?> wcuRotShowBorder_<?php echo esc_attr( $show_border ); ?>" data-type="<?php echo esc_attr( $type )?>" style="display:none;" >
-	<?php dispatcherWcu::doAction('beforeCurrencySwitcherList', $this->optionsParams); ?>
+	<?php WooBeWoo_CS_Dispatcher::doAction('beforeCurrencySwitcherList', $this->optionsParams); ?>
 	<ul>
 		<?php if ($cur_currency_top) {?>
 			<li class="wcuCurrent" data-currency="<?php echo esc_attr( $this->currentCurrency ); ?>">

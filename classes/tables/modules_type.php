@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - tableModules_typeWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Table_Modules_Type Class
+ *
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class tableModules_typeWcu extends tableWcu {
+class WooBeWoo_CS_Table_Modules_Type extends WooBeWoo_CS_Table {
     public function __construct() {
         $this->_table = '@__modules_type';
         $this->_id = 'id';     /*Let's associate it with posts*/

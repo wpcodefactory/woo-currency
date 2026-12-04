@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - baseObjectWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Base_Object Class
+ *
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
 
-abstract class baseObjectWcu {
+abstract class WooBeWoo_CS_Base_Object {
     protected $_internalErrors = array();
     protected $_haveErrors = false;
     public function pushError($error, $key = '') {

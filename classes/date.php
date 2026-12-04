@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - dateWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Date Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class dateWcu {
+class WooBeWoo_CS_Date {
 
 	/**
 	 * _.

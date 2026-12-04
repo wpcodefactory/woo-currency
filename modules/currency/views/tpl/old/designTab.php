@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Design Tab
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 				</th>
 				<td class="forminp">
 					<?php $htmlField = $opt['html'];?>
-					<?php htmlWcu::echo_escaped_html( htmlWcu::$htmlField( "{$this->getModule()->optionsDbOpt}[{$index}][{$key}]", $opt['params'] ) ); ?>
+					<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::$htmlField( "{$this->getModule()->optionsDbOpt}[{$index}][{$key}]", $opt['params'] ) ); ?>
 				</td>
 			</tr>
 		<?php }?>

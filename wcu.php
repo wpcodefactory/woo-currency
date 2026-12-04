@@ -40,51 +40,51 @@ add_action(
 /**
  * Connect all required core classes.
  */
-importClassWcu( 'dbWcu' );
-importClassWcu( 'installerWcu' );
-importClassWcu( 'baseObjectWcu' );
-importClassWcu( 'moduleWcu' );
-importClassWcu( 'modelWcu' );
-importClassWcu( 'viewWcu' );
-importClassWcu( 'controllerWcu' );
-importClassWcu( 'helperWcu' );
-importClassWcu( 'dispatcherWcu' );
-importClassWcu( 'fieldWcu' );
-importClassWcu( 'tableWcu' );
-importClassWcu( 'frameWcu' );
+importClassWcu( 'WooBeWoo_CS_Db' );
+importClassWcu( 'WooBeWoo_CS_Installer' );
+importClassWcu( 'WooBeWoo_CS_Base_Object' );
+importClassWcu( 'WooBeWoo_CS_Module' );
+importClassWcu( 'WooBeWoo_CS_Model' );
+importClassWcu( 'WooBeWoo_CS_View' );
+importClassWcu( 'WooBeWoo_CS_Controller' );
+importClassWcu( 'WooBeWoo_CS_Helper' );
+importClassWcu( 'WooBeWoo_CS_Dispatcher' );
+importClassWcu( 'WooBeWoo_CS_Field' );
+importClassWcu( 'WooBeWoo_CS_Table' );
+importClassWcu( 'WooBeWoo_CS_Frame' );
 
 /**
  * Deprecated.
  *
  * @deprecated since version 1.0.1.
  */
-importClassWcu( 'langWcu' );
-importClassWcu( 'reqWcu' );
-importClassWcu( 'uriWcu' );
-importClassWcu( 'htmlWcu' );
-importClassWcu( 'responseWcu' );
-importClassWcu( 'fieldAdapterWcu' );
-importClassWcu( 'validatorWcu' );
-importClassWcu( 'errorsWcu' );
-importClassWcu( 'utilsWcu' );
-importClassWcu( 'modInstallerWcu' );
-importClassWcu( 'installerDbUpdaterWcu' );
-importClassWcu( 'dateWcu' );
+importClassWcu( 'WooBeWoo_CS_Lang' );
+importClassWcu( 'WooBeWoo_CS_Req' );
+importClassWcu( 'WooBeWoo_CS_Uri' );
+importClassWcu( 'WooBeWoo_CS_Html' );
+importClassWcu( 'WooBeWoo_CS_Response' );
+importClassWcu( 'WooBeWoo_CS_Field_Adapter' );
+importClassWcu( 'WooBeWoo_CS_Validator' );
+importClassWcu( 'WooBeWoo_CS_Errors' );
+importClassWcu( 'WooBeWoo_CS_Utils' );
+importClassWcu( 'WooBeWoo_CS_Mod_Installer' );
+importClassWcu( 'WooBeWoo_CS_Installer_Db_Updater' );
+importClassWcu( 'WooBeWoo_CS_Date' );
 
 /**
  * Register activation/deactivation/uninstall hooks.
  *
  * @version 2.4.1
  */
-register_activation_hook( __FILE__, array( 'utilsWcu', 'activatePlugin' ) );
-register_uninstall_hook( __FILE__, array( 'utilsWcu', 'deletePlugin' ) );
-register_deactivation_hook( __FILE__, array( 'utilsWcu', 'deactivatePlugin' ) );
+register_activation_hook( __FILE__, array( 'WooBeWoo_CS_Utils', 'activatePlugin' ) );
+register_uninstall_hook( __FILE__, array( 'WooBeWoo_CS_Utils', 'deletePlugin' ) );
+register_deactivation_hook( __FILE__, array( 'WooBeWoo_CS_Utils', 'deactivatePlugin' ) );
 
 /**
  * Check plugin version - maybe we need to update database, and check global errors in request.
  */
-installerWcu::update();
-errorsWcu::init();
+WooBeWoo_CS_Installer::update();
+WooBeWoo_CS_Errors::init();
 
 /**
  * Start application after all plugins are loaded.
@@ -94,7 +94,7 @@ errorsWcu::init();
 add_action(
 	'plugins_loaded',
 	function () {
-		frameWcu::_()->parseRoute();
-		frameWcu::_()->init();
+		WooBeWoo_CS_Frame::_()->parseRoute();
+		WooBeWoo_CS_Frame::_()->init();
 	}
 );

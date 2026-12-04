@@ -1,6 +1,6 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - promoWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Promo Class
  *
  * @version 2.4.3
  *
@@ -9,13 +9,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class promoWcu extends moduleWcu {
+class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 	private $_mainLink = '';
 	private $_assetsUrl = '';
+	/**
+	 * __construct.
+	 *
+	 * @version 2.4.3
+	 */
 	public function __construct($d) {
 		parent::__construct($d);
 		$this->getMainLink();
-		dispatcherWcu::addFilter('jsInitVariables', array($this, 'addMainOpts'));
+		WooBeWoo_CS_Dispatcher::addFilter('jsInitVariables', array($this, 'addMainOpts'));
 	}
 
 	/**
@@ -27,8 +32,8 @@ class promoWcu extends moduleWcu {
 		parent::init();
 
 		add_action('admin_footer', array($this, 'displayAdminFooter'), 9);
-		dispatcherWcu::addFilter('mainAdminTabs', array($this, 'addAdminTab'));
-		dispatcherWcu::addFilter('subDestList', array($this, 'addSubDestList'));
+		WooBeWoo_CS_Dispatcher::addFilter('mainAdminTabs', array($this, 'addAdminTab'));
+		WooBeWoo_CS_Dispatcher::addFilter('subDestList', array($this, 'addSubDestList'));
 		add_action('admin_notices', array($this, 'checkAdminPromoNotices'));
 	}
 
@@ -38,11 +43,11 @@ class promoWcu extends moduleWcu {
 	 * @version 2.4.3
 	 */
 	public function checkAdminPromoNotices() {
-		if(!frameWcu::_()->isAdminPlugOptsPage())	// Our notices - only for our plugin pages for now
+		if(!WooBeWoo_CS_Frame::_()->isAdminPlugOptsPage())	// Our notices - only for our plugin pages for now
 			return;
 		$notices = array();
 		// Start usage
-		$startUsage = (int) frameWcu::_()->getModule('options')->get('start_usage');
+		$startUsage = (int) WooBeWoo_CS_Frame::_()->getModule('options')->get('start_usage');
 		$currTime = time();
 		$day = 24 * 3600;
 		if($startUsage) {	// Already saved
@@ -91,28 +96,28 @@ class promoWcu extends moduleWcu {
 					unset($notices[ $nKey ]);
 					continue;
 				}
-				$done = (int) frameWcu::_()->getModule('options')->get('done_'. $nKey);
+				$done = (int) WooBeWoo_CS_Frame::_()->getModule('options')->get('done_'. $nKey);
 				if($done) {
 					unset($notices[ $nKey ]);
 					continue;
 				}
-				$hide = (int) frameWcu::_()->getModule('options')->get('hide_'. $nKey);
+				$hide = (int) WooBeWoo_CS_Frame::_()->getModule('options')->get('hide_'. $nKey);
 				if($hide) {
 					unset($notices[ $nKey ]);
 					continue;
 				}
-				$later = (int) frameWcu::_()->getModule('options')->get('later_'. $nKey);
+				$later = (int) WooBeWoo_CS_Frame::_()->getModule('options')->get('later_'. $nKey);
 				if($later && ($currTime - $later) <= 2 * $day) {	// remember each 2 days
 					unset($notices[ $nKey ]);
 					continue;
 				}
-				if($nKey == 'enb_promo_link_msg' && (int)frameWcu::_()->getModule('options')->get('add_love_link')) {
+				if($nKey == 'enb_promo_link_msg' && (int)WooBeWoo_CS_Frame::_()->getModule('options')->get('add_love_link')) {
 					unset($notices[ $nKey ]);
 					continue;
 				}
 			}
 		} else {
-			frameWcu::_()->getModule('options')->getModel()->save('start_usage', $currTime);
+			WooBeWoo_CS_Frame::_()->getModule('options')->getModel()->save('start_usage', $currTime);
 		}
 		if(!empty($notices)) {
 			if(isset($notices['rate_msg']) && isset($notices['enb_promo_link_msg']) && !empty($notices['enb_promo_link_msg'])) {
@@ -122,7 +127,7 @@ class promoWcu extends moduleWcu {
 			foreach($notices as $nKey => $n) {
 				$html .= '<div class="updated notice is-dismissible woobewoo-admin-notice" data-code="'. $nKey. '">'. $n['html']. '</div>';
 			}
-			htmlWcu::echo_escaped_html( $html );
+			WooBeWoo_CS_Html::echo_escaped_html( $html );
 		}
 	}
 	/**
@@ -173,8 +178,13 @@ class promoWcu extends moduleWcu {
 	public function getOverviewTabContent() {
 		return $this->getView()->getOverviewTabContent();
 	}
+	/**
+	 * displayAdminFooter.
+	 *
+	 * @version 2.4.3
+	 */
 	public function displayAdminFooter() {
-		if(frameWcu::_()->isAdminPlugPage()) {
+		if(WooBeWoo_CS_Frame::_()->isAdminPlugPage()) {
 			$this->getView()->displayAdminFooter();
 		}
 	}
@@ -230,12 +240,17 @@ class promoWcu extends moduleWcu {
 		}
 		return $fields;
 	}
+	/**
+	 * isPro.
+	 *
+	 * @version 2.4.3
+	 */
 	public function isPro() {
 		static $isPro;
 		if(is_null($isPro)) {
 			// license is always active with PRO - even if license key was not entered,
 			// add_options module was from the begining of the times in PRO, and will be active only once user will activate license on site
-			$isPro = frameWcu::_()->getModule('license') && frameWcu::_()->getModule('on_exit');
+			$isPro = WooBeWoo_CS_Frame::_()->getModule('license') && WooBeWoo_CS_Frame::_()->getModule('on_exit');
 		}
 		return $isPro;
 	}
@@ -252,8 +267,13 @@ class promoWcu extends moduleWcu {
 	public function getContactFormPlgUrl() {
 		return 'http://wordpress.org/support/plugin/contact-form-by-woobewoo';
 	}
+	/**
+	 * getProOptions.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getProOptions($returnBool = false) {
-		$proModule = frameWcu::_()->getModule('options_pro');
+		$proModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
 		if ($returnBool) {
 			$proModule = isset($proModule) ? true : false;
 		}

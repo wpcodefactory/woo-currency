@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - htmlWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Html Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class htmlWcu {
+class WooBeWoo_CS_Html {
     static public $categoriesOptions = array();
     static public $productsOptions = array();
 
@@ -568,14 +568,14 @@ class htmlWcu {
 	/**
 	 * ajaxfile.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     static public function ajaxfile($name, $params = array('url' => '', 'value' => '', 'fid' => '', 'buttonName' => '', 'class' => '')) {
-		frameWcu::_()->addScript('ajaxupload', WCU_JS_PATH. 'ajaxupload.js');
+		WooBeWoo_CS_Frame::_()->addScript('ajaxupload', WCU_JS_PATH. 'ajaxupload.js');
         $out = '';
 		$params['class'] = isset($params['class']) ? $params['class'] : '';
         if(strpos($params['url'], 'pl='. WCU_CODE) === false)
-			$params['url'] = uriWcu::_(array('baseUrl' => $params['url'], 'pl' => WCU_CODE));
+			$params['url'] = WooBeWoo_CS_Uri::_(array('baseUrl' => $params['url'], 'pl' => WCU_CODE));
 	    $out .= self::button(
 		    array(
 			    'value' => empty( $params['buttonName'] ? __( 'Upload', 'woo-currency' ) : $params['buttonName'] ),
@@ -696,12 +696,17 @@ class htmlWcu {
     static public function formEnd() {
         return '</form>';
     }
+    /**
+     * statesInput.
+     *
+     * @version 2.4.3
+     */
     static public function statesInput($name, $params = array('value' => '', 'attrs' => '', 'notSelected' => true, 'id' => '', 'selectHtml' => '')) {
         if(empty($params['selectHtml']) || !method_exists(html, $params['selectHtml']))
             return false;
 
         $params['notSelected'] = isset($params['notSelected']) ? $params['notSelected'] : true;
-        $states = fieldAdapterWcu::getStates($params['notSelected']);
+        $states = WooBeWoo_CS_Field_Adapter::getStates($params['notSelected']);
 
         foreach($states as $sid => $s) {
             $params['options'][$sid] = $s['name'];
@@ -724,7 +729,7 @@ class htmlWcu {
             $res .= '<script type="text/javascript">
                 // <!--
                 if(!toeStates.length)
-                    toeStates = '. utilsWcu::jsonEncode($states). ';
+                    toeStates = '. WooBeWoo_CS_Utils::jsonEncode($states). ';
                 toeStatesObjects["'. $id. '"] = new toeStatesSelect("'. $id. '");
                 // -->
             </script>';
@@ -747,12 +752,22 @@ class htmlWcu {
         $params['selectHtml'] = 'selectlist';
         return self::statesInput($name, $params);
     }
+    /**
+     * countryList.
+     *
+     * @version 2.4.3
+     */
     static public function countryList($name, $params = array('value' => '', 'attrs' => '', 'notSelected' => true)) {
         $params['notSelected'] = isset($params['notSelected']) ? $params['notSelected'] : true;
-        $params['options'] = fieldAdapterWcu::getCountries($params['notSelected']);
+        $params['options'] = WooBeWoo_CS_Field_Adapter::getCountries($params['notSelected']);
         $params['attrs'] .= ' type="country"';
         return self::selectbox($name, $params);
     }
+    /**
+     * countryListMultiple.
+     *
+     * @version 2.4.3
+     */
     static public function countryListMultiple($name, $params = array('value' => '', 'attrs' => '', 'notSelected' => true)) {
         if(!empty($params['value'])) {
             if(is_string($params['value'])) {
@@ -763,7 +778,7 @@ class htmlWcu {
             }
         }
         $params['notSelected'] = isset($params['notSelected']) ? $params['notSelected'] : true;
-        $params['options'] = fieldAdapterWcu::getCountries($params['notSelected']);
+        $params['options'] = WooBeWoo_CS_Field_Adapter::getCountries($params['notSelected']);
         $params['attrs'] .= ' type="country"';
         return self::selectlist($name, $params);
     }
@@ -771,7 +786,7 @@ class htmlWcu {
 	/**
 	 * textFieldsDynamicTable.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     static public function textFieldsDynamicTable($name, $params = array('value' => '', 'attrs' => '', 'options' => array())) {
         $res = '';
@@ -780,7 +795,7 @@ class htmlWcu {
         if(!empty($params['options'])) {
             $pattern = array();
             foreach($params['options'] as $key => $p) {
-                $pattern[$key] = htmlWcu::text($name. '[]['. $key. ']');
+                $pattern[$key] = WooBeWoo_CS_Html::text($name. '[]['. $key. ']');
             }
             $countOptions = count($params['options']);
             $remove = '<a href="#" onclick="toeRemoveTextFieldsDynamicTable(this); return false;">remove</a>';
@@ -790,7 +805,7 @@ class htmlWcu {
             if(empty($params['value']))
                 $params['value'] = array();
             elseif(!is_array($params['value'])) {
-                $params['value'] = utilsWcu::jsonDecode($params['value']);
+                $params['value'] = WooBeWoo_CS_Utils::jsonDecode($params['value']);
                 //$params['value'] = $params['value'][0];
             }
             $i = 0;
@@ -812,7 +827,7 @@ class htmlWcu {
                     $paramsForText = array(
                         'value' => $value,
                     );
-	                $res .= $p['label'] . htmlWcu::text( $name . '[' . $i . '][' . $key . ']', $paramsForText );
+	                $res .= $p['label'] . WooBeWoo_CS_Html::text( $name . '[' . $i . '][' . $key . ']', $paramsForText );
                 }
                 $res .= $remove. '</div>';
                 $i++;
@@ -854,9 +869,14 @@ class htmlWcu {
         }
         return false;
     }
+    /**
+     * _loadCategoriesOptions.
+     *
+     * @version 2.4.3
+     */
     static protected function _loadCategoriesOptions() {
         if(empty(self::$categoriesOptions)) {
-            $categories = frameWcu::_()->getModule('products')->getCategories();
+            $categories = WooBeWoo_CS_Frame::_()->getModule('products')->getCategories();
             if(!empty($categories)) {
                 foreach($categories as $c) {
                     self::$categoriesOptions[$c->term_taxonomy_id] = $c->cat_name;
@@ -864,9 +884,14 @@ class htmlWcu {
             }
         }
     }
+    /**
+     * _loadProductsOptions.
+     *
+     * @version 2.4.3
+     */
     static protected function _loadProductsOptions() {
         if(empty(self::$productsOptions)) {
-            $products = frameWcu::_()->getModule('products')->getModel()->get(array('getFields' => 'post.ID, post.post_title'));
+            $products = WooBeWoo_CS_Frame::_()->getModule('products')->getModel()->get(array('getFields' => 'post.ID, post.post_title'));
             if(!empty($products)) {
                 foreach($products as $p) {
                     self::$productsOptions[$p['ID']] = $p['post_title'];
@@ -903,8 +928,13 @@ class htmlWcu {
         $res .= '</div>';
         return $res;
     }
+	/**
+	 * capcha.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function capcha() {
-		return recapchaWcu::_()->getHtml();
+		return WooBeWoo_CS_Recapcha::_()->getHtml();
 	}
 
 	/**
@@ -962,11 +992,16 @@ class htmlWcu {
 
 		return $out;
 	}
+	/**
+	 * fontsList.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function fontsList($name, $params = array('value' => '')) {
 		static $options = array();
 
 		if(empty($options)) {	// Fill them only one time per loading
-			foreach(fieldAdapterWcu::getFontsList() as $font)
+			foreach(WooBeWoo_CS_Field_Adapter::getFontsList() as $font)
 				$options[ $font ] = $font;
 		}
 		$params['options'] = array();

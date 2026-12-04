@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - optionsModelWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Options_Model Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class optionsModelWcu extends modelWcu {
+class WooBeWoo_CS_Options_Model extends WooBeWoo_CS_Model {
 	private $_values = array();
 	private $_valuesLoaded = false;
 	
@@ -64,11 +64,11 @@ class optionsModelWcu extends modelWcu {
 	/**
 	 * saveGroup.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     public function saveGroup($d = array()) {
 		if(isset($d['opt_values']) && is_array($d['opt_values']) && !empty($d['opt_values'])) {
-			dispatcherWcu::doAction('beforeSaveOpts', $d);
+			WooBeWoo_CS_Dispatcher::doAction('beforeSaveOpts', $d);
 			foreach($d['opt_values'] as $code => $val) {
 				$this->save($code, $val, true);
 			}

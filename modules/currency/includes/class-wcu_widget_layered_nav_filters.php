@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - Wcu_Widget_Layered_Nav_Filters Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Widget_Layered_Nav_Filters Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Wcu_Widget_Layered_Nav_Filters extends WC_Widget_Layered_Nav_Filters {
+class WooBeWoo_CS_Widget_Layered_Nav_Filters extends WC_Widget_Layered_Nav_Filters {
 
 	/**
 	 * Output widget.

@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - controllerWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Controller Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-abstract class controllerWcu {
+abstract class WooBeWoo_CS_Controller {
 	protected $_models = array();
 	protected $_views = array();
 	protected $_task = '';
@@ -56,9 +56,14 @@ abstract class controllerWcu {
 		}
 		return $this->_models[$name];
 	}
+	/**
+	 * _createModel.
+	 *
+	 * @version 2.4.3
+	 */
 	protected function _createModel($name = '') {
 		if(empty($name)) $name = $this->getCode();
-		$parentModule = frameWcu::_()->getModule( $this->getCode() );
+		$parentModule = WooBeWoo_CS_Frame::_()->getModule( $this->getCode() );
 		$className = '';
 		if(importWcu($parentModule->getModDir(). 'models'. DS. $name. '.php')) {
 			$className = toeGetClassNameWcu($name. 'Model');
@@ -71,9 +76,14 @@ abstract class controllerWcu {
 		}
 		return NULL;
 	}
+	/**
+	 * _createView.
+	 *
+	 * @version 2.4.3
+	 */
 	protected function _createView($name = '') {
 		if(empty($name)) $name = $this->getCode();
-		$parentModule = frameWcu::_()->getModule( $this->getCode() );
+		$parentModule = WooBeWoo_CS_Frame::_()->getModule( $this->getCode() );
 		$className = '';
 		
 		if(importWcu($parentModule->getModDir(). 'views'. DS. $name. '.php')) {
@@ -131,8 +141,13 @@ abstract class controllerWcu {
 	public function getNoncedMethods() {
 		return array();
 	}
+	/**
+	 * getModule.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getModule() {
-		return frameWcu::_()->getModule( $this->getCode() );
+		return WooBeWoo_CS_Frame::_()->getModule( $this->getCode() );
 	}
 	protected function _prepareTextLikeSearch($val) {
 		return '';	 // Should be re-defined for each type
@@ -141,20 +156,22 @@ abstract class controllerWcu {
 		return $model;
 	}
 	/**
-	 * Common method for list table data
+	 * Common method for list table data.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getListForTbl() {
-		$res = new responseWcu();
+		$res = new WooBeWoo_CS_Response();
 		$res->ignoreShellData();
 		$model = $this->getModel();
 		
-		$page = (int) reqWcu::getVar('page');
-		$rowsLimit = (int) reqWcu::getVar('rows');
-		$orderBy = reqWcu::getVar('sidx');
-		$sortOrder = reqWcu::getVar('sord');
+		$page = (int) WooBeWoo_CS_Req::getVar('page');
+		$rowsLimit = (int) WooBeWoo_CS_Req::getVar('rows');
+		$orderBy = WooBeWoo_CS_Req::getVar('sidx');
+		$sortOrder = WooBeWoo_CS_Req::getVar('sord');
 
 		// Our custom search
-		$search = reqWcu::getVar('search');
+		$search = WooBeWoo_CS_Req::getVar('search');
 		if($search && !empty($search) && is_array($search)) {
 			foreach($search as $k => $v) {
 				$v = trim($v);
@@ -170,10 +187,10 @@ abstract class controllerWcu {
 			}
 		}
 		// jqGrid search
-		$isSearch = reqWcu::getVar('_search');
+		$isSearch = WooBeWoo_CS_Req::getVar('_search');
 		if($isSearch) {
-			$searchField = trim(reqWcu::getVar('searchField'));
-			$searchString = trim(reqWcu::getVar('searchString'));
+			$searchField = trim(WooBeWoo_CS_Req::getVar('searchField'));
+			$searchString = trim(WooBeWoo_CS_Req::getVar('searchString'));
 			if(!empty($searchField) && !empty($searchString)) {
 				// For some cases - we will need to modify search keys and/or values before put it to the model
 				$model->addWhere(array(
@@ -208,18 +225,18 @@ abstract class controllerWcu {
 		$res->addData('total', $totalPages);
 		$res->addData('rows', $data);
 		$res->addData('records', $model->getLastGetCount());
-		$res = dispatcherWcu::applyFilters($this->getCode(). '_getListForTblResults', $res);
+		$res = WooBeWoo_CS_Dispatcher::applyFilters($this->getCode(). '_getListForTblResults', $res);
 		$res->ajaxExec();
 	}
 
 	/**
 	 * removeGroup.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function removeGroup() {
-		$res = new responseWcu();
-		if($this->getModel()->removeGroup(reqWcu::getVar('listIds', 'post'))) {
+		$res = new WooBeWoo_CS_Response();
+		if($this->getModel()->removeGroup(WooBeWoo_CS_Req::getVar('listIds', 'post'))) {
 			$res->addMessage(__('Done', 'woo-currency'));
 		} else
 			$res->pushError($this->getModel()->getErrors());
@@ -228,10 +245,10 @@ abstract class controllerWcu {
 	/**
 	 * clear.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function clear() {
-		$res = new responseWcu();
+		$res = new WooBeWoo_CS_Response();
 		if($this->getModel()->clear()) {
 			$res->addMessage(__('Done', 'woo-currency'));
 		} else

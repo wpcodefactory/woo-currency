@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - csvgeneratorWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Csvgenerator Class
+ *
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class csvgeneratorWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Csvgenerator { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
     protected $_filename = '';
     protected $_delimiter = ';';
     protected $_enclosure = "\n";
@@ -21,6 +21,11 @@ class csvgeneratorWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlo
     public function addCell($x, $y, $value) {
         $this->_data[ $x ][ $y ] = '"'. $value. '"';    //If will not do "" then wymbol for example , will broke file
     }
+    /**
+     * generate.
+     *
+     * @version 2.4.3
+     */
     public function generate() {
         $strData = '';
         if(!empty($this->_data)) {
@@ -30,7 +35,7 @@ class csvgeneratorWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlo
             }
             $strData = implode($this->_enclosure, $rows);
         }
-        filegeneratorWcu::_($this->_filename, $strData, 'csv')->generate();
+        WooBeWoo_CS_Filegenerator::_($this->_filename, $strData, 'csv')->generate();
     }
 	public function getDelimiter() {
 		return $this->_delimiter;

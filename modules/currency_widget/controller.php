@@ -1,29 +1,29 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currency_widgetControllerWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Widget_Controller Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class currency_widgetControllerWcu extends controllerWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Currency_Widget_Controller extends WooBeWoo_CS_Controller { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 
 	/**
 	 * getCurrencyRate.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getCurrencyRate() {
-		$res = new responseWcu();
-		$amount = reqWcu::getVar('amount');
-		$fromCurrency = reqWcu::getVar('currency_from');
-		$toCurrency = reqWcu::getVar('currency_to');
-		$currencyModel = frameWcu::_()->getModule('currency')->getModel();
+		$res = new WooBeWoo_CS_Response();
+		$amount = WooBeWoo_CS_Req::getVar('amount');
+		$fromCurrency = WooBeWoo_CS_Req::getVar('currency_from');
+		$toCurrency = WooBeWoo_CS_Req::getVar('currency_to');
+		$currencyModel = WooBeWoo_CS_Frame::_()->getModule('currency')->getModel();
 		$currencies = $currencyModel->getCurrencies();
-		$defaultCurrency = frameWcu::_()->getModule('currency')->getDefaultCurrency();
+		$defaultCurrency = WooBeWoo_CS_Frame::_()->getModule('currency')->getDefaultCurrency();
 
 		if(!empty($currencies) && isset($currencies[$toCurrency]) && isset($currencies[$fromCurrency])) {
 			$rateFrom = isset($currencies[$fromCurrency]['rate']) && is_numeric($currencies[$fromCurrency]['rate'])
@@ -52,20 +52,20 @@ class currency_widgetControllerWcu extends controllerWcu { // phpcs:ignore WordP
 	/**
 	 * woobewoo_cs_get_currency_rates_list.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function woobewoo_cs_get_currency_rates_list() {
-		$res = new responseWcu();
-		$exclude = reqWcu::getVar('exclude');
+		$res = new WooBeWoo_CS_Response();
+		$exclude = WooBeWoo_CS_Req::getVar('exclude');
 		$exclude = !empty($exclude) ? array_filter(array_map('trim', explode(',', $exclude))) : array();
-		$current = reqWcu::getVar('current');
-		$currencyModel = frameWcu::_()->getModule('currency')->getModel();
+		$current = WooBeWoo_CS_Req::getVar('current');
+		$currencyModel = WooBeWoo_CS_Frame::_()->getModule('currency')->getModel();
 		$currencies = $currencyModel->getCurrencies();
-		$defaultCurrency = frameWcu::_()->getModule('currency')->getDefaultCurrency();
-		$cryptoCurrencyList = frameWcu::_()->getModule('currency')->getCryptoCurrencyList();
+		$defaultCurrency = WooBeWoo_CS_Frame::_()->getModule('currency')->getDefaultCurrency();
+		$cryptoCurrencyList = WooBeWoo_CS_Frame::_()->getModule('currency')->getCryptoCurrencyList();
 		$rates = array();
 
-		$proModule = frameWcu::_()->getModule('options_pro');
+		$proModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
 		$rounding = false;
 		if($proModule){
 			$options = $proModule->getModel()->getOptionsPro();

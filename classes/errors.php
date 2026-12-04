@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - errorsWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Errors Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class errorsWcu {
+class WooBeWoo_CS_Errors {
     const FATAL = 'fatal';
     const MOD_INSTALL = 'mod_install';
     static private $errors = array();
@@ -30,6 +30,11 @@ class errorsWcu {
         if($type == 'session') 
             self::setSession(self::$errors[$type]);
     }
+    /**
+     * setSession.
+     *
+     * @version 2.4.3
+     */
     static public function setSession($error) {
         $sesErrors = self::getSession();
         if(empty($sesErrors))
@@ -38,10 +43,15 @@ class errorsWcu {
             $sesErrors = array_merge($sesErrors, $error);
         else
             $sesErrors[] = $error;
-        reqWcu::setVar('sesErrors', $sesErrors, 'session');
+        WooBeWoo_CS_Req::setVar('sesErrors', $sesErrors, 'session');
     }
+    /**
+     * init.
+     *
+     * @version 2.4.3
+     */
     static public function init() {
-        $wcuErrors = reqWcu::getVar('wcuErrors');
+        $wcuErrors = WooBeWoo_CS_Req::getVar('wcuErrors');
         if(!empty($wcuErrors)) {
             if(!is_array($wcuErrors)) {
                 $wcuErrors = array( $wcuErrors );
@@ -50,9 +60,9 @@ class errorsWcu {
             if(!empty($wcuErrors)) {
                 self::$current = $wcuErrors;
 				if(is_admin()) {
-					add_action('admin_notices', array('errorsWcu', 'showAdminErrors'));
+					add_action('admin_notices', array('WooBeWoo_CS_Errors', 'showAdminErrors'));
 				} else {
-					add_filter('the_content', array('errorsWcu', 'appendErrorsContent'), 99999);
+					add_filter('the_content', array('WooBeWoo_CS_Errors', 'appendErrorsContent'), 99999);
 				}
             }
         }
@@ -79,11 +89,21 @@ class errorsWcu {
         }
         return $content;
     }
+    /**
+     * getSession.
+     *
+     * @version 2.4.3
+     */
     static public function getSession() {
-        return reqWcu::getVar('sesErrors', 'session');
+        return WooBeWoo_CS_Req::getVar('sesErrors', 'session');
     }
+    /**
+     * clearSession.
+     *
+     * @version 2.4.3
+     */
     static public function clearSession() {
-        reqWcu::clearVar('sesErrors', 'session');
+        WooBeWoo_CS_Req::clearVar('sesErrors', 'session');
     }
     static public function get($type = '') {
         $res = array();

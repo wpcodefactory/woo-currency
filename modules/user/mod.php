@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - userWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_User Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class userWcu extends moduleWcu {
+class WooBeWoo_CS_User extends WooBeWoo_CS_Module {
 	protected $_data = array();
     protected $_curentID = 0;
 	protected $_dataLoaded = false;
@@ -17,11 +17,16 @@ class userWcu extends moduleWcu {
     public function loadUserData() {
         return $this->getCurrent();
     }
+    /**
+     * isAdmin.
+     *
+     * @version 2.4.3
+     */
     public function isAdmin() {
 		if(!function_exists('wp_get_current_user')) {
-			frameWcu::_()->loadPlugins();
+			WooBeWoo_CS_Frame::_()->loadPlugins();
 		}
-        return current_user_can( frameWcu::_()->getModule('adminmenu')->getMainCap() );
+        return current_user_can( WooBeWoo_CS_Frame::_()->getModule('adminmenu')->getMainCap() );
     }
 	public function getCurrentUserPosition() {
 		if($this->isAdmin())
@@ -39,18 +44,28 @@ class userWcu extends moduleWcu {
 		$this->_loadUserData();
 		return $this->_curentID;
     }
+	/**
+	 * _loadUserData.
+	 *
+	 * @version 2.4.3
+	 */
 	protected function _loadUserData() {
 		if(!$this->_dataLoaded) {
-			if(!function_exists('wp_get_current_user')) frameWcu::_()->loadPlugins();
+			if(!function_exists('wp_get_current_user')) WooBeWoo_CS_Frame::_()->loadPlugins();
 				$user = wp_get_current_user();
 			$this->_data = $user->data;
 			$this->_curentID = $user->ID;
 			$this->_dataLoaded = true;
 		}
 	}
+	/**
+	 * getAdminsList.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getAdminsList() {
 		global $wpdb;
-		$admins = dbWcu::get('SELECT * FROM #__users
+		$admins = WooBeWoo_CS_Db::get('SELECT * FROM #__users
 			INNER JOIN #__usermeta ON #__users.ID = #__usermeta.user_id
 			WHERE #__usermeta.meta_key = "#__capabilities" AND #__usermeta.meta_value LIKE "%administrator%"');
 		return $admins;

@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - tableWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Table Class
  *
  * @author woobewoo
  *
- * @version 2.4.0
+ * @version 2.4.3
  */
 
 defined( 'ABSPATH' ) || exit;
 
-abstract class tableWcu {
+abstract class WooBeWoo_CS_Table {
 
 	/**
 	 * ID column name
@@ -67,7 +67,7 @@ abstract class tableWcu {
 	/**
 	 * getInstance.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	static public function getInstance($table = '') {
 		static $instances = array();
@@ -75,7 +75,7 @@ abstract class tableWcu {
 			throw new Exception('Unknown table ['. esc_attr($table). ']');
 		}
 		if(!isset($instances[$table])) {
-			$class = 'table'. strFirstUp($table). strFirstUp(WCU_CODE);
+			$class = toeGetClassNameWcu( 'table' . strFirstUp( $table ) );
 			if(class_exists($class))
 				$instances[$table] = new $class();
 			else
@@ -116,6 +116,11 @@ abstract class tableWcu {
 		return $this;
 	}
 
+	/**
+	 * fillFromDB.
+	 *
+	 * @version 2.4.3
+	 */
 	public function fillFromDB($id = 0, $where = '') {
 		$res = $this;
 		if($id)
@@ -138,7 +143,7 @@ abstract class tableWcu {
 					foreach($field as $k => $v) {
 						if(isset($this->_fields[$k])) {
 							$row[$k] = toeCreateObjWcu(
-								'fieldWcu',
+								'WooBeWoo_CS_Field',
 								array(
 									$this->_fields[$k]->name,
 									$this->_fields[$k]->html,
@@ -161,13 +166,16 @@ abstract class tableWcu {
 	}
 
 	/**
-	 * Return table name
+	 * Return table name.
+	 *
+	 * @version 2.4.3
+	 *
 	 * @param bool $transform need to transform to standard WP tables view or not
 	 * @return string table name
 	 */
 	public function getTable($transform = false) {
 		if($transform)
-			return dbWcu::prepareQuery($this->_table);
+			return WooBeWoo_CS_Db::prepareQuery($this->_table);
 		else
 			return $this->_table;
 	}
@@ -265,6 +273,11 @@ abstract class tableWcu {
 		return $this;
 	}
 
+	/**
+	 * get.
+	 *
+	 * @version 2.4.3
+	 */
 	public function get($fields = '*', $where = '', $tables = '', $return = 'all') {
 		if(!$tables) $tables = $this->_table. ' '. $this->_alias;
 		if(strpos($this->_alias, $fields))
@@ -300,19 +313,19 @@ abstract class tableWcu {
 			$this->_limitFrom = '';
 			$this->_limitTo = '';
 		}
-		return dbWcu::get($query, $return);
+		return WooBeWoo_CS_Db::get($query, $return);
 	}
 
 	/**
 	 * store.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function store($data, $method = 'INSERT', $where = '') {
 		$this->_clearErrors();
 		$method = strtoupper($method);
 		if($this->_escape) {
-			$data = dbWcu::escape($data);
+			$data = WooBeWoo_CS_Db::escape($data);
 		}
 		$query = '';
 		switch($method) {
@@ -339,13 +352,13 @@ abstract class tableWcu {
 			return false;
 		if($method == 'UPDATE' && !empty($where))
 			$query .= ' WHERE '. $this->_getQueryString($where, 'AND');
-		if(dbWcu::query($query)) {
+		if(WooBeWoo_CS_Db::query($query)) {
 			if($method == 'INSERT')
-				return dbWcu::lastID();
+				return WooBeWoo_CS_Db::lastID();
 			else
 				return true;
 		} else
-			$this->_addError(WCU_TEST_MODE ? dbWcu::getError() : __('Database error. Please contact your developer.', 'woo-currency'));
+			$this->_addError(WCU_TEST_MODE ? WooBeWoo_CS_Db::getError() : __('Database error. Please contact your developer.', 'woo-currency'));
 		return false;
 	}
 
@@ -368,6 +381,9 @@ abstract class tableWcu {
 
 	/**
 	 * Delete record(s)
+	 *
+	 * @version 2.4.3
+	 *
 	 * @param mixed $where condition to use in query, if numeric givven - use delete by ID column
 	 * @return query result
 	 */
@@ -377,18 +393,19 @@ abstract class tableWcu {
 			if(is_numeric($where)) $where = array($this->_id => $where);
 			$q .= ' WHERE '. $this->_getQueryString($where, 'AND');
 		}
-		return dbWcu::query($q);
+		return WooBeWoo_CS_Db::query($q);
 	}
 
 	/**
-	 * Convert to database query
+	 * Convert to database query.
+	 *
+	 * @version 2.4.3
+	 *
 	 * @param mixed $data if array given - convert it into string where key - is column name, value - database value to set;
 	 * if key == "additionalCondition" then we will just add value to string
 	 * if string given - just return it without changes
 	 * @param string $delim delimiter to use in query, recommended - ',', 'AND', 'OR'
 	 * @return string query string
-	 *
-	 * @version 2.2.9
 	 */
 	public function _getQueryString($data, $delim = ',', $validate = false) {
 		$res = '';
@@ -397,12 +414,12 @@ abstract class tableWcu {
 				if(array_key_exists($k, $this->_fields) || $k == $this->_id) {
 					$val = $v;
 					if(isset($this->_fields[$k]) && $this->_fields[$k]->adapt['dbTo'])
-						$val = fieldAdapterWcu::_($val, $this->_fields[$k]->adapt['dbTo'], fieldAdapterWcu::DB);
+						$val = WooBeWoo_CS_Field_Adapter::_($val, $this->_fields[$k]->adapt['dbTo'], WooBeWoo_CS_Field_Adapter::DB);
 					if($validate) {
 						if (isset($this->_fields[$k]) && is_object($this->_fields[$k])) {
 							$objForValidation = clone $this->_fields[$k];
 							$objForValidation->setValue($val);
-							if($errors = validatorWcu::_($objForValidation)) {
+							if($errors = WooBeWoo_CS_Validator::_($objForValidation)) {
 								$this->_addError($errors);
 							}
 						}
@@ -439,7 +456,10 @@ abstract class tableWcu {
 	}
 
 	/**
-	 * Add new fieldWcuWcu for children table (@see class field)
+	 * Add new WooBeWoo_CS_Field for children table (@see class field).
+	 *
+	 * @version 2.4.3
+	 *
 	 * @param string $name name of a field
 	 * @param string $html html type of field (text, textarea, etc. @see html class)
 	 * @param string $type database type (int, varchar, etc.)
@@ -447,7 +467,7 @@ abstract class tableWcu {
 	 * @return object $this - pointer to current object
 	 */
 	protected function _addField($name, $html = 'text', $type = 'other', $default = '', $label = '', $maxlen = 0, $dbAdapt = '', $htmlAdapt = '', $description = '') {
-		$this->_fields[$name] = toeCreateObjWcu('fieldWcu', array($name, $html, $type, $default, $label, $maxlen, $dbAdapt, $htmlAdapt, $description));
+		$this->_fields[$name] = toeCreateObjWcu('WooBeWoo_CS_Field', array($name, $html, $type, $default, $label, $maxlen, $dbAdapt, $htmlAdapt, $description));
 		return $this;
 	}
 
@@ -467,10 +487,15 @@ abstract class tableWcu {
 		return $this->_fields[$name];
 	}
 
+	/**
+	 * exists.
+	 *
+	 * @version 2.4.3
+	 */
 	public function exists($value, $field = '') {
 		if(!$field)
 			$field = $this->_id;
-		return dbWcu::get('SELECT '. $this->_id. ' FROM '. $this->_table. ' WHERE '. $field. ' = "'. $value. '"', 'one');
+		return WooBeWoo_CS_Db::get('SELECT '. $this->_id. ' FROM '. $this->_table. ' WHERE '. $field. ' = "'. $value. '"', 'one');
 	}
 
 	protected function _addError($error) {
@@ -490,6 +515,8 @@ abstract class tableWcu {
 
 	/**
 	 * Prepare data before send it to database
+	 *
+	 * @version 2.4.3
 	 */
 	public function prepareInput($d = array()) {
 		$ignore = isset($d['ignore']) ? $d['ignore'] : array();
@@ -505,7 +532,7 @@ abstract class tableWcu {
 				if(empty($d[$key]) && !in_array($key, $ignore)) {
 					$d[$key] = '0000-00-00';
 				} elseif(!empty($d[$key])) {
-					$d[$key] = dbWcu::timeToDate($d[$key]);
+					$d[$key] = WooBeWoo_CS_Db::timeToDate($d[$key]);
 				}
 			}
 		}
@@ -516,7 +543,7 @@ abstract class tableWcu {
 	/**
 	 * Prepare data after extracting it from database.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function prepareOutput($d = array()) {
 		$ignore = isset($d['ignore']) ? $d['ignore'] : array();
@@ -526,7 +553,7 @@ abstract class tableWcu {
 					if($d[$key] == '0000-00-00' || empty($d[$key]))
 						$d[$key] = '';
 					else {
-						$d[$key] = wp_date(WCU_DATE_FORMAT, dbWcu::dateToTime($d[$key]));
+						$d[$key] = wp_date(WCU_DATE_FORMAT, WooBeWoo_CS_Db::dateToTime($d[$key]));
 					}
 					break;
 				case 'int':
@@ -556,8 +583,13 @@ abstract class tableWcu {
 
 	}
 
+	/**
+	 * getLastInsertID.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getLastInsertID() {
-		return dbWcu::get('SELECT MAX('. $this->_id. ') FROM '. $this->_table, 'one');
+		return WooBeWoo_CS_Db::get('SELECT MAX('. $this->_id. ') FROM '. $this->_table, 'one');
 	}
 
 	public function adaptHtml($val) {

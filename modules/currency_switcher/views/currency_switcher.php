@@ -1,17 +1,20 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currency_switcherViewWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Switcher_View Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class currency_switcherViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+
     /**
-     * Retrive main module functionality to display
+     * Retrieve main module functionality to display.
+     *
+     * @version 2.4.3
      *
      * @param array $previewOptions
      * @param bool $isShortcode
@@ -19,7 +22,7 @@ class currency_switcherViewWcu extends viewWcu { // phpcs:ignore WordPress.Namin
      * @return string
      */
 	public function getCurrencySwitcher( $previewOptions = array(), $isShortcode = false, $mode = '') {
-	    $currencyModule = frameWcu::_()->getModule( 'currency' );
+	    $currencyModule = WooBeWoo_CS_Frame::_()->getModule( 'currency' );
 	    $currencyModel  = $currencyModule->getModel();
 	    if ( ! $previewOptions || $isShortcode ) {
 		    $options = $currencyModel->getOptions();
@@ -71,10 +74,10 @@ class currency_switcherViewWcu extends viewWcu { // phpcs:ignore WordPress.Namin
         $designTab = array_keys( $defOptions[ $moduleName ][ 'design_tab' ] );
         $displayRulesTab = array_keys( $defOptions[ $moduleName ][ 'display_rules_tab' ] );
         $prepareParams = $currencyModule->getView()->_prepareOptionsParams( $options, $defOptions );
-        frameWcu::_()->getModule( 'templates' )->loadCoreJs();
-	    frameWcu::_()->addStyle( 'frontend.switcher', $this->getModule()->getModPath() . 'css/frontend.switcher.css' );
-        $proModule = frameWcu::_()->getModule( 'promo' )->getProOptions();
-        $isProModule = frameWcu::_()->getModule( 'promo' )->getProOptions( true );
+        WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadCoreJs();
+	    WooBeWoo_CS_Frame::_()->addStyle( 'frontend.switcher', $this->getModule()->getModPath() . 'css/frontend.switcher.css' );
+        $proModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions();
+        $isProModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions( true );
         if ( ( $templateType === 'simple' ) && ( $templateTypeDesign === 'Dropdown' ) ) {
             if ( !empty( $proModule ) ) {
                 return $proModule->getSimpleDropdown( $currencies, $currentCurrency, $designTab, $displayRulesTab, $prepareParams, $isShortcode, $mode );
@@ -83,11 +86,11 @@ class currency_switcherViewWcu extends viewWcu { // phpcs:ignore WordPress.Namin
                 $templateTypeStyle  = '.classic';
             }
         } elseif ($templateType == 'floating'){
-            frameWcu::_()->getModule( 'templates' )->loadSlimscroll();
+            WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadSlimscroll();
         }
-        frameWcu::_()->addStyle( 'switcher.' . $templateType . $templateTypeStyle, $this->getModule()->getModPath() . 'css/switcher.' . $templateType . $templateTypeStyle . '.css' );
-        frameWcu::_()->addScript( 'frontend.switcher', $this->getModule()->getModPath() . 'js/frontend.switcher.js' );
-        frameWcu::_()->getModule( 'templates' )->loadFontAwesome();
+        WooBeWoo_CS_Frame::_()->addStyle( 'switcher.' . $templateType . $templateTypeStyle, $this->getModule()->getModPath() . 'css/switcher.' . $templateType . $templateTypeStyle . '.css' );
+        WooBeWoo_CS_Frame::_()->addScript( 'frontend.switcher', $this->getModule()->getModPath() . 'js/frontend.switcher.js' );
+        WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadFontAwesome();
         $this->assign( 'currencies', $currencies );
         $this->assign( 'currentCurrency', $currentCurrency );
         $this->assign( 'designTab', $designTab );
@@ -98,12 +101,17 @@ class currency_switcherViewWcu extends viewWcu { // phpcs:ignore WordPress.Namin
 
         return parent::getContent( 'switcher' . str_replace( ' ', '', ucwords( str_replace( '_', ' ', $templateType . $templateTypeDesign ) ) ) );
     }
+    /**
+     * getCurrenciesOpts.
+     *
+     * @version 2.4.3
+     */
     public function getCurrenciesOpts( $template, $options = '' )
     {
-        $currencies = frameWcu::_()->getModule( 'currency' )->getModel()->getCurrencies();
-        $currencySymbols = frameWcu::_()->getModule( 'currency' )->getCurrencySymbols();
-        if ( !empty( frameWcu::_()->getModule( 'flags' ) ) ) {
-            $flagsList = frameWcu::_()->getModule( 'flags' )->getFlagsList();
+        $currencies = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getModel()->getCurrencies();
+        $currencySymbols = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getCurrencySymbols();
+        if ( !empty( WooBeWoo_CS_Frame::_()->getModule( 'flags' ) ) ) {
+            $flagsList = WooBeWoo_CS_Frame::_()->getModule( 'flags' )->getFlagsList();
         }
         $currenciesOpts = array();
         foreach ( $currencies as $c ) {

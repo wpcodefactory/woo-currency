@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - admin_navViewWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Admin_Nav_View Class
  *
- * @version 2.2.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class admin_navViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Admin_Nav_View extends WooBeWoo_CS_View { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 
 	/**
 	 * breadcrumbsList.
@@ -21,9 +21,11 @@ class admin_navViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConvent
 
 	/**
 	 * getBreadcrumbs.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getBreadcrumbs() {
-		$this->assign('breadcrumbsList', dispatcherWcu::applyFilters('mainBreadcrumbs', $this->getModule()->getBreadcrumbsList()));
+		$this->assign('breadcrumbsList', WooBeWoo_CS_Dispatcher::applyFilters('mainBreadcrumbs', $this->getModule()->getBreadcrumbsList()));
 		return parent::getContent('adminNavBreadcrumbs');
 	}
 

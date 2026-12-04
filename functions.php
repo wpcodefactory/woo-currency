@@ -2,11 +2,9 @@
 /**
  * WBW Currency Switcher for WooCommerce - Functions
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Functions
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -85,13 +83,22 @@ if ( ! function_exists( 'setDefaultParams' ) ) {
 
 /**
  * importClassWcu.
+ *
+ * @version 2.4.3
  */
 if ( ! function_exists( 'importClassWcu' ) ) {
 	function importClassWcu( $class, $path = '' ) {
 		if ( ! class_exists( $class ) ) {
 			if ( ! $path ) {
 				$classFile = $class;
-				if ( strpos( strtolower( $classFile ), WCU_CODE ) !== false ) {
+				if ( 0 === strpos( $classFile, 'WooBeWoo_CS_' ) ) {
+					$classFile = substr( $classFile, strlen( 'WooBeWoo_CS_' ) );
+					$parts     = explode( '_', $classFile );
+					$classFile = strtolower( array_shift( $parts ) );
+					foreach ( $parts as $part ) {
+						$classFile .= ucfirst( strtolower( $part ) );
+					}
+				} elseif ( strpos( strtolower( $classFile ), WCU_CODE ) !== false ) {
 					$classFile = preg_replace( '/' . WCU_CODE . '/i', '', $classFile );
 				}
 				$path = WCU_CLASSES_DIR . $classFile . '.php';
@@ -105,20 +112,31 @@ if ( ! function_exists( 'importClassWcu' ) ) {
 /**
  * Check if class name exist with prefix or not.
  *
+ * @version 2.4.3
+ *
  * @param string $class preferred class name
  * @return string existing class name
  */
 if ( ! function_exists( 'toeGetClassNameWcu' ) ) {
 	function toeGetClassNameWcu( $class ) {
-		$className = '';
-		if ( class_exists( $class . strFirstUp( WCU_CODE ) ) ) {
-			$className = $class . strFirstUp( WCU_CODE );
-		} elseif ( class_exists( WCU_CLASS_PREFIX . $class ) ) {
-			$className = WCU_CLASS_PREFIX . $class;
-		} else {
-			$className = $class;
+		if ( class_exists( $class ) || 0 === strpos( $class, 'WooBeWoo_CS_' ) ) {
+			return $class;
 		}
-		return $className;
+		// Support legacy base names passed without the new prefix.
+		if ( substr( $class, -3 ) === 'Wcu' ) {
+			$class = substr( $class, 0, -3 );
+		} elseif ( 0 === strpos( $class, 'wcu' ) ) {
+			$class = substr( $class, 3 );
+		}
+		$parts = preg_split( '/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|_/', $class );
+		$name  = array();
+		foreach ( $parts as $part ) {
+			if ( '' === $part ) {
+				continue;
+			}
+			$name[] = ucfirst( strtolower( $part ) );
+		}
+		return 'WooBeWoo_CS_' . implode( '_', $name );
 	}
 }
 
@@ -242,7 +260,7 @@ if ( ! function_exists( 'json_encode_utf_normal' ) ) {
 /**
  * Prepares the params values to store into db.
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @param array $d $_POST array
  * @return array
@@ -254,7 +272,7 @@ if ( ! function_exists( 'prepareParamsWcu' ) ) {
 				$options = $d['params']['options'];
 			}
 			if ( is_array( $d['params'] ) ) {
-				$params      = utilsWcu::jsonEncode( $d['params'] );
+				$params      = WooBeWoo_CS_Utils::jsonEncode( $d['params'] );
 				$params      = str_replace( array( '\n\r', "\n\r", '\n', "\r", '\r', "\r" ), '<br />', $params );
 				$params      = str_replace( array( '<br /><br />', '<br /><br /><br />' ), '<br />', $params );
 				$d['params'] = $params;
@@ -262,7 +280,7 @@ if ( ! function_exists( 'prepareParamsWcu' ) ) {
 		} elseif ( isset( $d['params'] ) ) {
 			$d['params']['attr']['class'] = '';
 			$d['params']['attr']['id']    = '';
-			$params                       = utilsWcu::jsonEncode( $d['params'] );
+			$params                       = WooBeWoo_CS_Utils::jsonEncode( $d['params'] );
 			$d['params']                  = $params;
 		}
 		if ( empty( $options ) ) {

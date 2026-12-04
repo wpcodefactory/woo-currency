@@ -1,10 +1,10 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - helperWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Helper Class
+ *
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * Module helper has all the functions that are needed in module workflow
  * Besides it contains the methods to build html elements
  */
-abstract class helperWcu {
+abstract class WooBeWoo_CS_Helper {
 	protected $_code = '';
 	protected $_module = '';
 	/**

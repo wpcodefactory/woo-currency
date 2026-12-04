@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Switcher Simple Classic
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -118,7 +118,7 @@ foreach($this->displayRulesTab as $p) {
 		data-type="<?php echo esc_attr( $type ); ?>"
 		style="display: none;"
 	>
-		<?php dispatcherWcu::doAction( 'beforeCurrencySwitcherList', $this->optionsParams ); ?>
+		<?php WooBeWoo_CS_Dispatcher::doAction( 'beforeCurrencySwitcherList', $this->optionsParams ); ?>
 		<ul>
 			<?php foreach ( $this->currencies as $key => $currency ) { ?>
 				<?php $current = $key == $this->currentCurrency ? 'wcuCurrent' : ''; ?>

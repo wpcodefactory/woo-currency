@@ -1,6 +1,6 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - promoViewWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Promo_View Class
  *
  * @version 2.4.3
  *
@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class promoViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Promo_View extends WooBeWoo_CS_View { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
 
 	/**
 	 * pluginSlug.
@@ -61,20 +61,24 @@ class promoViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions
 
 	/**
 	 * displayAdminFooter.
+	 *
+	 * @version 2.4.3
 	 */
 	public function displayAdminFooter() {
-		$this->assign('pluginSlug', frameWcu::_()->getModule('adminmenu')->getMainSlug());
+		$this->assign('pluginSlug', WooBeWoo_CS_Frame::_()->getModule('adminmenu')->getMainSlug());
 		parent::display('adminFooter');
 	}
 
 	/**
 	 * getOverviewTabContent.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getOverviewTabContent() {
-		frameWcu::_()->getModule('templates')->loadJqueryUi();
-		frameWcu::_()->getModule('templates')->loadSlimscroll();
-		frameWcu::_()->addScript('admin.overview', $this->getModule()->getModPath(). 'js/admin.overview.js');
-		frameWcu::_()->addStyle('admin.overview', $this->getModule()->getModPath(). 'css/admin.overview.css');
+		WooBeWoo_CS_Frame::_()->getModule('templates')->loadJqueryUi();
+		WooBeWoo_CS_Frame::_()->getModule('templates')->loadSlimscroll();
+		WooBeWoo_CS_Frame::_()->addScript('admin.overview', $this->getModule()->getModPath(). 'js/admin.overview.js');
+		WooBeWoo_CS_Frame::_()->addStyle('admin.overview', $this->getModule()->getModPath(). 'css/admin.overview.css');
 		$this->assign('mainLink', $this->getModule()->getMainLink());
 		$this->assign('faqList', $this->getFaqList());
 		$this->assign('serverSettings', $this->getServerSettings());
@@ -133,9 +137,11 @@ class promoViewWcu extends viewWcu { // phpcs:ignore WordPress.NamingConventions
 
 	/**
 	 * _makeWelcomeLink.
+	 *
+	 * @version 2.4.3
 	 */
 	private function _makeWelcomeLink($link) {
-		return uriWcu::_(array('baseUrl' => $link, 'from' => 'welcome-page', 'pl' => WCU_CODE));
+		return WooBeWoo_CS_Uri::_(array('baseUrl' => $link, 'from' => 'welcome-page', 'pl' => WCU_CODE));
 	}
 
 }

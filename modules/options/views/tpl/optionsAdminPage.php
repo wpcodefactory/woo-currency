@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Option Admin Page
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="woobewoo-plugin">
 		<?php echo wp_kses_post( $this->breadcrumbs ); ?>
 		<section class="woobewoo-content">
-			<nav class="woobewoo-navigation woobewoo-sticky <?php dispatcherWcu::doAction( 'adminMainNavClassAdd' ) ?>">
+			<nav class="woobewoo-navigation woobewoo-sticky <?php WooBeWoo_CS_Dispatcher::doAction( 'adminMainNavClassAdd' ) ?>">
 				<ul>
 					<?php foreach ( $this->tabs as $tabKey => $tab ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>
 						<?php if ( isset( $tab['hidden'] ) && $tab['hidden'] ) {
@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
 				</ul>
 			</nav>
 			<div class="woobewoo-container woobewoo-<?php echo esc_attr( $this->activeTab ); ?>">
-				<?php htmlWcu::echo_escaped_html( $this->content ); ?>
+				<?php WooBeWoo_CS_Html::echo_escaped_html( $this->content ); ?>
 				<div class="clear"></div>
 			</div>
 		</section>
@@ -47,7 +47,7 @@ defined( 'ABSPATH' ) || exit;
 <div id="wcuOptInProWnd" style="display: none;" title="<?php esc_html_e( 'Improve Free version', 'woo-currency' ) ?>">
 	<p id="wcuOptWndTemplateTxt" style="display: none;">
 		<?php
-		htmlWcu::echo_escaped_html(
+		WooBeWoo_CS_Html::echo_escaped_html(
 			sprintf(
 				/* Translators: %1$s: URL, %2$s: URL. */
 				__(
@@ -62,7 +62,7 @@ defined( 'ABSPATH' ) || exit;
 	</p>
 	<p id="wcuOptWndOptionTxt">
 		<?php
-		htmlWcu::echo_escaped_html(
+		WooBeWoo_CS_Html::echo_escaped_html(
 			sprintf(
 				/* Translators: %1$s: URL, %2$s: URL. */
 				__(

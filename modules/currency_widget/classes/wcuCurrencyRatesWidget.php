@@ -1,14 +1,14 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - wcuCurrencyRatesWidget Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Rates_Widget Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
-class wcuCurrencyRatesWidget extends WP_Widget {
+class WooBeWoo_CS_Currency_Rates_Widget extends WP_Widget {
 	public $widgetName = 'wcuCurrencyRatesWidget';
 	public $widgetTemplate = 'currencyRates';
 	public $widgetOps = array();
@@ -29,13 +29,18 @@ class wcuCurrencyRatesWidget extends WP_Widget {
 	/**
 	 * widget.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function widget($args, $instance) {
-		htmlWcu::echo_escaped_html( frameWcu::_()->getModule('currency_widget')->getView()->displayWidget($instance, $this->widgetTemplate) );
+		WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Frame::_()->getModule('currency_widget')->getView()->displayWidget($instance, $this->widgetTemplate) );
 	}
+	/**
+	 * form.
+	 *
+	 * @version 2.4.3
+	 */
 	public function form($instance) {
-		frameWcu::_()->getModule('currency_widget')->getView()->displayForm($instance, $this, $this->widgetTemplate);
+		WooBeWoo_CS_Frame::_()->getModule('currency_widget')->getView()->displayForm($instance, $this, $this->widgetTemplate);
 	}
 	public function update($new_instance, $old_instance) {
 		return $new_instance;

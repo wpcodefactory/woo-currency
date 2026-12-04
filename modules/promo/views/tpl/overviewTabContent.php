@@ -89,8 +89,8 @@ defined( 'ABSPATH' ) || exit;
 								</th>
 								<td>
 									<?php
-									htmlWcu::echo_escaped_html(
-										htmlWcu::$htmlType($fName, $htmlParams
+									WooBeWoo_CS_Html::echo_escaped_html(
+										WooBeWoo_CS_Html::$htmlType($fName, $htmlParams
 										)
 									);
 									?>
@@ -100,16 +100,16 @@ defined( 'ABSPATH' ) || exit;
 							<tr>
 								<th scope="row" colspan="2">
 									<?php
-									htmlWcu::echo_escaped_html(
-										htmlWcu::hidden(
+									WooBeWoo_CS_Html::echo_escaped_html(
+										WooBeWoo_CS_Html::hidden(
 											'mod',
 											array( 'value' => 'promo' )
 										)
 									);
 									?>
 									<?php
-									htmlWcu::echo_escaped_html(
-										htmlWcu::hidden(
+									WooBeWoo_CS_Html::echo_escaped_html(
+										WooBeWoo_CS_Html::hidden(
 											'action',
 											array( 'value' => 'sendContact' )
 										)

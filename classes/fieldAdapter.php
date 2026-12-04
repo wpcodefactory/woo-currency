@@ -1,8 +1,8 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - fieldAdapterWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Field_Adapter Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -14,19 +14,22 @@ defined( 'ABSPATH' ) || exit;
  * return ONLY htmlParams property
  * @see field
  */
-class fieldAdapterWcu {
-    const DB = 'dbWcu';
-    const HTML = 'htmlWcu';
+class WooBeWoo_CS_Field_Adapter {
+    const DB = 'WooBeWoo_CS_Db';
+    const HTML = 'WooBeWoo_CS_Html';
     const STR = 'str';
     static public $userfieldDest = array('registration', 'shipping', 'billing');
     static public $countries = array();
     static public $states = array();
     /**
-     * Executes field Adaption process
+     * Executes field Adaption process.
+     *
+     * @version 2.4.3
+     *
      * @param object type field or value $fieldOrValue if DB adaption - this must be a value of field, elase if html - field object
      */
     static public function _($fieldOrValue, $method, $type) {
-        if(method_exists('fieldAdapterWcu', $method)) {
+        if(method_exists('WooBeWoo_CS_Field_Adapter', $method)) {
             switch($type) {
                 case self::DB:
                     return self::$method($fieldOrValue);
@@ -57,17 +60,27 @@ class fieldAdapterWcu {
             );
         }
     }
+    /**
+     * userFieldDestToDB.
+     *
+     * @version 2.4.3
+     */
     static public function userFieldDestToDB($value) {
-        return utilsWcu::jsonEncode($value);
+        return WooBeWoo_CS_Utils::jsonEncode($value);
     }
+    /**
+     * userFieldDestFromDB.
+     *
+     * @version 2.4.3
+     */
     static public function userFieldDestFromDB($value) {
-        return utilsWcu::jsonDecode($value);
+        return WooBeWoo_CS_Utils::jsonDecode($value);
     }
 
 	/**
 	 * taxDataHtml.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     static public function taxDataHtml($field) {
         $listOfDest = array();
@@ -84,8 +97,8 @@ class fieldAdapterWcu {
                 'checked' => (is_array($field->value['dest']) && in_array($d, $field->value['dest']))
             );
         }
-        $categories = frameWcu::_()->getModule('products')->getCategories();
-        $brands = frameWcu::_()->getModule('products')->getBrands();
+        $categories = WooBeWoo_CS_Frame::_()->getModule('products')->getCategories();
+        $brands = WooBeWoo_CS_Frame::_()->getModule('products')->getBrands();
         $cOptions = array();
         $bOptions = array();
         if(!empty($categories)) {
@@ -109,17 +122,17 @@ class fieldAdapterWcu {
         return '<div>'. __('Apply To', 'woo-currency'). '
             <div id="tax_address">
                 <b>'. __('Address', 'woo-currency'). '</b><br />
-                '. __('Destination', 'woo-currency'). ':'. htmlWcu::checkboxlist('params[dest]', array('optionsWcu' => $listOfDest)). '<br />
-                '. __('Country', 'woo-currency'). ':'. htmlWcu::countryList('params[country]', array('notSelected' => true, 'value' => $field->value['country'])). '<br />
+                '. __('Destination', 'woo-currency'). ':'. WooBeWoo_CS_Html::checkboxlist('params[dest]', array('optionsWcu' => $listOfDest)). '<br />
+                '. __('Country', 'woo-currency'). ':'. WooBeWoo_CS_Html::countryList('params[country]', array('notSelected' => true, 'value' => $field->value['country'])). '<br />
             </div>
             <div id="tax_category">
                 <b>'. __('Categories', 'woo-currency'). '</b><br />
-                '. (empty($cOptions) ? __('You have no categories', 'woo-currency') : htmlWcu::checkboxlist('params[categories][]', array('optionsWcu' => $cOptions))). '<br />
+                '. (empty($cOptions) ? __('You have no categories', 'woo-currency') : WooBeWoo_CS_Html::checkboxlist('params[categories][]', array('optionsWcu' => $cOptions))). '<br />
                     <b>'. __('Brands', 'woo-currency'). '</b><br />
-                '. (empty($bOptions) ? __('You have no brands', 'woo-currency') : htmlWcu::checkboxlist('params[brands][]', array('optionsWcu' => $bOptions))). '<br />
+                '. (empty($bOptions) ? __('You have no brands', 'woo-currency') : WooBeWoo_CS_Html::checkboxlist('params[brands][]', array('optionsWcu' => $bOptions))). '<br />
             </div>
-            <div>'. __('Tax Rate', 'woo-currency').': '. htmlWcu::text('params[rate]', array('value' => $field->value['rate'])).'</div>
-            <div>'. __('Absolute', 'woo-currency').': '. htmlWcu::checkbox('params[absolute]', array('checked' => $field->value['absolute'])).'</div>
+            <div>'. __('Tax Rate', 'woo-currency').': '. WooBeWoo_CS_Html::text('params[rate]', array('value' => $field->value['rate'])).'</div>
+            <div>'. __('Absolute', 'woo-currency').': '. WooBeWoo_CS_Html::checkbox('params[absolute]', array('checked' => $field->value['absolute'])).'</div>
         </div>';
     }
     static public function displayCountry($cid, $key = 'name') {
@@ -188,15 +201,17 @@ class fieldAdapterWcu {
 		return $options[ $notSelected ];
 	}
     /**
-     * Function to get extra field options 
-     * 
+     * Function to get extra field options
+     *
+     * @version 2.4.3
+     *
      * @param object $field
-     * @return string 
+     * @return string
      */
     static public function getExtraFieldOptions($field_id) {
         $output = '';
         if ($field_id == 0) return '';
-        $options = frameWcu::_()->getModule('optionsWcu')->getHelper()->getOptions($field_id);
+        $options = WooBeWoo_CS_Frame::_()->getModule('options')->getHelper()->getOptions($field_id);
         if (!empty($options)) {
             foreach ($options as $key=>$value) {
                 $output .= '<p>'.$value.'<span class="delete_option" rel="'.$key.'"></span></p>';
@@ -207,7 +222,7 @@ class fieldAdapterWcu {
     /**
      * Function to get field params.
      *
-     * @version 2.4.0
+     * @version 2.4.3
      * 
      * @param object $params 
      */
@@ -216,13 +231,13 @@ class fieldAdapterWcu {
 		if ( ! empty( $params->attr ) ) {
 			foreach ( $params->attr as $key => $value ) {
 				$output .= $key . ':<br />';
-				$output .= htmlWcu::text( 'params[attr][' . $key . ']', array( 'value' => $value ) ) . '<br />';
+				$output .= WooBeWoo_CS_Html::text( 'params[attr][' . $key . ']', array( 'value' => $value ) ) . '<br />';
 			}
 		} else {
 			$output .= __( 'class', 'woo-currency' ) . ':<br />';
-			$output .= htmlWcu::text( 'params[attr][class]', array( 'value' => '' ) ) . '<br />';
+			$output .= WooBeWoo_CS_Html::text( 'params[attr][class]', array( 'value' => '' ) ) . '<br />';
 			$output .= __( 'id', 'woo-currency' ) . ':<br />';
-			$output .= htmlWcu::text( 'params[attr][id]', array( 'value' => '' ) ) . '<br />';
+			$output .= WooBeWoo_CS_Html::text( 'params[attr][id]', array( 'value' => '' ) ) . '<br />';
 		}
 
 		return $output;
@@ -248,20 +263,24 @@ class fieldAdapterWcu {
 	/**
 	 * Save this in static var - to futher usage
 	 * @return array with countries
+	 *
+	 * @version 2.4.3
 	 */
 	static public function getCachedCountries($clearCache = false) {
 		if(empty(self::$countries) || $clearCache)
-			self::$countries = frameWcu::_()->getTable('countries')->getAll('id, name, iso_code_2, iso_code_3');
+			self::$countries = WooBeWoo_CS_Frame::_()->getTable('countries')->getAll('id, name, iso_code_2, iso_code_3');
 		return self::$countries;
 	}
 	/**
 	 * Save this in static var - to futher usage
 	 * @return array with states
+	 *
+	 * @version 2.4.3
 	 */
 	static public function getCachedStates($clearCache = false) {
 		if(empty(self::$states) || $clearCache)
-			self::$states = frameWcu::_()->getTable('states')
-				->leftJoin( frameWcu::_()->getTable('countries'), 'country_id' )
+			self::$states = WooBeWoo_CS_Frame::_()->getTable('states')
+				->leftJoin( WooBeWoo_CS_Frame::_()->getTable('countries'), 'country_id' )
 				->getAll('toe_states.id,
 					toe_states.name, 
 					toe_states.code, 

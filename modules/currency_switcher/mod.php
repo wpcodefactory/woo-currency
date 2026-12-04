@@ -1,18 +1,21 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currency_switcherWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Switcher Class
  *
- * @version 2.4.2
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Modules
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class currency_switcherWcu extends moduleWcu {
+class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 
+	/**
+	 * init.
+	 *
+	 * @version 2.4.3
+	 */
 	public function init() {
 		parent::init();
 		add_action( 'wp_footer', array( $this, 'showModule' ) );
@@ -20,15 +23,15 @@ class currency_switcherWcu extends moduleWcu {
 			WCU_SHORTCODE_FRONTEND_SWITCHER,
 			function () {
 				$previewOptions = array( 'shortcode' => true );
-				return frameWcu::_()->getModule( 'currency_switcher' )->drawModule( array(), true );
+				return WooBeWoo_CS_Frame::_()->getModule( 'currency_switcher' )->drawModule( array(), true );
 			}
 		);
-		$proModule = frameWcu::_()->getModule( 'promo' )->getProOptions();
+		$proModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions();
 		if ( ! empty( $proModule ) ) {
 			add_shortcode(
 				WCU_SHORTCODE_FRONTEND_SWITCHER_EXTENDED,
 				function () {
-					return frameWcu::_()->getModule( 'currency_switcher' )->drawModule( true, true, 'extended' );
+					return WooBeWoo_CS_Frame::_()->getModule( 'currency_switcher' )->drawModule( true, true, 'extended' );
 				}
 			);
 		}
@@ -37,17 +40,19 @@ class currency_switcherWcu extends moduleWcu {
 	/**
 	 * showModule.
 	 *
-	 * @version 2.4.2
+	 * @version 2.4.3
 	 */
 	public function showModule() {
 		if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 			return;
 		}
-		htmlWcu::echo_escaped_html( $this->drawModule() );
+		WooBeWoo_CS_Html::echo_escaped_html( $this->drawModule() );
 	}
 
 	/**
-	 * DIsplay main module functionality
+	 * Display main module functionality.
+	 *
+	 * @version 2.4.3
 	 *
 	 * @param array $previewOptions
 	 * @param bool  $isShortcode
@@ -58,7 +63,7 @@ class currency_switcherWcu extends moduleWcu {
 		if ( $previewOptions ) {
 			$show = true;
 		} else {
-			$show = frameWcu::_()->getModule( 'currency' )->getShowModule( 'currency_switcher' );
+			$show = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getShowModule( 'currency_switcher' );
 		}
 
 		if ( $show ) {
@@ -172,12 +177,12 @@ class currency_switcherWcu extends moduleWcu {
 	/**
 	 * getOptionsParams.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getOptionsParams() {
-		$fontFamilyList = frameWcu::_()->getModule( 'currency' )->getFontFamilyList();
-		$optionsPro     = frameWcu::_()->getModule( 'options_pro' );
-		$optionsProFlag = frameWcu::_()->getModule( 'flags' );
+		$fontFamilyList = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getFontFamilyList();
+		$optionsPro     = WooBeWoo_CS_Frame::_()->getModule( 'options_pro' );
+		$optionsProFlag = WooBeWoo_CS_Frame::_()->getModule( 'flags' );
 		$proModule      = false;
 		$flagModule     = false;
 		if ( ! empty( $optionsPro ) ) {
@@ -186,7 +191,7 @@ class currency_switcherWcu extends moduleWcu {
 		if ( ! empty( $optionsProFlag ) ) {
 			$flagModule = true;
 		}
-		// to find params description and hooks @see currencyWcu::getOptionsParams
+		// to find params description and hooks @see WooBeWoo_CS_Currency::getOptionsParams
 		return array(
 			'design_tab'        => array(
 				'enable'                              => array(
@@ -216,7 +221,7 @@ class currency_switcherWcu extends moduleWcu {
 						'data-target-toggle' => '.wcuSwEnableDesign, .wcuSwEnablePosition, .wcuSwEnableShow, .wcuSwEnableLayout, .wcuSwEnableCurCurrency, .wcuSwEnableHorizOffset, .wcuSwEnableOpacity, .wcuSwEnableHeader',
 					),
 				),
-				'design'                              => $proModule ? frameWcu::_()->getModule( 'options_pro' )->getProCsDesign() : array(
+				'design'                              => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsDesign() : array(
 					'html'        => 'selectbox',
 					'row_classes' => 'wcuSwOptionsDesign wcuSwEnableDesign',
 					'row_parent'  => 'type',
@@ -375,14 +380,14 @@ class currency_switcherWcu extends moduleWcu {
 					'params'      => array(
 						'id'      => 'wcuShowFloatingOrder',
 						'attrs'   => 'style="height:130px;"',
-						'options' => $proModule ? frameWcu::_()->getModule( 'options_pro' )->getProCsFloatingOrder() : array(
+						'options' => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsFloatingOrder() : array(
 							'name'   => __( 'Currency codes', 'woo-currency' ),
 							'title'  => __( 'Titles', 'woo-currency' ),
 							'symbol' => __( 'Currency symbols', 'woo-currency' ),
 						),
 					),
 				),
-				'icon_size'                           => $proModule ? frameWcu::_()->getModule( 'options_pro' )->getProCsIconSize() : array(
+				'icon_size'                           => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsIconSize() : array(
 					'html'        => 'radiobuttons',
 					'row_classes' => 'wcuSwEnableDesign',
 					'row_parent'  => 'type',
@@ -514,7 +519,7 @@ class currency_switcherWcu extends moduleWcu {
 					'inrow'       => 'open',
 					'tooltip'     => __( 'Choose your preferred currency display.', 'woo-currency' ),
 					'label'       => __( 'Switcher opening button', 'woo-currency' ),
-					'params'      => $proModule ? frameWcu::_()->getModule( 'options_pro' )->getProCsFloatingOpeningButton() : array(
+					'params'      => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsFloatingOpeningButton() : array(
 						'attrs'   => 'class="wcuSwitcherRadioLabel"',
 						'no_br'   => true,
 						'options' => array(
@@ -770,7 +775,7 @@ class currency_switcherWcu extends moduleWcu {
 						),
 					),
 				),
-				'icon_type'                           => $proModule ? frameWcu::_()->getModule( 'options_pro' )->getProCsIconType() : array(
+				'icon_type'                           => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsIconType() : array(
 					'html'        => 'radiobuttons',
 					'row_classes' => 'wcuSwEnableDesign wcuHidden',
 					'row_parent'  => 'type',
@@ -1315,7 +1320,7 @@ class currency_switcherWcu extends moduleWcu {
 					'inrow'       => 'close',
 					'label'       => __( 'Pages', 'woo-currency' ),
 					'params'      => array(
-						'options' => frameWcu::_()->getModule( 'currency' )->getAllPagesListForSelectByType( 'page' ),
+						'options' => WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getAllPagesListForSelectByType( 'page' ),
 					),
 				),
 				'product_categories_to_show_checkbox'      => array(
@@ -1341,7 +1346,7 @@ class currency_switcherWcu extends moduleWcu {
 					'inrow'       => 'close',
 					'label'       => __( 'Product categories', 'woo-currency' ),
 					'params'      => array(
-						'options' => frameWcu::_()->getModule( 'currency' )->getAllProductCategories(),
+						'options' => WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getAllProductCategories(),
 					),
 				),
 				'custom_post_types_to_show_checkbox'       => array(
@@ -1366,10 +1371,10 @@ class currency_switcherWcu extends moduleWcu {
 					'inrow'       => 'close',
 					'label'       => __( 'Custom post types', 'woo-currency' ),
 					'params'      => array(
-						'options' => frameWcu::_()->getModule( 'currency' )->getAllPostTypes(),
+						'options' => WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getAllPostTypes(),
 					),
 				),
-				'show_popup_message'                       => $proModule && method_exists( frameWcu::_()->getModule( 'options_pro' ), 'getProShowPopupSwitcherMessage' ) ? frameWcu::_()->getModule( 'options_pro' )->getProShowPopupSwitcherMessage() : array(
+				'show_popup_message'                       => $proModule && method_exists( WooBeWoo_CS_Frame::_()->getModule( 'options_pro' ), 'getProShowPopupSwitcherMessage' ) ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProShowPopupSwitcherMessage() : array(
 					'html'        => 'checkboxHiddenVal',
 					'row_classes' => '',
 					'row_show'    => '',
@@ -1384,7 +1389,7 @@ class currency_switcherWcu extends moduleWcu {
 						$proModule ?
 							(
 								method_exists(
-									frameWcu::_()->getModule( 'options_pro' ),
+									WooBeWoo_CS_Frame::_()->getModule( 'options_pro' ),
 									'getProShowPopupSwitcherMessage'
 								) ?
 								'' :
@@ -1469,7 +1474,12 @@ class currency_switcherWcu extends moduleWcu {
 		);
 	}
 
+	/**
+	 * getCurrencyModule.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCurrencyModule() {
-		return frameWcu::_()->getModule( 'currency' );
+		return WooBeWoo_CS_Frame::_()->getModule( 'currency' );
 	}
 }

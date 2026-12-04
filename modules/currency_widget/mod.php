@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - currency_widgetWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Widget Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class currency_widgetWcu extends moduleWcu {
+class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 	public function init() {
         parent::init();
 
@@ -24,11 +24,21 @@ class currency_widgetWcu extends moduleWcu {
 		wp_enqueue_script('wp-color-picker');
 		wp_enqueue_style('wp-color-picker');
 	}
+	/**
+	 * registerWidget.
+	 *
+	 * @version 2.4.3
+	 */
 	public function registerWidget() {
-		register_widget('wcuCurrencySwitcherWidget');
-		register_widget('wcuCurrencyConverterWidget');
-		register_widget('wcuCurrencyRatesWidget');
+		register_widget('WooBeWoo_CS_Currency_Switcher_Widget');
+		register_widget('WooBeWoo_CS_Currency_Converter_Widget');
+		register_widget('WooBeWoo_CS_Currency_Rates_Widget');
 	}
+	/**
+	 * drawSwitcherWidget.
+	 *
+	 * @version 2.4.3
+	 */
 	public function drawSwitcherWidget($atts) {
 		if (
 			is_array( $atts ) &&
@@ -48,8 +58,13 @@ class currency_widgetWcu extends moduleWcu {
 			'show_on_screen_compare' => 'less',
 			'show_on_widths_value' => '',
 		), $atts );
-		return frameWcu::_()->getModule('currency_widget')->getView()->displayWidget($params, 'currencySwitcher');
+		return WooBeWoo_CS_Frame::_()->getModule('currency_widget')->getView()->displayWidget($params, 'currencySwitcher');
 	}
+	/**
+	 * drawConverterWidget.
+	 *
+	 * @version 2.4.3
+	 */
 	public function drawConverterWidget($atts) {
 		if (
 			is_array( $atts ) &&
@@ -72,8 +87,13 @@ class currency_widgetWcu extends moduleWcu {
 			'show_on_screen_compare' => 'less',
 			'show_on_widths_value' => '',
 		), $atts );
-		return frameWcu::_()->getModule('currency_widget')->getView()->displayWidget($params, 'currencyConverter');
+		return WooBeWoo_CS_Frame::_()->getModule('currency_widget')->getView()->displayWidget($params, 'currencyConverter');
 	}
+	/**
+	 * drawRatesWidget.
+	 *
+	 * @version 2.4.3
+	 */
 	public function drawRatesWidget($atts) {
 		if (
 			is_array( $atts ) &&
@@ -93,7 +113,7 @@ class currency_widgetWcu extends moduleWcu {
 			'show_on_screen_compare' => 'less',
 			'show_on_widths_value' => '',
 		), $atts );
-		return frameWcu::_()->getModule('currency_widget')->getView()->displayWidget($params, 'currencyRates');
+		return WooBeWoo_CS_Frame::_()->getModule('currency_widget')->getView()->displayWidget($params, 'currencyRates');
 	}
 }
 /**

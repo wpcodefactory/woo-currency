@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - moduleWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Module Class
+ *
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
 
-abstract class moduleWcu extends baseObjectWcu {
+abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	protected $_controller = NULL;
 	protected $_helper = NULL;
 	protected $_code = '';
@@ -29,6 +29,11 @@ abstract class moduleWcu extends baseObjectWcu {
 	protected $_externalPath = '';
 	protected $_isExternal = false;
 
+	/**
+	 * __construct.
+	 *
+	 * @version 2.4.3
+	 */
 	public function __construct($d/*, $params = array()*/) {
 		$this->setTypeID($d['type_id']);
 		//$this->setType($d['type_name']);
@@ -39,8 +44,8 @@ abstract class moduleWcu extends baseObjectWcu {
 			$this->_setID($d['id']);
 		if(isset($d['ex_plug_dir']) && !empty($d['ex_plug_dir'])) {
 			$this->isExternal(true);
-			$this->setExternalDir( utilsWcu::getExtModDir($d['ex_plug_dir']) );
-			$this->setExternalPath( utilsWcu::getExtModPath($d['ex_plug_dir']) );
+			$this->setExternalDir( WooBeWoo_CS_Utils::getExtModDir($d['ex_plug_dir']) );
+			$this->setExternalPath( WooBeWoo_CS_Utils::getExtModPath($d['ex_plug_dir']) );
 		}
 	}
 	public function isExternal($newVal = NULL) {
@@ -144,8 +149,11 @@ abstract class moduleWcu extends baseObjectWcu {
 		return false;
 	}
 	/**
-	 * Method to call module helper if it exists
-	 * @return class helperWcu
+	 * Method to call module helper if it exists.
+	 *
+	 * @version 2.4.3
+	 *
+	 * @return class WooBeWoo_CS_Helper
 	 */
 	public function getHelper() {
 		if (!$this->_helper)
@@ -154,7 +162,10 @@ abstract class moduleWcu extends baseObjectWcu {
 	}
 	/**
 	 * Method to create class of module helper
-	 * @return class helperWcu
+	 *
+	 * @version 2.4.3
+	 *
+	 * @return class WooBeWoo_CS_Helper
 	 */
 	protected function _createHelper() {
 		if ($this->_helper) return true;

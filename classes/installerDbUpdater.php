@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - installerDbUpdaterWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Installer_Db_Updater Class
+ *
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class installerDbUpdaterWcu {
+class WooBeWoo_CS_Installer_Db_Updater {
 	static public function runUpdate() {
 
 	}

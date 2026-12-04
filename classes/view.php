@@ -1,16 +1,16 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - viewWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_View Class
  *
  * @author woobewoo
  *
- * @version 2.2.9
+ * @version 2.4.3
  */
 
 defined( 'ABSPATH' ) || exit;
 
 #[AllowDynamicProperties]
-abstract class viewWcu extends baseObjectWcu {
+abstract class WooBeWoo_CS_View extends WooBeWoo_CS_Base_Object {
 
 	/**
 	 * @deprecated
@@ -40,10 +40,12 @@ abstract class viewWcu extends baseObjectWcu {
 
 	/**
 	 * getPath.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getPath($tpl) {
 		$path = '';
-		$parentModule = frameWcu::_()->getModule( $this->_code );
+		$parentModule = WooBeWoo_CS_Frame::_()->getModule( $this->_code );
 		if(file_exists($parentModule->getModDir(). 'views'. DS. 'tpl'. DS. $tpl. '.php')) { //Then try to find it in module directory
 			$path = $parentModule->getModDir(). DS. 'views'. DS. 'tpl'. DS. $tpl. '.php';
 		}
@@ -52,16 +54,20 @@ abstract class viewWcu extends baseObjectWcu {
 
 	/**
 	 * getModule.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getModule() {
-		return frameWcu::_()->getModule( $this->_code );
+		return WooBeWoo_CS_Frame::_()->getModule( $this->_code );
 	}
 
 	/**
 	 * getModel.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getModel($code = '') {
-		return frameWcu::_()->getModule( $this->_code )->getController()->getModel($code);
+		return WooBeWoo_CS_Frame::_()->getModule( $this->_code )->getController()->getModel($code);
 	}
 
 	/**
@@ -138,12 +144,16 @@ abstract class viewWcu extends baseObjectWcu {
 	}
 
 	/**
+	 * displayWidgetForm.
+	 *
 	 * This will display form for our widgets.
+	 *
+	 * @version 2.4.3
 	 */
 	public function displayWidgetForm($data = array(), $widget = array(), $formTpl = 'form') {
 		$this->assign('data', $data);
 		$this->assign('widget', $widget);
-		if(frameWcu::_()->isTplEditor()) {
+		if(WooBeWoo_CS_Frame::_()->isTplEditor()) {
 			if($this->getPath($formTpl. '_ext')) {
 				$formTpl .= '_ext';
 			}

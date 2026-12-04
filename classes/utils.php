@@ -1,6 +1,6 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - utilsWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Utils Class
  *
  * @version 2.4.3
  *
@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class utilsWcu {
+class WooBeWoo_CS_Utils {
     static public function jsonEncode($arr) {
         return (is_array($arr) || is_object($arr)) ? json_encode_utf_normal($arr) : json_encode_utf_normal(array());
     }
@@ -64,7 +64,7 @@ class utilsWcu {
     /**
      * Copy all files from one directory ($source) to another ($destination)
      *
-     * @version 2.4.0
+     * @version 2.4.3
      *
      * @param string $source path to source directory
      * @params string $destination path to destination directory
@@ -79,7 +79,7 @@ class utilsWcu {
                 }
                 $PathDir = $source . '/' . $readdirectory; 
                 if (is_dir($PathDir)) {
-                    utilsWcu::copyDirectories( $PathDir, $destination . '/' . $readdirectory );
+                    WooBeWoo_CS_Utils::copyDirectories( $PathDir, $destination . '/' . $readdirectory );
                     continue;
                 }
                 copy( $PathDir, $destination . '/' . $readdirectory );
@@ -136,10 +136,15 @@ class utilsWcu {
             return '';
         }
     }
+    /**
+     * xmlNodeAttrsToArr.
+     *
+     * @version 2.4.3
+     */
     static public function xmlNodeAttrsToArr($node) {
         $arr = array();
         foreach($node->attributes() as $a => $b) {
-            $arr[$a] = utilsWcu::xmlAttrToStr($node, $a);
+            $arr[$a] = WooBeWoo_CS_Utils::xmlAttrToStr($node, $a);
         }
         return $arr;
     }
@@ -266,16 +271,21 @@ class utilsWcu {
     static public function getCurrentWPThemePath() {
         return get_template_directory_uri();
     }
+    /**
+     * isThisCommercialEdition.
+     *
+     * @version 2.4.3
+     */
     static public function isThisCommercialEdition() {
         /*$commercialModules = array('rating');
         foreach($commercialModules as $m) {
-            if(!frameWcu::_()->getModule($m))
+            if(!WooBeWoo_CS_Frame::_()->getModule($m))
                 return false;
-            if(!is_dir(frameWcu::_()->getModule($m)->getModDir()))
+            if(!is_dir(WooBeWoo_CS_Frame::_()->getModule($m)->getModDir()))
                 return false;
         }
         return true;*/
-        foreach(frameWcu::_()->getModules() as $m) {
+        foreach(WooBeWoo_CS_Frame::_()->getModules() as $m) {
             if(is_object($m) && $m->isExternal()) // Should be at least one external module
                 return true;
         }
@@ -368,19 +378,19 @@ class utilsWcu {
     static public function activatePlugin() {
         global $wpdb;
 		if(WCU_TEST_MODE) {
-			add_action('activated_plugin', array(frameWcu::_(), 'savePluginActivationErrors'));
+			add_action('activated_plugin', array(WooBeWoo_CS_Frame::_(), 'savePluginActivationErrors'));
 		}
         if (function_exists('is_multisite') && is_multisite()) {
             $blog_id = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             foreach ($blog_id as $id) {
                 if (switch_to_blog($id)) {
-                    installerWcu::init();
+                    WooBeWoo_CS_Installer::init();
                     restore_current_blog();
                 }
             }
             return;
         } else {
-            installerWcu::init();
+            WooBeWoo_CS_Installer::init();
         }
     }
 
@@ -397,13 +407,13 @@ class utilsWcu {
             $blog_id = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             foreach ($blog_id as $id) {
                 if (switch_to_blog($id)) {
-                    installerWcu::delete();
+                    WooBeWoo_CS_Installer::delete();
                     restore_current_blog();
                 }
             }
             return;
         } else {
-            installerWcu::delete();
+            WooBeWoo_CS_Installer::delete();
         }
     }
 
@@ -418,13 +428,13 @@ class utilsWcu {
             $blog_id = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             foreach ($blog_id as $id) {
                 if (switch_to_blog($id)) {
-                    installerWcu::deactivate();
+                    WooBeWoo_CS_Installer::deactivate();
                     restore_current_blog();
                 }
             }
             return;
         } else {
-            installerWcu::deactivate();
+            WooBeWoo_CS_Installer::deactivate();
         }
 	}
 
@@ -444,8 +454,13 @@ class utilsWcu {
 	static public function fileExists($filename) {
 		return file_exists($filename);
 	}
+	/**
+	 * isPluginsPage.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function isPluginsPage() {
-		return (basename(reqWcu::getVar('SCRIPT_NAME', 'server')) === 'plugins.php');
+		return (basename(WooBeWoo_CS_Req::getVar('SCRIPT_NAME', 'server')) === 'plugins.php');
 	}
 	static public function isSessionStarted() {
 		if(version_compare(PHP_VERSION, '5.4.0') >= 0 && function_exists('session_status')) {
@@ -687,9 +702,14 @@ class utilsWcu {
 			'google.com' => array('label' => 'Google'),
 		);
 	}
+	/**
+	 * getReferalUrl.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function getReferalUrl() {
 		// Simple for now
-		return reqWcu::getVar('HTTP_REFERER', 'server');
+		return WooBeWoo_CS_Req::getVar('HTTP_REFERER', 'server');
 	}
 
 	/**
@@ -784,6 +804,11 @@ class utilsWcu {
 		}
 		return false;
 	}
+	/**
+	 * updateOrderMeta.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function updateOrderMeta( $orderId, $metas ) {
 		if (!self::isHPOS()) {
 			foreach ($metas as $key => $value) {
@@ -791,7 +816,7 @@ class utilsWcu {
 			}
 			return;
 		}
-		$order = frameWcu::_()->getOrder($orderId);
+		$order = WooBeWoo_CS_Frame::_()->getOrder($orderId);
 		if ($order) {
 			foreach ($metas as $key => $value) {
 				$order->update_meta_data($key, $value);
@@ -799,14 +824,19 @@ class utilsWcu {
 			$order->save();
 		}
 	}
+	/**
+	 * getOrderMeta.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function getOrderMeta( $orderId, $key, $flag = true ) {
 		if (!self::isHPOS()) {
 			return get_post_meta( $orderId, $key, $flag );
 		}
-		$order = frameWcu::_()->getOrder($orderId);
+		$order = WooBeWoo_CS_Frame::_()->getOrder($orderId);
 		if ($order) {
 			if ('_order_currency' == $key) {
-				$mod = frameWcu::_()->getModule('currency');
+				$mod = WooBeWoo_CS_Frame::_()->getModule('currency');
 				remove_action('woocommerce_order_get_currency', array($mod, 'getOrderCurrency'), 1, 2);
 				$cur = $order->get_currency();
 				add_action('woocommerce_order_get_currency', array($mod, 'getOrderCurrency'), 1, 2);

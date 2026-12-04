@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Deactivate Page
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -20,8 +20,8 @@ $title = WCU_WP_PLUGIN_NAME;
 <div style="position: fixed; margin-left: 40%; margin-right: auto; text-align: center; background-color: #fdf5ce; padding: 10px; margin-top: 10%;">
     <div><?php echo esc_html( $title )?></div>
 	<?php
-	htmlWcu::echo_escaped_html(
-		htmlWcu::formStart(
+	WooBeWoo_CS_Html::echo_escaped_html(
+		WooBeWoo_CS_Html::formStart(
 			'deactivatePlugin',
 			array( 'action' => $this->REQUEST_URI, 'method' => $this->REQUEST_METHOD )
 		)
@@ -40,15 +40,15 @@ $title = WCU_WP_PLUGIN_NAME;
         foreach($formData as $key => $val) {
 	        if ( is_array( $val ) ) {
 		        foreach ( $val as $subKey => $subVal ) {
-			        htmlWcu::echo_escaped_html(
-				        htmlWcu::hidden(
+			        WooBeWoo_CS_Html::echo_escaped_html(
+				        WooBeWoo_CS_Html::hidden(
 					        $key . '[' . $subKey . ']', array( 'value' => $subVal )
 				        )
 			        );
 		        }
             } else
-	            htmlWcu::echo_escaped_html(
-		            htmlWcu::hidden( $key, array( 'value' => $val ) )
+	            WooBeWoo_CS_Html::echo_escaped_html(
+		            WooBeWoo_CS_Html::hidden( $key, array( 'value' => $val ) )
 	            );
         }
     ?>
@@ -59,8 +59,8 @@ $title = WCU_WP_PLUGIN_NAME;
                 </td>
                 <td>
 	                <?php
-	                htmlWcu::echo_escaped_html(
-		                htmlWcu::radiobuttons(
+	                WooBeWoo_CS_Html::echo_escaped_html(
+		                WooBeWoo_CS_Html::radiobuttons(
 			                'deleteOptions',
 			                array( 'options' => array( 'No', 'Yes' ) )
 		                )
@@ -70,16 +70,16 @@ $title = WCU_WP_PLUGIN_NAME;
             </tr>
         </table>
 	<?php
-	htmlWcu::echo_escaped_html(
-		htmlWcu::submit(
+	WooBeWoo_CS_Html::echo_escaped_html(
+		WooBeWoo_CS_Html::submit(
 			'toeGo',
 			array( 'value' => esc_html__( 'Done', 'woo-currency' ) )
 		)
 	);
 	?>
 	<?php
-	htmlWcu::echo_escaped_html(
-		htmlWcu::formEnd()
+	WooBeWoo_CS_Html::echo_escaped_html(
+		WooBeWoo_CS_Html::formEnd()
 	);
 	?>
     </div>

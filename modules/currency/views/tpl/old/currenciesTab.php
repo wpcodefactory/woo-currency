@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Currencies Tab
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-htmlWcu::echo_escaped_html(
-	htmlWcu::button(
+WooBeWoo_CS_Html::echo_escaped_html(
+	WooBeWoo_CS_Html::button(
 		array(
 			'attrs' => 'class="wcuAddCurrency"',
 			'value' => esc_html__( 'Add currency', 'woo-currency' )
@@ -42,8 +42,8 @@ htmlWcu::echo_escaped_html(
 		<div class="<?php echo esc_attr( $example ); ?> wcuCurrencyItem row" <?php echo $example ? 'style="display: none;"' : '' ?>>
 			<div class="col-md-1">
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::button(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::button(
 						array(
 							'value' => ! empty( $params['etalon'] ) ? esc_html__( 'Main Currency', 'woo-currency' ) : esc_html__( 'Set as Main', 'woo-currency' ),
 							'attrs' => $disabled . ' class="wcuCurrencyEtalon" data-main="' . esc_html__( 'Main Currency', 'woo-currency' ) . '" data-def="' . esc_html__( 'Set as Main', 'woo-currency' ) . '"',
@@ -52,8 +52,8 @@ htmlWcu::echo_escaped_html(
 				);
 				?>
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::hidden(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::hidden(
 						"{$this->dbPrefix}[etalon][]",
 						array(
 							'value' => ! empty( $params['etalon'] ) ? $params['etalon'] : 0,
@@ -64,8 +64,8 @@ htmlWcu::echo_escaped_html(
 				?>
 			</div>
 			<div class="col-md-1">
-				<?php htmlWcu::echo_escaped_html(
-					htmlWcu::selectbox(
+				<?php WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::selectbox(
 						"{$this->dbPrefix}[name][]",
 						array(
 							'value'    => ! empty( $params['name'] ) ? $params['name'] : $this->defCur,
@@ -79,8 +79,8 @@ htmlWcu::echo_escaped_html(
 			</div>
 			<div class="col-md-1">
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::input(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::input(
 						"{$this->dbPrefix}[title][]",
 						array(
 							'type'  => 'text',
@@ -93,8 +93,8 @@ htmlWcu::echo_escaped_html(
 			</div>
 			<div class="col-md-1">
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::selectbox(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::selectbox(
 						"{$this->dbPrefix}[symbol][]",
 						array(
 							'value'   => ! empty( $params['symbol'] ) ? $params['symbol'] : $this->getModel()->getCurrencySymbol( $this->defCur ),
@@ -107,8 +107,8 @@ htmlWcu::echo_escaped_html(
 			</div>
 			<div class="col-md-1">
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::selectbox( "{$this->dbPrefix}[position][]", array(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::selectbox( "{$this->dbPrefix}[position][]", array(
 							'value'    => ! empty( $params['position'] ) ? $params['position'] : $this->defPos,
 							'options'  => $this->getModule()->getCurrencyPositions(),
 							'attrs'    => $disabled . '',
@@ -120,8 +120,8 @@ htmlWcu::echo_escaped_html(
 			</div>
 			<div class="col-md-1">
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::input( "{$this->dbPrefix}[rate][]", array(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::input( "{$this->dbPrefix}[rate][]", array(
 							'type'  => 'text',
 							'value' => ! empty( $params['rate'] ) ? $params['rate'] : 1,
 							'attrs' => $disabled . 'class="wcuRate"',
@@ -132,8 +132,8 @@ htmlWcu::echo_escaped_html(
 			</div>
 			<div class="col-md-2">
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::button(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::button(
 						array(
 							'value' => esc_html__( 'Get rate', 'woo-currency' ),
 							'attrs' => $disabled . 'class="wcuCurrencyConvert"',
@@ -142,8 +142,8 @@ htmlWcu::echo_escaped_html(
 				);
 				?>
 				<?php
-				htmlWcu::echo_escaped_html(
-					htmlWcu::button(
+				WooBeWoo_CS_Html::echo_escaped_html(
+					WooBeWoo_CS_Html::button(
 						array(
 							'value' => esc_html__( 'Remove', 'woo-currency' ),
 							'attrs' => $disabled . 'class="wcuCurrencyRemove"',

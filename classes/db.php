@@ -1,12 +1,10 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - dbWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Db Class
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Shell - class to work with $wpdb global object
  */
-class dbWcu {
+class WooBeWoo_CS_Db {
     /**
      * Execute query and return results
      * @param string $query query to be executed

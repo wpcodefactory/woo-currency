@@ -2,11 +2,9 @@
 /**
  * WBW Currency Switcher for WooCommerce - Currency Converter Widget Form
  *
- * @version 2.4.2
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Modules
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -56,7 +54,7 @@ defined( 'ABSPATH' ) || exit;
 </script>
 <?php
 $showFlags = false;
-if ( ! empty( frameWcu::_()->getModule( 'flags' ) ) ) {
+if ( ! empty( WooBeWoo_CS_Frame::_()->getModule( 'flags' ) ) ) {
 	$showFlags = true;
 }
 $proFlagsDisabled = ! $showFlags ? 'disabled' : '';
@@ -67,8 +65,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Title', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::input(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::input(
 				$this->widget->get_field_name( 'title' ),
 				array(
 					'type'  => 'text',
@@ -84,8 +82,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Width', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::input(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::input(
 				$this->widget->get_field_name( 'width' ),
 				array(
 					'type'  => 'text',
@@ -102,8 +100,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Currency Dropdown Options Text', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::selectbox(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::selectbox(
 				$this->widget->get_field_name( 'currency_display' ),
 				array(
 					'value'   => isset( $this->data['currency_display'] ) ? esc_attr( $this->data['currency_display'] ) : 'name',
@@ -120,8 +118,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 	</div>
 	<div class="wcuWidgetRow" style="margin-bottom:0px;">
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::checkbox(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::checkbox(
 				$this->widget->get_field_name( 'show_flag_dropdown' ),
 				array(
 					'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ) . "' " . $proFlagsDisabled . ' ',
@@ -140,13 +138,13 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Excluded currencies', 'woo-currency' ); ?>
 		</label><br>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::selectlist(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::selectlist(
 				$this->widget->get_field_name( 'exclude' ),
 				array(
 					'value'   => $this->data['exclude'] ?? '',
 					'attrs'   => 'style="width:100%;" id="' . esc_attr( $this->widget->get_field_id( 'exclude' ) ) . '"',
-					'options' => frameWcu::_()->getModule( 'currency' )->getCurrencyCodes(),
+					'options' => WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getCurrencyCodes(),
 				)
 			)
 		);
@@ -163,8 +161,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Layout', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::radiobutton(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::radiobutton(
 				$this->widget->get_field_name( 'layout' ),
 				array(
 					'attrs'   => 'class="wcuSwitcherRadioLabel" id="layout_vertical" ',
@@ -177,8 +175,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 		?>
 		<span><?php esc_html_e( 'Vertical', 'woo-currency' ); ?></span>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::radiobutton(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::radiobutton(
 				$this->widget->get_field_name( 'layout' ),
 				array(
 					'attrs'   => 'class="wcuSwitcherRadioLabel" id="layout_horizontal" style="margin-left:20px;"' . $proFlagsDisabled,
@@ -196,8 +194,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Convert Button Text Color', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::colorpicker(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::colorpicker(
 				$this->widget->get_field_name( 'btn_txt_color' ),
 				array(
 					'value' => isset( $this->data['btn_txt_color'] ) ? esc_attr( $this->data['btn_txt_color'] ) : '#ffffff',
@@ -212,8 +210,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Convert Button Background Color', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::colorpicker(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::colorpicker(
 				$this->widget->get_field_name( 'btn_bg_color' ),
 				array(
 					'value' => isset( $this->data['btn_bg_color'] ) ? esc_attr( $this->data['btn_bg_color'] ) : '#43454b',
@@ -228,8 +226,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Convert Button Background Hover Color', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::colorpicker(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::colorpicker(
 				$this->widget->get_field_name( 'btn_bg_color_h' ),
 				array(
 					'value' => isset( $this->data['btn_bg_color_h'] ) ? esc_attr( $this->data['btn_bg_color_h'] ) : '#ffffff',
@@ -244,8 +242,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Show on', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::selectbox(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::selectbox(
 				$this->widget->get_field_name( 'show_on' ),
 				array(
 					'value'   => isset( $this->data['show_on'] ) ? esc_attr( $this->data['show_on'] ) : 'name',
@@ -262,8 +260,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 	</div>
 	<div class="wcuWidgetRow">
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::checkbox(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::checkbox(
 				$this->widget->get_field_name( 'show_on_widths' ),
 				array(
 					'attrs'   => "style='float:left; margin-top: 6px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_on_widths' ) ) . "' ",
@@ -280,8 +278,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 			<?php esc_html_e( 'Show on screen widths', 'woo-currency' ); ?>
 		</label>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::selectbox(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::selectbox(
 				$this->widget->get_field_name( 'show_on_screen_compare' ),
 				array(
 					'value'   => isset( $this->data['show_on_screen_compare'] ) ? esc_attr( $this->data['show_on_screen_compare'] ) : 'name',
@@ -296,8 +294,8 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 		?>
 		<span style="float:left; margin:0px 4px; margin-top:6px;"><?php esc_html_e( 'than', 'woo-currency' ); ?></span>
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::input(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::input(
 				$this->widget->get_field_name( 'show_on_widths_value' ),
 				array(
 					'type'  => 'text',

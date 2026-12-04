@@ -1,17 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - frameWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Frame Class
  *
  * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class frameWcu {
+class WooBeWoo_CS_Frame {
 
 	private $_modules    = array();
 	private $_tables     = array();
@@ -47,10 +45,15 @@ class frameWcu {
 		$this->_res = toeCreateObjWcu( 'response', array() );
 	}
 
+	/**
+	 * getInstance.
+	 *
+	 * @version 2.4.3
+	 */
 	public static function getInstance() {
 		static $instance;
 		if ( ! $instance ) {
-			$instance = new frameWcu();
+			$instance = new WooBeWoo_CS_Frame();
 		}
 		return $instance;
 	}
@@ -59,15 +62,20 @@ class frameWcu {
 		return self::getInstance();
 	}
 
+	/**
+	 * parseRoute.
+	 *
+	 * @version 2.4.3
+	 */
 	public function parseRoute() {
 		// Check plugin.
-		$pl = reqWcu::getVar( 'pl' );
+		$pl = WooBeWoo_CS_Req::getVar( 'pl' );
 		if ( $pl == WCU_CODE ) {
-			$mod = reqWcu::getMode();
+			$mod = WooBeWoo_CS_Req::getMode();
 			if ( $mod ) {
 				$this->_mod = $mod;
 			}
-			$action = reqWcu::getVar( 'action' );
+			$action = WooBeWoo_CS_Req::getVar( 'action' );
 			if ( $action ) {
 				$this->_action = $action;
 			}
@@ -93,7 +101,7 @@ class frameWcu {
 	/**
 	 * _extractModules.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	protected function _extractModules() {
 		$activeModules = $this->getTable( 'modules' )
@@ -108,13 +116,13 @@ class frameWcu {
 					! empty( $m['ex_plug_dir'] ) &&
 					apply_filters( 'woobewoo_cs_is_pro', false )
 				) {
-					$moduleLocationDir = utilsWcu::getExtModDir( $m['ex_plug_dir'] );
+					$moduleLocationDir = WooBeWoo_CS_Utils::getExtModDir( $m['ex_plug_dir'] );
 				}
 				if ( is_dir( $moduleLocationDir . $code ) ) {
 					$this->_allModules[ $m['code'] ] = 1;
 					if ( (bool) $m['active'] ) {
-						importClassWcu( $code . strFirstUp( WCU_CODE ), $moduleLocationDir . $code . DS . 'mod.php' );
 						$moduleClass = toeGetClassNameWcu( $code );
+						importClassWcu( $moduleClass, $moduleLocationDir . $code . DS . 'mod.php' );
 						if ( class_exists( $moduleClass ) ) {
 							$this->_modules[ $code ] = new $moduleClass( $m );
 							if ( is_dir( $moduleLocationDir . $code . DS . 'tables' ) ) {
@@ -138,18 +146,18 @@ class frameWcu {
 	/**
 	 * Init.
 	 *
-	 * @version 2.4.1
+	 * @version 2.4.3
 	 */
 	public function init() {
-		reqWcu::init();
+		WooBeWoo_CS_Req::init();
 		$this->_extractTables();
 		$this->_extractModules();
 
 		$this->_initModules();
 
-		dispatcherWcu::doAction( 'afterModulesInit' );
+		WooBeWoo_CS_Dispatcher::doAction( 'afterModulesInit' );
 
-		modInstallerWcu::checkActivationMessages();
+		WooBeWoo_CS_Mod_Installer::checkActivationMessages();
 
 		$this->_execModules();
 
@@ -178,7 +186,7 @@ class frameWcu {
 	}
 
 	/**
-	 * Check permissions for action in controller by $code
+	 * Check permissions for action in controller by $code.
 	 *
 	 * @version 2.4.3
 	 *
@@ -243,7 +251,7 @@ class frameWcu {
 				if ( ! empty( $noncedMethods ) ) {
 					$noncedMethods = array_map( 'strtolower', $noncedMethods );
 					if ( in_array( $action, $noncedMethods ) ) {
-						$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : reqWcu::getVar( '_wpnonce' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+						$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : WooBeWoo_CS_Req::getVar( '_wpnonce' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 						if ( ! wp_verify_nonce( $nonce, $action ) ) {
 							die();
 						}
@@ -306,10 +314,15 @@ class frameWcu {
 		}
 	}
 
+	/**
+	 * _doExec.
+	 *
+	 * @version 2.4.3
+	 */
 	protected function _doExec() {
 		$mod = $this->getModule( $this->_mod );
 		if ( $mod && $this->checkPermissions( $this->_mod, $this->_action ) ) {
-			switch ( reqWcu::getVar( 'reqType' ) ) {
+			switch ( WooBeWoo_CS_Req::getVar( 'reqType' ) ) {
 				case 'ajax':
 					add_action( 'wp_ajax_' . $this->_action, array( $mod->getController(), $this->_action ) );
 					add_action( 'wp_ajax_nopriv_' . $this->_action, array( $mod->getController(), $this->_action ) );
@@ -330,9 +343,14 @@ class frameWcu {
 		}
 	}
 
+	/**
+	 * _extractTable.
+	 *
+	 * @version 2.4.3
+	 */
 	protected function _extractTable( $tableName, $tablesDir = WCU_TABLES_DIR ) {
 		importClassWcu( 'noClassNameHere', $tablesDir . $tableName . '.php' );
-		$this->_tables[ $tableName ] = tableWcu::_( $tableName );
+		$this->_tables[ $tableName ] = WooBeWoo_CS_Table::_( $tableName );
 	}
 
 	/**
@@ -359,11 +377,13 @@ class frameWcu {
 	/**
 	 * Return table by name.
 	 *
+	 * @version 2.4.3
+	 *
 	 * @param string $tableName table name in database.
 	 *
 	 * @return object table.
 	 *
-	 * @example frameWcu::_()->getTable('products')->getAll()
+	 * @example WooBeWoo_CS_Frame::_()->getTable('products')->getAll()
 	 */
 	public function getTable( $tableName ) {
 		if ( empty( $this->_tables[ $tableName ] ) ) {
@@ -408,10 +428,12 @@ class frameWcu {
 	/**
 	 * Push data to script array to use it all in addScripts method.
 	 *
+	 * @version 2.4.3
+	 *
 	 * @see wp_enqueue_script definition
 	 */
 	public function addScript( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false, $vars = array() ) {
-		$src = empty( $src ) ? $src : uriWcu::_( $src );
+		$src = empty( $src ) ? $src : WooBeWoo_CS_Uri::_( $src );
 		if ( ! $ver ) {
 			$ver = WCU_VERSION;
 		}
@@ -469,8 +491,13 @@ class frameWcu {
 		}
 	}
 
+	/**
+	 * addStyle.
+	 *
+	 * @version 2.4.3
+	 */
 	public function addStyle( $handle, $src = false, $deps = array(), $ver = false, $media = 'all' ) {
-		$src = empty( $src ) ? $src : uriWcu::_( $src );
+		$src = empty( $src ) ? $src : WooBeWoo_CS_Uri::_( $src );
 		if ( ! $ver ) {
 			$ver = WCU_VERSION;
 		}
@@ -511,17 +538,24 @@ class frameWcu {
 		return isset( $this->_allModules[ $code ] );
 	}
 
+	/**
+	 * isTplEditor.
+	 *
+	 * @version 2.4.3
+	 */
 	public function isTplEditor() {
-		$tplEditor = reqWcu::getVar( 'tplEditor' );
+		$tplEditor = WooBeWoo_CS_Req::getVar( 'tplEditor' );
 		return (bool) $tplEditor;
 	}
 
 	/**
 	 * This is custom method for each plugin and should be modified if you create copy from this instance.
+	 *
+	 * @version 2.4.3
 	 */
 	public function isAdminPlugOptsPage() {
-		$page = reqWcu::getVar( 'page' );
-		$tab  = reqWcu::getVar( 'tab' );
+		$page = WooBeWoo_CS_Req::getVar( 'page' );
+		$tab  = WooBeWoo_CS_Req::getVar( 'tab' );
 
 		if (
 			is_admin() &&

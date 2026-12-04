@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Currency Tab Content
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -38,8 +38,8 @@ defined( 'ABSPATH' ) || exit;
 	</div>
 	<div class="wcuTabContent" data-tab="wcuCurrenciesTab" >
 		<?php
-		htmlWcu::echo_escaped_html(
-			htmlWcu::button(
+		WooBeWoo_CS_Html::echo_escaped_html(
+			WooBeWoo_CS_Html::button(
 				array(
 					'attrs' => 'class="button wcuAddCurrency page-title-action"',
 					'value' => esc_html__( 'Add currency', 'woo-currency' )
@@ -48,7 +48,7 @@ defined( 'ABSPATH' ) || exit;
 		);
 		?>
 
-		<?php dispatcherWcu::doAction('getChildrenOneTab', array('currencies')) ?>
+		<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenOneTab', array('currencies')) ?>
 
 		<div class="wcuCurrenciesList">
 			<div class="wcuCurrencyHeader row">
@@ -82,8 +82,8 @@ defined( 'ABSPATH' ) || exit;
 						<i class="fa fa-arrows-v woobewoo-tooltip tooltipstered" title="<?php echo sprintf(esc_html__('Hold the cursor on the row to change the position of the currency.', 'woo-currency'))?>" style="font-size: 20px; margin-top:5px;"></i>
 					</div>
 					<div class="col-xs-10" style="padding:0px;">
-						<?php htmlWcu::echo_escaped_html(
-							htmlWcu::button(
+						<?php WooBeWoo_CS_Html::echo_escaped_html(
+							WooBeWoo_CS_Html::button(
 								array(
 									'value' => ! empty( $params['etalon'] ) ? esc_html__( 'Main Currency', 'woo-currency' ) : esc_html__( 'Set as Main', 'woo-currency' ),
 									'attrs' => $disabled . ' class="button wcuCurrencyEtalon ' . $etalon . '" data-main="' . esc_html__( 'Main Currency', 'woo-currency' ) . '" data-def="' . esc_html__( 'Set as Main', 'woo-currency' ) . '"',
@@ -92,8 +92,8 @@ defined( 'ABSPATH' ) || exit;
 						);
 						?>
 						<?php
-						htmlWcu::echo_escaped_html(
-							htmlWcu::hidden( "{$this->dbPrefix}[etalon][]", array(
+						WooBeWoo_CS_Html::echo_escaped_html(
+							WooBeWoo_CS_Html::hidden( "{$this->dbPrefix}[etalon][]", array(
 									'value' => ! empty( $params['etalon'] ) ? $params['etalon'] : 0,
 									'attrs' => $disabled . 'class="wcuIsEtalon"'
 								)
@@ -103,8 +103,8 @@ defined( 'ABSPATH' ) || exit;
 					</div>
 				</div>
 				<div class="col-md-1">
-					<?php htmlWcu::echo_escaped_html(
-						htmlWcu::selectbox(
+					<?php WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::selectbox(
 							"{$this->dbPrefix}[name][]",
 							array(
 								'value'    => ! empty( $params['name'] ) ? $params['name'] : $this->defCur,
@@ -118,12 +118,12 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 				<?php if (!empty($this->flagsModule)) {?>
 					<div class="col-md-1 wcuFlagsSelectBoxWrapper">
-						<?php dispatcherWcu::doAction('flagsList', $params, $example) ?>
+						<?php WooBeWoo_CS_Dispatcher::doAction('flagsList', $params, $example) ?>
 					</div>
 				<?php } ?>
 				<div class="col-md-1">
-					<?php htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					<?php WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							"{$this->dbPrefix}[title][]",
 							array(
 								'type'  => 'text',
@@ -135,8 +135,8 @@ defined( 'ABSPATH' ) || exit;
 					?>
 				</div>
 				<div class="col-md-1 wcuCurrencyCol">
-					<?php htmlWcu::echo_escaped_html(
-						htmlWcu::selectbox(
+					<?php WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::selectbox(
 							"{$this->dbPrefix}[symbol][]",
 							array(
 								'value'   => ! empty( $params['symbol'] ) ? $params['symbol'] : $this->getModel()->getCurrencySymbol( $this->defCur ),
@@ -147,14 +147,14 @@ defined( 'ABSPATH' ) || exit;
 					);
 					?>
 					<?php if (!$example) {?>
-						<?php dispatcherWcu::doAction('customSymbols', $currName) ?>
+						<?php WooBeWoo_CS_Dispatcher::doAction('customSymbols', $currName) ?>
 						<i class="wcuCurrencySymbolEdit dashicons dashicons-edit woobewoo-tooltip tooltipstered"
 							<?php if ( !$this->customSymbolsModule ) { ?> title="<?php echo esc_html(sprintf(esc_html__('Type your symbol for this currency. Only in PRO version.', 'woo-currency'), $this->pluginLink, $this->pluginLink))?>"<?php } ?>>
 						</i>
 					<?php }?>
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::selectbox(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::selectbox(
 							"{$this->dbPrefix}[position][]", array(
 								'value'    => ! empty( $params['position'] ) ? $params['position'] : $this->defPos,
 								'options'  => $this->getModule()->getCurrencyPositions(),
@@ -167,8 +167,8 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 				<div class="col-md-1">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							"{$this->dbPrefix}[tho_separator][]",
 							array(
 								'type'  => 'text',
@@ -179,8 +179,8 @@ defined( 'ABSPATH' ) || exit;
 					);
 					?>
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							"{$this->dbPrefix}[dec_separator][]",
 							array(
 								'type'  => 'text',
@@ -193,8 +193,8 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 				<div class="col-md-1">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::selectbox(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::selectbox(
 							"{$this->dbPrefix}[decimals][]",
 							array(
 								'value'    => isset( $params['decimals'] ) ? $params['decimals'] : $this->defCur,
@@ -206,13 +206,13 @@ defined( 'ABSPATH' ) || exit;
 					);
 					?>
 					<?php if ( !empty($this->optionsProModule) ) {?>
-						<?php dispatcherWcu::doAction('afterPointOption', $params) ?>
+						<?php WooBeWoo_CS_Dispatcher::doAction('afterPointOption', $params) ?>
 					<?php }?>
 				</div>
 				<div class="col-md-1" style="min-width:140px;">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							"{$this->dbPrefix}[rate][]",
 							array(
 								'type'  => 'text',
@@ -225,8 +225,8 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 				<div class="col-md-1" style="min-width:130px;">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::input(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::input(
 							"{$this->dbPrefix}[rate_custom][]",
 							array(
 								'type'  => 'text',
@@ -239,13 +239,13 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 				<?php if ( !empty($this->optionsProModule) ) {?>
 					<div class="col-md-1 wcuExchangeFeeWrapper" style="min-width:130px;">
-						<?php dispatcherWcu::doAction('exchangeFeeOption', $params) ?>
+						<?php WooBeWoo_CS_Dispatcher::doAction('exchangeFeeOption', $params) ?>
 					</div>
 				<?php }?>
 				<div class="col-md-2">
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::button(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::button(
 							array(
 								'value' => esc_html__( 'Get rate', 'woo-currency' ),
 								'attrs' => $disabled . 'class="button wcuCurrencyConvert"',
@@ -254,8 +254,8 @@ defined( 'ABSPATH' ) || exit;
 					);
 					?>
 					<?php
-					htmlWcu::echo_escaped_html(
-						htmlWcu::button(
+					WooBeWoo_CS_Html::echo_escaped_html(
+						WooBeWoo_CS_Html::button(
 							array(
 								'value' => esc_html__( 'Remove', 'woo-currency' ),
 								'attrs' => $disabled . 'class="button wcuCurrencyRemove"',
@@ -270,7 +270,7 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 	</div>
 	<div class="wcuTabContent" data-tab="wcuOptionsTab" >
-		<?php dispatcherWcu::doAction('getChildrenOneTab', array('options')) ?>
+		<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenOneTab', array('options')) ?>
 	</div>
 	<div class="wcuTabContent" data-tab="wcuSwitcherTab">
 		<div class="nav-tab-wrapper-child">
@@ -279,12 +279,12 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 		<div class="wcuTabContentChild"  data-tab-child="wcuSwitcherDesignTab">
 			<div class="wcuTabContentInner">
-				<?php dispatcherWcu::doAction('getChildrenMultipleTab', array('currency_switcher','design_tab',false,true)) ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenMultipleTab', array('currency_switcher','design_tab',false,true)) ?>
 			</div>
 		</div>
 		<div class="wcuTabContentChild wcuDisplayRulesTab"  data-tab-child="wcuSwitcherDisplayRulesTab">
 			<div class="wcuTabContentInner">
-				<?php dispatcherWcu::doAction('getChildrenMultipleTab', array('currency_switcher','display_rules_tab',false,false)) ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenMultipleTab', array('currency_switcher','display_rules_tab',false,false)) ?>
 			</div>
 		</div>
 	</div>
@@ -296,7 +296,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="wcuTabContentChild"  data-tab-child="wcuTooltipDesignTab">
 			<div class="wcuTabContentInner">
 				<?php if ( !empty($this->optionsProModule) ) {?>
-					<?php dispatcherWcu::doAction('getChildrenMultipleTab', array('currency_tooltip','design_tab',true,false)) ?>
+					<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenMultipleTab', array('currency_tooltip','design_tab',true,false)) ?>
 				<?php } else { ?>
 					<a
 						class="wcuProPreviewLink"
@@ -311,7 +311,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="wcuTabContentChild wcuDisplayRulesTab"  data-tab-child="wcuTooltipDisplayRulesTab">
 			<div class="wcuTabContentInner">
 				<?php if ( !empty($this->optionsProModule) ) {?>
-					<?php dispatcherWcu::doAction('getChildrenMultipleTab', array('currency_tooltip','display_rules_tab',true,false)) ?>
+					<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenMultipleTab', array('currency_tooltip','display_rules_tab',true,false)) ?>
 				<?php } else { ?>
 					<a
 						class="wcuProPreviewLink"
@@ -332,7 +332,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="wcuTabContentChild"  data-tab-child="wcuConverterDesignTab">
 			<div class="wcuTabContentInner">
 				<?php if ( !empty($this->optionsProModule) ) {?>
-					<?php dispatcherWcu::doAction('getChildrenMultipleTab', array('currency_converter','design_tab',true,true)) ?>
+					<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenMultipleTab', array('currency_converter','design_tab',true,true)) ?>
 				<?php } else { ?>
 					<a
 						class="wcuProPreviewLink"
@@ -347,7 +347,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="wcuTabContentChild wcuDisplayRulesTab"  data-tab-child="wcuConverterDisplayRulesTab">
 			<div class="wcuTabContentInner">
 				<?php if ( !empty($this->optionsProModule) ) {?>
-					<?php dispatcherWcu::doAction('getChildrenMultipleTab', array('currency_converter','display_rules_tab',true,false)) ?>
+					<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenMultipleTab', array('currency_converter','display_rules_tab',true,false)) ?>
 				<?php } else { ?>
 					<a
 						class="wcuProPreviewLink"
@@ -368,7 +368,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="wcuTabContentChild"  data-tab-child="wcuRatesDesignTab">
 			<div class="wcuTabContentInner">
 				<?php if ( !empty($this->optionsProModule) ) {?>
-					<?php dispatcherWcu::doAction('getChildrenMultipleTab', array('currency_rates','design_tab',true,true)) ?>
+					<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenMultipleTab', array('currency_rates','design_tab',true,true)) ?>
 				<?php } else { ?>
 					<a
 						class="wcuProPreviewLink"
@@ -383,7 +383,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="wcuTabContentChild wcuDisplayRulesTab"  data-tab-child="wcuRatesDisplayRulesTab">
 			<div class="wcuTabContentInner">
 				<?php if ( !empty($this->optionsProModule) ) {?>
-					<?php dispatcherWcu::doAction('getChildrenMultipleTab', array('currency_rates','display_rules_tab',true,false)) ?>
+					<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenMultipleTab', array('currency_rates','display_rules_tab',true,false)) ?>
 				<?php } else { ?>
 					<a
 						class="wcuProPreviewLink"
@@ -399,7 +399,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wcuTabContent" data-tab="wcuCustomCssTab" >
 		<div class="wcuTabContentInner">
 			<?php if ( !empty($this->optionsProModule) ) {?>
-				<?php dispatcherWcu::doAction('getChildrenOneTab', array('custom_css',true)) ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenOneTab', array('custom_css',true)) ?>
 			<?php } else { ?>
 				<a
 					class="wcuProPreviewLink"
@@ -414,8 +414,8 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wcuTabContent wcuDisplayRulesTab" data-tab="wcuGeoIpRulesTab" >
 		<div class="wcuTabContentInner">
 			<?php if ( !empty($this->optionsProModule) ) {?>
-				<?php dispatcherWcu::doAction('getChildrenOneTab', array('geoip_rules',true)) ?>
-				<?php dispatcherWcu::doAction('geoIpRules') ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenOneTab', array('geoip_rules',true)) ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('geoIpRules') ?>
 			<?php } else { ?>
 				<a
 					class="wcuProPreviewLink"
@@ -430,8 +430,8 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wcuTabContent wcuDisplayRulesTab" data-tab="wcuFlagsTab" >
 		<div class="wcuTabContentInner">
 			<?php if ( !empty($this->optionsProModule) ) {?>
-				<?php dispatcherWcu::doAction('getChildrenOneTab', array('flags',true)) ?>
-				<?php dispatcherWcu::doAction('wcuFlagsSetting') ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenOneTab', array('flags',true)) ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('wcuFlagsSetting') ?>
 			<?php } else { ?>
 				<a
 					class="wcuProPreviewLink"
@@ -445,8 +445,8 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wcuTabContent wcuDisplayRulesTab" data-tab="wcuCustomCurrencyTab" >
 		<div class="wcuTabContentInner">
 			<?php if ( !empty($this->optionsProModule) ) {?>
-				<?php dispatcherWcu::doAction('getChildrenOneTab', array('custom_currency',true)) ?>
-				<?php dispatcherWcu::doAction('wcuCustomCurrency') ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('getChildrenOneTab', array('custom_currency',true)) ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction('wcuCustomCurrency') ?>
 			<?php } else { ?>
 				<a
 					class="wcuProPreviewLink"
@@ -460,7 +460,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wcuTabContent wcuDisplayRulesTab" data-tab="wcuManualPricesTab" >
 		<div class="wcuTabContentInner">
 			<?php if ( ! empty( $this->optionsProModule ) ) { ?>
-				<?php dispatcherWcu::doAction( 'getChildrenOneTab', array( 'manual_prices', true ) ) ?>
+				<?php WooBeWoo_CS_Dispatcher::doAction( 'getChildrenOneTab', array( 'manual_prices', true ) ) ?>
 			<?php } else { ?>
 				<a class="wcuProPreviewLink"
 				   href="<?php echo esc_url( $this->pluginLink ); ?>?utm_source=plugin&utm_medium=manual_prices_tab&utm_campaign=woocurrency"
@@ -489,9 +489,9 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 	</div>
 
-	<?php htmlWcu::echo_escaped_html( htmlWcu::hidden( 'mod', array( 'value' => 'currency' ) ) ); ?>
-	<?php htmlWcu::echo_escaped_html( htmlWcu::hidden( 'action', array( 'value' => 'saveCurrencyTab' ) ) ); ?>
-	<?php htmlWcu::echo_escaped_html( htmlWcu::hidden( 'pl', array( 'value' => WCU_CODE ) ) ); ?>
+	<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'mod', array( 'value' => 'currency' ) ) ); ?>
+	<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'action', array( 'value' => 'saveCurrencyTab' ) ) ); ?>
+	<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'pl', array( 'value' => WCU_CODE ) ) ); ?>
 	<?php wp_nonce_field( 'wbw_currency_nonce', '_wbw_currency_nonce' ); ?>
 </div>
 <?php

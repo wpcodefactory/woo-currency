@@ -1,15 +1,15 @@
 <?php
 /**
- * WBW Currency Switcher for WooCommerce - dispatcherWcu Class
+ * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Dispatcher Class
+ *
+ * @version 2.4.3
  *
  * @author woobewoo
- *
- * @package WooBeWoo\WC_Currency_Switcher\Classes
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class dispatcherWcu {
+class WooBeWoo_CS_Dispatcher {
     static protected $_pref = 'wcu_';
 
     static public function addAction($tag, $function_to_add, $priority = 10, $accepted_args = 1) {
