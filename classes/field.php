@@ -401,7 +401,7 @@ class WooBeWoo_CS_Field {
 		if(WooBeWoo_CS_Frame::_()->getModule($module)->isExternal())
 			$config_xml = WooBeWoo_CS_Frame::_()->getModule($module)->getModDir(). 'mod.xml';
 		else
-			$config_xml = WCU_MODULES_DIR.$module.DS.'mod.xml';
+			$config_xml = WOOBEWOO_CS_MODULES_DIR.$module.DS.'mod.xml';
 
 		if (!file_exists($config_xml)) {
 			// if there is no configuration file for this $module

@@ -127,7 +127,7 @@ jQuery(document).ready(function ($) {
 				data: {
 					mod: "currency",
 					action: "getCurrencyRate",
-					_wpnonce: WCU_DATA.ajaxNonce,
+					_wpnonce: WOOBEWOO_CS_DATA.ajaxNonce,
 					currency_name: parent.find('[name="wcu_currencies[name][]"]').val(),
 					default_currency: form
 						.find('[name="wcu_currencies[etalon][]"][value="1"]')
@@ -554,7 +554,7 @@ function wcuLookPreviewAjax(moduleName) {
 		action: moduleName,
 	};
 	if (moduleName === "drawCurrencySwitcherAjax") {
-		appendData._wpnonce = WCU_DATA.ajaxNonce;
+		appendData._wpnonce = WOOBEWOO_CS_DATA.ajaxNonce;
 	}
 
 	jQuery("#mainform").sendFormWcu({

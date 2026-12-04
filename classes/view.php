@@ -15,7 +15,7 @@ abstract class WooBeWoo_CS_View extends WooBeWoo_CS_Base_Object {
 	/**
 	 * @deprecated
 	 */
-	protected $_tpl = WCU_DEFAULT;
+	protected $_tpl = WOOBEWOO_CS_DEFAULT;
 
 	/**
 	 * @var string name of theme to load from templates, if empty - default values will be used

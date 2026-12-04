@@ -12,9 +12,9 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <div class="wcuAdminFooterShell">
 	<div class="wcuAdminFooterCell">
-		<?php echo esc_attr( WCU_WP_PLUGIN_NAME ); ?>
+		<?php echo esc_attr( WOOBEWOO_CS_WP_PLUGIN_NAME ); ?>
 		<?php esc_html_e('Version', 'woo-currency')?>:
-		<a target="_blank" href="http://wordpress.org/plugins/<?php echo esc_attr( $this->pluginSlug ); ?>/changelog/"><?php echo esc_attr( WCU_VERSION ); ?></a>
+		<a target="_blank" href="http://wordpress.org/plugins/<?php echo esc_attr( $this->pluginSlug ); ?>/changelog/"><?php echo esc_attr( WOOBEWOO_CS_VERSION ); ?></a>
 	</div>
 	<div class="wcuAdminFooterCell">|</div>
 	<?php  if(!WooBeWoo_CS_Frame::_()->getModule(implode('', array('l','ic','e','ns','e')))) {?>

@@ -26,7 +26,7 @@ class WooBeWoo_CS_Promo_Controller extends WooBeWoo_CS_Controller { // phpcs:ign
 		}
 
 		$time = time();
-		$prevSendTime = (int) get_option(WCU_CODE. '_last__time_contact_send');
+		$prevSendTime = (int) get_option(WOOBEWOO_CS_CODE. '_last__time_contact_send');
 		if($prevSendTime && ($time - $prevSendTime) < 5 * 60) {	// Only one message per five minutes
 			$res->pushError( __( 'Please don\'t send contact requests so often - wait for response for your previous requests.', 'woo-currency' ) );
 			$res->ajaxExec();
@@ -68,7 +68,7 @@ class WooBeWoo_CS_Promo_Controller extends WooBeWoo_CS_Controller { // phpcs:ign
 				sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) :
 				'';
 			$msg = 'Message from: ' . get_bloginfo( 'name' ) . ', Host: ' . $host . '<br />';
-			$msg .= 'Plugin: '. WCU_WP_PLUGIN_NAME. '<br />';
+			$msg .= 'Plugin: '. WOOBEWOO_CS_WP_PLUGIN_NAME. '<br />';
 			foreach($fields as $fName => $fData) {
 				if(in_array($fName, array('name', 'email', 'subject'))) continue;
 				if($fName == 'category')
@@ -76,7 +76,7 @@ class WooBeWoo_CS_Promo_Controller extends WooBeWoo_CS_Controller { // phpcs:ign
                 $msg .= '<b>'. $fData['label']. '</b>: '. nl2br($data[ $fName ]). '<br />';
             }
 			if(WooBeWoo_CS_Frame::_()->getModule('mail')->send('support@woobewoo.zendesk.com', $data['subject'], $msg, $data['name'], $data['email'])) {
-				update_option(WCU_CODE. '_last__time_contact_send', $time);
+				update_option(WOOBEWOO_CS_CODE. '_last__time_contact_send', $time);
 			} else {
 				$res->pushError( WooBeWoo_CS_Frame::_()->getModule('mail')->getMailErrors() );
 			}
@@ -128,8 +128,8 @@ class WooBeWoo_CS_Promo_Controller extends WooBeWoo_CS_Controller { // phpcs:ign
 	 */
 	public function getPermissions() {
 		return array(
-			WCU_USERLEVELS => array(
-				WCU_ADMIN => array('sendContact', 'addNoticeAction')
+			WOOBEWOO_CS_USERLEVELS => array(
+				WOOBEWOO_CS_ADMIN => array('sendContact', 'addNoticeAction')
 			),
 		);
 	}

@@ -56,7 +56,7 @@ class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 				sprintf(
 					/* Translators: %s: Plugin Name. */
 					__( 'Hey, I noticed you just use %s over a week – that’s awesome!', 'woo-currency' ),
-					esc_html( WCU_WP_PLUGIN_NAME )
+					esc_html( WOOBEWOO_CS_WP_PLUGIN_NAME )
 				),
 				__( 'Could you please do me a BIG favor and give it a 5-star rating on WordPress? Just to help us spread the word and boost our motivation.', 'woo-currency' )
 			);
@@ -69,7 +69,7 @@ class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 				sprintf(
 					/* Translators: %s: Plugin Name. */
 					__( 'More than eleven days with our %s plugin - Congratulations!', 'woo-currency' ),
-					esc_html( WCU_WP_PLUGIN_NAME )
+					esc_html( WOOBEWOO_CS_WP_PLUGIN_NAME )
 				)
 			);
 			$enbPromoLinkMsg .= sprintf(

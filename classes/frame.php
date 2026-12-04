@@ -70,7 +70,7 @@ class WooBeWoo_CS_Frame {
 	public function parseRoute() {
 		// Check plugin.
 		$pl = WooBeWoo_CS_Req::getVar( 'pl' );
-		if ( $pl == WCU_CODE ) {
+		if ( $pl == WOOBEWOO_CS_CODE ) {
 			$mod = WooBeWoo_CS_Req::getMode();
 			if ( $mod ) {
 				$this->_mod = $mod;
@@ -111,7 +111,7 @@ class WooBeWoo_CS_Frame {
 		if ( $activeModules ) {
 			foreach ( $activeModules as $m ) {
 				$code              = $m['code'];
-				$moduleLocationDir = WCU_MODULES_DIR;
+				$moduleLocationDir = WOOBEWOO_CS_MODULES_DIR;
 				if (
 					! empty( $m['ex_plug_dir'] ) &&
 					apply_filters( 'woobewoo_cs_is_pro', false )
@@ -202,30 +202,30 @@ class WooBeWoo_CS_Frame {
 		if ( $mod ) {
 			$permissions = $mod->getController()->getPermissions();
 			if ( ! empty( $permissions ) ) {  // Special permissions.
-				if ( isset( $permissions[ WCU_METHODS ] )
-					&& ! empty( $permissions[ WCU_METHODS ] )
+				if ( isset( $permissions[ WOOBEWOO_CS_METHODS ] )
+					&& ! empty( $permissions[ WOOBEWOO_CS_METHODS ] )
 				) {
-					foreach ( $permissions[ WCU_METHODS ] as $method => $permissions ) { // Make case-insensitive.
-						$permissions[ WCU_METHODS ][ strtolower( $method ) ] = $permissions;
+					foreach ( $permissions[ WOOBEWOO_CS_METHODS ] as $method => $permissions ) { // Make case-insensitive.
+						$permissions[ WOOBEWOO_CS_METHODS ][ strtolower( $method ) ] = $permissions;
 					}
-					if ( array_key_exists( $action, $permissions[ WCU_METHODS ] ) ) { // Permission for this method exists.
+					if ( array_key_exists( $action, $permissions[ WOOBEWOO_CS_METHODS ] ) ) { // Permission for this method exists.
 						$currentUserPosition = self::_()->getModule( 'user' )->getCurrentUserPosition();
-						if ( ( is_array( $permissions[ WCU_METHODS ][ $action ] ) && in_array( $currentUserPosition, $permissions[ WCU_METHODS ][ $action ] ) )
-							|| ( ! is_array( $permissions[ WCU_METHODS ][ $action ] ) && $permissions[ WCU_METHODS ][ $action ] === $currentUserPosition )
+						if ( ( is_array( $permissions[ WOOBEWOO_CS_METHODS ][ $action ] ) && in_array( $currentUserPosition, $permissions[ WOOBEWOO_CS_METHODS ][ $action ] ) )
+							|| ( ! is_array( $permissions[ WOOBEWOO_CS_METHODS ][ $action ] ) && $permissions[ WOOBEWOO_CS_METHODS ][ $action ] === $currentUserPosition )
 						) {
 							$res = true;
 						}
 					}
 				}
-				if ( isset( $permissions[ WCU_USERLEVELS ] )
-					&& ! empty( $permissions[ WCU_USERLEVELS ] )
+				if ( isset( $permissions[ WOOBEWOO_CS_USERLEVELS ] )
+					&& ! empty( $permissions[ WOOBEWOO_CS_USERLEVELS ] )
 				) {
 					$currentUserPosition = self::_()->getModule( 'user' )->getCurrentUserPosition();
 					// For multi-sites network admin role is undefined, let's do this here.
 					if ( is_multisite() && is_admin() && is_super_admin() ) {
-						$currentUserPosition = WCU_ADMIN;
+						$currentUserPosition = WOOBEWOO_CS_ADMIN;
 					}
-					foreach ( $permissions[ WCU_USERLEVELS ] as $userlevel => $methods ) {
+					foreach ( $permissions[ WOOBEWOO_CS_USERLEVELS ] as $userlevel => $methods ) {
 						if ( is_array( $methods ) ) {
 							$lowerMethods = array_map( 'strtolower', $methods ); // Make case-insensitive.
 							if ( in_array( $action, $lowerMethods ) ) { // Permission for this method exists.
@@ -272,6 +272,8 @@ class WooBeWoo_CS_Frame {
 
 	/**
 	 * Check if method for module require some special permission. We can detect users permissions only after wp init action was done.
+	 *
+	 * @version 2.4.3
 	 */
 	protected function _execOnlyAfterWpInit() {
 		$res    = false;
@@ -280,18 +282,18 @@ class WooBeWoo_CS_Frame {
 		if ( $mod ) {
 			$permissions = $mod->getController()->getPermissions();
 			if ( ! empty( $permissions ) ) {  // Special permissions
-				if ( isset( $permissions[ WCU_METHODS ] )
-					&& ! empty( $permissions[ WCU_METHODS ] )
+				if ( isset( $permissions[ WOOBEWOO_CS_METHODS ] )
+					&& ! empty( $permissions[ WOOBEWOO_CS_METHODS ] )
 				) {
-					foreach ( $permissions[ WCU_METHODS ] as $method => $permissions ) { // Make case-insensitive.
-						$permissions[ WCU_METHODS ][ strtolower( $method ) ] = $permissions;
+					foreach ( $permissions[ WOOBEWOO_CS_METHODS ] as $method => $permissions ) { // Make case-insensitive.
+						$permissions[ WOOBEWOO_CS_METHODS ][ strtolower( $method ) ] = $permissions;
 					}
-					if ( array_key_exists( $action, $permissions[ WCU_METHODS ] ) ) { // Permission for this method exists.
+					if ( array_key_exists( $action, $permissions[ WOOBEWOO_CS_METHODS ] ) ) { // Permission for this method exists.
 						$res = true;
 					}
 				}
-				if ( isset( $permissions[ WCU_USERLEVELS ] )
-					&& ! empty( $permissions[ WCU_USERLEVELS ] )
+				if ( isset( $permissions[ WOOBEWOO_CS_USERLEVELS ] )
+					&& ! empty( $permissions[ WOOBEWOO_CS_USERLEVELS ] )
 				) {
 					$res = true;
 				}
@@ -334,7 +336,12 @@ class WooBeWoo_CS_Frame {
 		}
 	}
 
-	protected function _extractTables( $tablesDir = WCU_TABLES_DIR ) {
+	/**
+	 * _extractTables.
+	 *
+	 * @version 2.4.0
+	 */
+	protected function _extractTables( $tablesDir = WOOBEWOO_CS_TABLES_DIR ) {
 		$mDirHandle = opendir( $tablesDir );
 		while ( ( $file = readdir( $mDirHandle ) ) !== false ) {
 			if ( is_file( $tablesDir . $file ) && $file != '.' && $file != '..' && strpos( $file, '.php' ) ) {
@@ -348,7 +355,7 @@ class WooBeWoo_CS_Frame {
 	 *
 	 * @version 2.4.3
 	 */
-	protected function _extractTable( $tableName, $tablesDir = WCU_TABLES_DIR ) {
+	protected function _extractTable( $tableName, $tablesDir = WOOBEWOO_CS_TABLES_DIR ) {
 		importClassWcu( 'noClassNameHere', $tablesDir . $tableName . '.php' );
 		$this->_tables[ $tableName ] = WooBeWoo_CS_Table::_( $tableName );
 	}
@@ -435,7 +442,7 @@ class WooBeWoo_CS_Frame {
 	public function addScript( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false, $vars = array() ) {
 		$src = empty( $src ) ? $src : WooBeWoo_CS_Uri::_( $src );
 		if ( ! $ver ) {
-			$ver = WCU_VERSION;
+			$ver = WOOBEWOO_CS_VERSION;
 		}
 		if ( $this->_scriptsInitialized ) {
 			wp_enqueue_script( $handle, $src, $deps, $ver, $in_footer );
@@ -499,7 +506,7 @@ class WooBeWoo_CS_Frame {
 	public function addStyle( $handle, $src = false, $deps = array(), $ver = false, $media = 'all' ) {
 		$src = empty( $src ) ? $src : WooBeWoo_CS_Uri::_( $src );
 		if ( ! $ver ) {
-			$ver = WCU_VERSION;
+			$ver = WOOBEWOO_CS_VERSION;
 		}
 		if ( $this->_stylesInitialized ) {
 			wp_enqueue_style( $handle, $src, $deps, $ver, $media );
@@ -593,12 +600,17 @@ class WooBeWoo_CS_Frame {
 	public function savePluginActivationErrors() {
 		$output = ob_get_contents();
 		if ( ! empty( $output ) ) {
-			update_option( WCU_CODE . '_plugin_activation_errors', $output );
+			update_option( WOOBEWOO_CS_CODE . '_plugin_activation_errors', $output );
 		}
 	}
 
+	/**
+	 * getActivationErrors.
+	 *
+	 * @version 2.4.0
+	 */
 	public function getActivationErrors() {
-		return get_option( WCU_CODE . '_plugin_activation_errors' );
+		return get_option( WOOBEWOO_CS_CODE . '_plugin_activation_errors' );
 	}
 
 	public function getOrder( $id ) {

@@ -10,7 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-$title = WCU_WP_PLUGIN_NAME;
+$title = WOOBEWOO_CS_WP_PLUGIN_NAME;
 ?>
 <html>
     <head>

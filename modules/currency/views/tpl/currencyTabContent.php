@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 		printf(
 			/* Translators: %s: VERSION. */
 			esc_html__( 'WooCurrency %s', 'woo-currency' ),
-			esc_attr( WCU_VERSION )
+			esc_attr( WOOBEWOO_CS_VERSION )
 		);
 		?>
 	</h3>
@@ -491,7 +491,7 @@ defined( 'ABSPATH' ) || exit;
 
 	<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'mod', array( 'value' => 'currency' ) ) ); ?>
 	<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'action', array( 'value' => 'saveCurrencyTab' ) ) ); ?>
-	<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'pl', array( 'value' => WCU_CODE ) ) ); ?>
+	<?php WooBeWoo_CS_Html::echo_escaped_html( WooBeWoo_CS_Html::hidden( 'pl', array( 'value' => WOOBEWOO_CS_CODE ) ) ); ?>
 	<?php wp_nonce_field( 'wbw_currency_nonce', '_wbw_currency_nonce' ); ?>
 </div>
 <?php

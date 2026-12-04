@@ -120,15 +120,15 @@ abstract class WooBeWoo_CS_Controller {
 	 * @example :
 	 return array(
 			S_METHODS => array(
-				'save' => array(WCU_ADMIN),
-				'remove' => array(WCU_ADMIN),
-				'restore' => WCU_ADMIN,
+				'save' => array(WOOBEWOO_CS_ADMIN),
+				'remove' => array(WOOBEWOO_CS_ADMIN),
+				'restore' => WOOBEWOO_CS_ADMIN,
 			),
 			S_USERLEVELS => array(
 				S_ADMIN => array('save', 'remove', 'restore')
 			),
 		);
-	 * Can be used on of sub-array - WCU_METHODS or WCU_USERLEVELS
+	 * Can be used on of sub-array - WOOBEWOO_CS_METHODS or WOOBEWOO_CS_USERLEVELS
 	 */
 	public function getPermissions() {
 		return array();

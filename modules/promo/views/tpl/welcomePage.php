@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Welcome Page
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
@@ -21,8 +21,8 @@ defined( 'ABSPATH' ) || exit;
 						printf(
 							/* Translators: %1$s: Plugin Name, %2$s: Plugin version. */
 							esc_html__( 'Welcome to the %1$s v %2$s', 'woo-currency' ),
-							esc_attr( WCU_WP_PLUGIN_NAME ),
-							esc_attr( WCU_VERSION )
+							esc_attr( WOOBEWOO_CS_WP_PLUGIN_NAME ),
+							esc_attr( WOOBEWOO_CS_VERSION )
 						);
 						?>
 						<a style="margin-top: -8px; margin-left: 5px;" href="<?php echo esc_url(  $this->skipTutorLink );?>" class="button"><?php esc_html_e('Skip tutorial', 'woo-currency')?></a>

@@ -769,7 +769,7 @@ Please report security bugs found in the source code of the plugin through the [
 * add install.xml in the pro version
 * fixed errors in all module
 * delete trash in the installer class
-* add constant WCU_DEFAULT_CURRENCY to config, remove not need comments
+* add constant WOOBEWOO_CS_DEFAULT_CURRENCY to config, remove not need comments
 * fixed js in a geo_settings module (many alerts)
 * make tab content for currency module
 * Add feature LivePreview CurrencySwitcher

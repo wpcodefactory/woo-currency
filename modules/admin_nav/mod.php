@@ -17,7 +17,7 @@ class WooBeWoo_CS_Admin_Nav extends WooBeWoo_CS_Module {
 	 */
 	public function getBreadcrumbsList() {
 		$res = array(
-			array('label' => WCU_WP_PLUGIN_NAME, 'url' => WooBeWoo_CS_Frame::_()->getModule('adminmenu')->getMainLink()),
+			array('label' => WOOBEWOO_CS_WP_PLUGIN_NAME, 'url' => WooBeWoo_CS_Frame::_()->getModule('adminmenu')->getMainLink()),
 		);
 		// Try to get current tab breadcrumb
 		$activeTab = WooBeWoo_CS_Frame::_()->getModule('options')->getActiveTab();

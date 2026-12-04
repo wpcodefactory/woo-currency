@@ -16,14 +16,14 @@ class WooBeWoo_CS_Currency_Converter_Widget extends WP_Widget {
 	/**
 	 * __construct.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function __construct() {
 		$this->widgetOps = array(
 			'classname' => $this->widgetName,
 			'description' => __('Displays Currency Converter for Woocommerce products', 'woo-currency')
 		);
-		parent::__construct( $this->widgetName, WCU_WP_PLUGIN_NAME . ' ' . __('Converter', 'woo-currency'), $this->widgetOps );
+		parent::__construct( $this->widgetName, WOOBEWOO_CS_WP_PLUGIN_NAME . ' ' . __('Converter', 'woo-currency'), $this->widgetOps );
 	}
 
 	/**

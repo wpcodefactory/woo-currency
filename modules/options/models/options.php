@@ -78,12 +78,24 @@ class WooBeWoo_CS_Options_Model extends WooBeWoo_CS_Model {
 			$this->pushError(__('Empty data to save option', 'woo-currency'));
         return false;
     }
+
+	/**
+	 * _updateOptsInDb.
+	 *
+	 * @version 2.4.3
+	 */
 	private function _updateOptsInDb() {
-		update_option(WCU_CODE. '_opts_data', $this->_values);
+		update_option(WOOBEWOO_CS_CODE. '_opts_data', $this->_values);
 	}
+
+	/**
+	 * _loadOptValues.
+	 *
+	 * @version 2.4.3
+	 */
 	private function _loadOptValues() {
 		if(!$this->_valuesLoaded) {
-			$this->_values = get_option(WCU_CODE. '_opts_data');
+			$this->_values = get_option(WOOBEWOO_CS_CODE. '_opts_data');
 			if(empty($this->_values))
 				$this->_values = array();
 			$this->_valuesLoaded = true;

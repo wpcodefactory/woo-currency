@@ -20,7 +20,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 		parent::init();
 		add_action( 'wp_footer', array( $this, 'showModule' ) );
 		add_shortcode(
-			WCU_SHORTCODE_FRONTEND_SWITCHER,
+			WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER,
 			function () {
 				$previewOptions = array( 'shortcode' => true );
 				return WooBeWoo_CS_Frame::_()->getModule( 'currency_switcher' )->drawModule( array(), true );
@@ -29,7 +29,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 		$proModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions();
 		if ( ! empty( $proModule ) ) {
 			add_shortcode(
-				WCU_SHORTCODE_FRONTEND_SWITCHER_EXTENDED,
+				WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER_EXTENDED,
 				function () {
 					return WooBeWoo_CS_Frame::_()->getModule( 'currency_switcher' )->drawModule( true, true, 'extended' );
 				}
@@ -156,12 +156,12 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 				'show_on_screen'                           => '0',
 				'show_on_screen_compare'                   => 'more',
 				'show_on_screen_value'                     => '760',
-				'switcher_shortcode_frontend'              => '<code>[' . WCU_SHORTCODE_FRONTEND_SWITCHER . ']</code>',
-				'switcher_shortcode_frontend_php'          => '<code>' . htmlentities( "<?php echo do_shortcode('[" . WCU_SHORTCODE_FRONTEND_SWITCHER . "]')?>" ) . '</code>',
-				'switcher_shortcode_frontend_extended'     => '<code>[' . WCU_SHORTCODE_FRONTEND_SWITCHER_EXTENDED . ']</code>',
-				'switcher_shortcode_frontend_extended_php' => '<code>' . htmlentities( "<?php echo do_shortcode('[" . WCU_SHORTCODE_FRONTEND_SWITCHER_EXTENDED . "]')?>" ) . '</code>',
-				'switcher_shortcode'                       => '<code>[' . WCU_SHORTCODE_SWITCHER . ']</code>',
-				'switcher_shortcode_php'                   => '<code>' . htmlentities( "<?php echo do_shortcode('[" . WCU_SHORTCODE_SWITCHER . "]')?>" ) . '</code>',
+				'switcher_shortcode_frontend'              => '<code>[' . WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER . ']</code>',
+				'switcher_shortcode_frontend_php'          => '<code>' . htmlentities( "<?php echo do_shortcode('[" . WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER . "]')?>" ) . '</code>',
+				'switcher_shortcode_frontend_extended'     => '<code>[' . WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER_EXTENDED . ']</code>',
+				'switcher_shortcode_frontend_extended_php' => '<code>' . htmlentities( "<?php echo do_shortcode('[" . WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER_EXTENDED . "]')?>" ) . '</code>',
+				'switcher_shortcode'                       => '<code>[' . WOOBEWOO_CS_SHORTCODE_SWITCHER . ']</code>',
+				'switcher_shortcode_php'                   => '<code>' . htmlentities( "<?php echo do_shortcode('[" . WOOBEWOO_CS_SHORTCODE_SWITCHER . "]')?>" ) . '</code>',
 				'display_by_default'                       => 'enable',
 				'pages_to_show'                            => array(),
 				'product_categories_to_show'               => array(),
@@ -1432,7 +1432,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 							'<p>The shortcode can take parameters, read more in the documentation.</p> <img src="%s" />',
 							'woo-currency'
 						),
-						WCU_IMG_PATH . 'switcher-extended.png'
+						WOOBEWOO_CS_IMG_PATH . 'switcher-extended.png'
 					),
 					'label'       => __( 'Shortcode extended <sup>PRO</sup>', 'woo-currency' ),
 				),
@@ -1448,7 +1448,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 							'<p>The shortcode can take parameters, read more in the documentation.</p> <img src="%s" />',
 							'woo-currency'
 						),
-						WCU_IMG_PATH . 'switcher-extended.png'
+						WOOBEWOO_CS_IMG_PATH . 'switcher-extended.png'
 					),
 					'label'       => __( 'PHP Shortcode extended <sup>PRO</sup>', 'woo-currency' ),
 				),

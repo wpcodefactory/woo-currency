@@ -103,12 +103,12 @@ class WooBeWoo_CS_Currency_Controller extends WooBeWoo_CS_Controller {
 	/**
 	 * getPermissions.
 	 *
-	 * @version 2.3.1
+	 * @version 2.4.3
 	 */
 	public function getPermissions() {
 		return array(
-			WCU_USERLEVELS => array(
-				WCU_ADMIN => array(
+			WOOBEWOO_CS_USERLEVELS => array(
+				WOOBEWOO_CS_ADMIN => array(
 					'saveCurrencyTab',
 					'getCurrencyRate',
 				)

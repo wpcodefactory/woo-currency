@@ -104,20 +104,20 @@ class WooBeWoo_CS_Currency_Widget_Controller extends WooBeWoo_CS_Controller { //
 	/**
 	 * getPermissions.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function getPermissions() {
 		return array(
-			WCU_USERLEVELS => array(
-				WCU_ADMIN  => array(
+			WOOBEWOO_CS_USERLEVELS => array(
+				WOOBEWOO_CS_ADMIN  => array(
 					'woobewoo_cs_get_currency_rates_list',
 					'getCurrencyRate',
 				),
-				WCU_LOGGED => array(
+				WOOBEWOO_CS_LOGGED => array(
 					'woobewoo_cs_get_currency_rates_list',
 					'getCurrencyRate',
 				),
-				WCU_GUEST  => array(
+				WOOBEWOO_CS_GUEST  => array(
 					'woobewoo_cs_get_currency_rates_list',
 					'getCurrencyRate',
 				)

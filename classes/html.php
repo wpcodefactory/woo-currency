@@ -439,7 +439,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * datepicker.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     static public function datepicker($name, $params = array('attrs' => '', 'value' => '')) {
         if(isset($params['id']) && !empty($params['id']))
@@ -447,7 +447,7 @@ class WooBeWoo_CS_Html {
         else
             $id = self::nameToClassId($name);
 		$params = array_merge(array(
-			'dateFormat' => WCU_DATE_FORMAT_JS,
+			'dateFormat' => WOOBEWOO_CS_DATE_FORMAT_JS,
 			'changeYear' => true,
 			'yearRange' => '1905:' . ( wp_date( 'Y' ) + 5 ),
 		), $params);
@@ -467,8 +467,14 @@ class WooBeWoo_CS_Html {
         $params['type'] = 'submit';
         return self::input($name, $params);
     }
+
+	/**
+	 * img.
+	 *
+	 * @version 2.4.3
+	 */
     static public function img($src, $usePlugPath = 1, $params = array('width' => '', 'height' => '', 'attrs' => '')) {
-        if($usePlugPath) $src = WCU_IMG_PATH. $src;
+        if($usePlugPath) $src = WOOBEWOO_CS_IMG_PATH. $src;
         return '<img src="'.$src.'" '
 				.(isset($params['width']) ? 'width="'.$params['width'].'"' : '')
 				.' '
@@ -571,11 +577,11 @@ class WooBeWoo_CS_Html {
 	 * @version 2.4.3
 	 */
     static public function ajaxfile($name, $params = array('url' => '', 'value' => '', 'fid' => '', 'buttonName' => '', 'class' => '')) {
-		WooBeWoo_CS_Frame::_()->addScript('ajaxupload', WCU_JS_PATH. 'ajaxupload.js');
+		WooBeWoo_CS_Frame::_()->addScript('ajaxupload', WOOBEWOO_CS_JS_PATH. 'ajaxupload.js');
         $out = '';
 		$params['class'] = isset($params['class']) ? $params['class'] : '';
-        if(strpos($params['url'], 'pl='. WCU_CODE) === false)
-			$params['url'] = WooBeWoo_CS_Uri::_(array('baseUrl' => $params['url'], 'pl' => WCU_CODE));
+        if(strpos($params['url'], 'pl='. WOOBEWOO_CS_CODE) === false)
+			$params['url'] = WooBeWoo_CS_Uri::_(array('baseUrl' => $params['url'], 'pl' => WOOBEWOO_CS_CODE));
 	    $out .= self::button(
 		    array(
 			    'value' => empty( $params['buttonName'] ? __( 'Upload', 'woo-currency' ) : $params['buttonName'] ),
@@ -1006,7 +1012,7 @@ class WooBeWoo_CS_Html {
 		}
 		$params['options'] = array();
 		if(isset($params['default'])) {
-			$params['options'] = array(WCU_DEFAULT => $params['default']);
+			$params['options'] = array(WOOBEWOO_CS_DEFAULT => $params['default']);
 		}
 		$params['options'] = array_merge($params['options'], $options);
 		return self::selectbox($name, $params);

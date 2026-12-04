@@ -12,14 +12,14 @@ defined( 'ABSPATH' ) || exit;
 global $wpdb;
 
 /**
- * Define WCU_WPLANG based on WPLANG.
+ * Define WOOBEWOO_CS_WPLANG based on WPLANG.
  *
  * @version 2.4.0
  */
 if ( ! defined( 'WPLANG' ) || '' === (string) WPLANG ) {
-	define( 'WCU_WPLANG', 'en_GB' );
+	define( 'WOOBEWOO_CS_WPLANG', 'en_GB' );
 } else {
-	define( 'WCU_WPLANG', WPLANG );
+	define( 'WOOBEWOO_CS_WPLANG', WPLANG );
 }
 
 if ( ! defined( 'DS' ) ) {
@@ -31,98 +31,98 @@ if ( ! defined( 'DS' ) ) {
  *
  * @version 2.4.3
  */
-define( 'WCU_DIR', plugin_dir_path( __FILE__ ) );
-define( 'WCU_PLUG_NAME', basename( WCU_DIR ) );
-define( 'WCU_TPL_DIR', WCU_DIR . 'tpl' . DS );
-define( 'WCU_CLASSES_DIR', WCU_DIR . 'classes' . DS );
-define( 'WCU_TABLES_DIR', WCU_CLASSES_DIR . 'tables' . DS );
-define( 'WCU_HELPERS_DIR', WCU_CLASSES_DIR . 'helpers' . DS );
-define( 'WCU_LANG_DIR', WCU_DIR . 'languages' . DS );
-define( 'WCU_IMG_DIR', WCU_DIR . 'img' . DS );
-define( 'WCU_TEMPLATES_DIR', WCU_DIR . 'templates' . DS );
-define( 'WCU_MODULES_DIR', WCU_DIR . 'modules' . DS );
-define( 'WCU_FILES_DIR', WCU_DIR . 'files' . DS );
-define( 'WCU_ADMIN_DIR', ABSPATH . 'wp-admin' . DS );
+define( 'WOOBEWOO_CS_DIR', plugin_dir_path( __FILE__ ) );
+define( 'WOOBEWOO_CS_PLUG_NAME', basename( WOOBEWOO_CS_DIR ) );
+define( 'WOOBEWOO_CS_TPL_DIR', WOOBEWOO_CS_DIR . 'tpl' . DS );
+define( 'WOOBEWOO_CS_CLASSES_DIR', WOOBEWOO_CS_DIR . 'classes' . DS );
+define( 'WOOBEWOO_CS_TABLES_DIR', WOOBEWOO_CS_CLASSES_DIR . 'tables' . DS );
+define( 'WOOBEWOO_CS_HELPERS_DIR', WOOBEWOO_CS_CLASSES_DIR . 'helpers' . DS );
+define( 'WOOBEWOO_CS_LANG_DIR', WOOBEWOO_CS_DIR . 'languages' . DS );
+define( 'WOOBEWOO_CS_IMG_DIR', WOOBEWOO_CS_DIR . 'img' . DS );
+define( 'WOOBEWOO_CS_TEMPLATES_DIR', WOOBEWOO_CS_DIR . 'templates' . DS );
+define( 'WOOBEWOO_CS_MODULES_DIR', WOOBEWOO_CS_DIR . 'modules' . DS );
+define( 'WOOBEWOO_CS_FILES_DIR', WOOBEWOO_CS_DIR . 'files' . DS );
+define( 'WOOBEWOO_CS_ADMIN_DIR', ABSPATH . 'wp-admin' . DS );
 
-define( 'WCU_PLUGINS_URL', plugins_url() );
-define( 'WCU_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'WCU_SITE_URL', get_bloginfo( 'wpurl' ) . '/' );
-define( 'WCU_JS_PATH', WCU_PLUGIN_URL . 'js/' );
-define( 'WCU_CSS_PATH', WCU_PLUGIN_URL . 'css/' );
-define( 'WCU_IMG_PATH', WCU_PLUGIN_URL . 'img/' );
-define( 'WCU_MODULES_PATH', WCU_PLUGIN_URL . 'modules/' );
-define( 'WCU_TEMPLATES_PATH', WCU_PLUGIN_URL . 'templates/' );
-define( 'WCU_JS_DIR', WCU_DIR . 'js/' );
+define( 'WOOBEWOO_CS_PLUGINS_URL', plugins_url() );
+define( 'WOOBEWOO_CS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'WOOBEWOO_CS_SITE_URL', get_bloginfo( 'wpurl' ) . '/' );
+define( 'WOOBEWOO_CS_JS_PATH', WOOBEWOO_CS_PLUGIN_URL . 'js/' );
+define( 'WOOBEWOO_CS_CSS_PATH', WOOBEWOO_CS_PLUGIN_URL . 'css/' );
+define( 'WOOBEWOO_CS_IMG_PATH', WOOBEWOO_CS_PLUGIN_URL . 'img/' );
+define( 'WOOBEWOO_CS_MODULES_PATH', WOOBEWOO_CS_PLUGIN_URL . 'modules/' );
+define( 'WOOBEWOO_CS_TEMPLATES_PATH', WOOBEWOO_CS_PLUGIN_URL . 'templates/' );
+define( 'WOOBEWOO_CS_JS_DIR', WOOBEWOO_CS_DIR . 'js/' );
 
-define( 'WCU_URL', WCU_SITE_URL );
+define( 'WOOBEWOO_CS_URL', WOOBEWOO_CS_SITE_URL );
 
-define( 'WCU_LOADER_IMG', WCU_IMG_PATH . 'loading.gif' );
-define( 'WCU_TIME_FORMAT', 'H:i:s' );
-define( 'WCU_DATE_DL', '/' );
-define( 'WCU_DATE_FORMAT', 'm/d/Y' );
-define( 'WCU_DATE_FORMAT_HIS', 'm/d/Y (' . WCU_TIME_FORMAT . ')' );
-define( 'WCU_DATE_FORMAT_JS', 'mm/dd/yy' );
-define( 'WCU_DATE_FORMAT_CONVERT', '%m/%d/%Y' );
-define( 'WCU_WPDB_PREF', $wpdb->prefix );
-define( 'WCU_DB_PREF', 'wcu_' );
-define( 'WCU_MAIN_FILE', 'wcu.php' );
+define( 'WOOBEWOO_CS_LOADER_IMG', WOOBEWOO_CS_IMG_PATH . 'loading.gif' );
+define( 'WOOBEWOO_CS_TIME_FORMAT', 'H:i:s' );
+define( 'WOOBEWOO_CS_DATE_DL', '/' );
+define( 'WOOBEWOO_CS_DATE_FORMAT', 'm/d/Y' );
+define( 'WOOBEWOO_CS_DATE_FORMAT_HIS', 'm/d/Y (' . WOOBEWOO_CS_TIME_FORMAT . ')' );
+define( 'WOOBEWOO_CS_DATE_FORMAT_JS', 'mm/dd/yy' );
+define( 'WOOBEWOO_CS_DATE_FORMAT_CONVERT', '%m/%d/%Y' );
+define( 'WOOBEWOO_CS_WPDB_PREF', $wpdb->prefix );
+define( 'WOOBEWOO_CS_DB_PREF', 'wcu_' );
+define( 'WOOBEWOO_CS_MAIN_FILE', 'wcu.php' );
 
-define( 'WCU_DEFAULT', 'default' );
-define( 'WCU_CURRENT', 'current' );
+define( 'WOOBEWOO_CS_DEFAULT', 'default' );
+define( 'WOOBEWOO_CS_CURRENT', 'current' );
 
-define( 'WCU_EOL', "\n" );
+define( 'WOOBEWOO_CS_EOL', "\n" );
 
-define( 'WCU_PLUGIN_INSTALLED', true );
-define( 'WCU_VERSION', '2.4.3-dev-202612040925' );
-define( 'WCU_DEV_VER', 1 );
-define( 'WCU_USER', 'user' );
+define( 'WOOBEWOO_CS_PLUGIN_INSTALLED', true );
+define( 'WOOBEWOO_CS_VERSION', '2.4.3-dev-202612041125' );
+define( 'WOOBEWOO_CS_DEV_VER', 1 );
+define( 'WOOBEWOO_CS_USER', 'user' );
 
-define( 'WCU_CLASS_PREFIX', 'wcuc' );
-define( 'WCU_FREE_VERSION', false );
-define( 'WCU_TEST_MODE', true );
+define( 'WOOBEWOO_CS_CLASS_PREFIX', 'wcuc' );
+define( 'WOOBEWOO_CS_FREE_VERSION', false );
+define( 'WOOBEWOO_CS_TEST_MODE', true );
 
-define( 'WCU_SUCCESS', 'Success' );
-define( 'WCU_FAILED', 'Failed' );
-define( 'WCU_ERRORS', 'wcuErrors' );
+define( 'WOOBEWOO_CS_SUCCESS', 'Success' );
+define( 'WOOBEWOO_CS_FAILED', 'Failed' );
+define( 'WOOBEWOO_CS_ERRORS', 'wcuErrors' );
 
-define( 'WCU_ADMIN', 'admin' );
-define( 'WCU_LOGGED', 'logged' );
-define( 'WCU_GUEST', 'guest' );
+define( 'WOOBEWOO_CS_ADMIN', 'admin' );
+define( 'WOOBEWOO_CS_LOGGED', 'logged' );
+define( 'WOOBEWOO_CS_GUEST', 'guest' );
 
-define( 'WCU_ALL', 'all' );
+define( 'WOOBEWOO_CS_ALL', 'all' );
 
-define( 'WCU_METHODS', 'methods' );
-define( 'WCU_USERLEVELS', 'userlevels' );
+define( 'WOOBEWOO_CS_METHODS', 'methods' );
+define( 'WOOBEWOO_CS_USERLEVELS', 'userlevels' );
 
 /**
  * Framework instance code.
  */
-define( 'WCU_CODE', 'wcu' );
+define( 'WOOBEWOO_CS_CODE', 'wcu' );
 
-define( 'WCU_LANG_CODE', 'woo-currency' );
+define( 'WOOBEWOO_CS_LANG_CODE', 'woo-currency' );
 
 /**
  * Plugin name.
  */
-define( 'WCU_WP_PLUGIN_NAME', 'WooCurrency' );
+define( 'WOOBEWOO_CS_WP_PLUGIN_NAME', 'WooCurrency' );
 
 /**
  * Allow minification.
  */
-define( 'WCU_MINIFY_ASSETS', false );
+define( 'WOOBEWOO_CS_MINIFY_ASSETS', false );
 
 /**
  * Custom defined for plugin.
  */
-define( 'WCU_COMMON', 'common' );
-define( 'WCU_FB_LIKE', 'fb_like' );
-define( 'WCU_VIDEO', 'video' );
-define( 'WCU_HOME_PAGE_ID', 0 );
+define( 'WOOBEWOO_CS_COMMON', 'common' );
+define( 'WOOBEWOO_CS_FB_LIKE', 'fb_like' );
+define( 'WOOBEWOO_CS_VIDEO', 'video' );
+define( 'WOOBEWOO_CS_HOME_PAGE_ID', 0 );
 
-define( 'WCU_SHORTCODE_FRONTEND_SWITCHER', 'woo-currency-frontend-switcher' );
-define( 'WCU_SHORTCODE_FRONTEND_SWITCHER_EXTENDED', 'woo-currency-frontend-switcher-extended' );
-define( 'WCU_SHORTCODE_SWITCHER', 'woo-currency-switcher' );
-define( 'WCU_SHORTCODE_CONVERTER', 'woo-currency-converter' );
-define( 'WCU_SHORTCODE_RATES', 'woo-currency-rates' );
+define( 'WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER', 'woo-currency-frontend-switcher' );
+define( 'WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER_EXTENDED', 'woo-currency-frontend-switcher-extended' );
+define( 'WOOBEWOO_CS_SHORTCODE_SWITCHER', 'woo-currency-switcher' );
+define( 'WOOBEWOO_CS_SHORTCODE_CONVERTER', 'woo-currency-converter' );
+define( 'WOOBEWOO_CS_SHORTCODE_RATES', 'woo-currency-rates' );
 
-define( 'WCU_DEFAULT_CURRENCY', 'USD' );
+define( 'WOOBEWOO_CS_DEFAULT_CURRENCY', 'USD' );

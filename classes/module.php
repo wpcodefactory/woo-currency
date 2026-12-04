@@ -53,16 +53,28 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 			return $this->_isExternal;
 		$this->_isExternal = $newVal;
 	}
+
+	/**
+	 * getModDir.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getModDir() {
 		if(empty($this->_externalDir)) {
-			return WCU_MODULES_DIR. $this->getCode(). DS;
+			return WOOBEWOO_CS_MODULES_DIR. $this->getCode(). DS;
 		} else {
 			return $this->_externalDir. $this->getCode(). DS;
 		}
 	}
+
+	/**
+	 * getModPath.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getModPath() {
 		if(empty($this->_externalPath)) {
-			return WCU_MODULES_PATH. $this->getCode(). '/';
+			return WOOBEWOO_CS_MODULES_PATH. $this->getCode(). '/';
 		} else {
 			return $this->_externalPath. $this->getCode(). '/';
 		}

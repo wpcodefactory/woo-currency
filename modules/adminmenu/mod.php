@@ -12,24 +12,30 @@ defined( 'ABSPATH' ) || exit;
 class WooBeWoo_CS_Adminmenu extends WooBeWoo_CS_Module {
 	protected $_mainSlug = 'woo-currency';
 	private $_mainCap = 'manage_options';
+
+	/**
+	 * init.
+	 *
+	 * @version 2.4.3
+	 */
     public function init() {
         parent::init();
 		add_action('admin_menu', array($this, 'initMenu'), 9);
-		$plugName = plugin_basename(WCU_DIR. WCU_MAIN_FILE);
+		$plugName = plugin_basename(WOOBEWOO_CS_DIR. WOOBEWOO_CS_MAIN_FILE);
 		add_filter('plugin_action_links_'. $plugName, array($this, 'addSettingsLinkForPlug') );
     }
 
 	/**
 	 * addSettingsLinkForPlug.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	public function addSettingsLinkForPlug($links) {
 		$mainLink = 'http://woobewoo.com/';
 		$twitterStatus = sprintf(
 			/* Translators: %s: Name. */
 			__( 'Cool WordPress plugins from woobewoo.com developers. I tried %s - and this was what I need! #woobewoo.com', 'woo-currency' ),
-			WCU_WP_PLUGIN_NAME
+			WOOBEWOO_CS_WP_PLUGIN_NAME
 		);
 		array_unshift($links, '<a href="'. $this->getMainLink(). '">'. __('Settings', 'woo-currency'). '</a>');
 		array_push($links, '<a title="'. __('More plugins for your WordPress site here!', 'woo-currency'). '" href="'. $mainLink. '" target="_blank">woobewoo.com</a>');
@@ -47,8 +53,8 @@ class WooBeWoo_CS_Adminmenu extends WooBeWoo_CS_Module {
 		$mainCap = $this->getMainCap();
 		$mainSlug = WooBeWoo_CS_Dispatcher::applyFilters('adminMenuMainSlug', $this->_mainSlug);
 		$mainMenuPageOptions = array(
-			'page_title' => WCU_WP_PLUGIN_NAME,
-			'menu_title' => WCU_WP_PLUGIN_NAME,
+			'page_title' => WOOBEWOO_CS_WP_PLUGIN_NAME,
+			'menu_title' => WOOBEWOO_CS_WP_PLUGIN_NAME,
 			'capability' => $mainCap,
 			'menu_slug' => $mainSlug,
 			'function' => array(WooBeWoo_CS_Frame::_()->getModule('options'), 'getAdminPage'));

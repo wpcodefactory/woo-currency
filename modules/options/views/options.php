@@ -74,17 +74,19 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View { // phpcs:ignore WordPr
 
 	/**
 	 * getNewFeatures.
+	 *
+	 * @version 2.4.3
 	 */
 	public function getNewFeatures() {
 		$res = array();
-		$readmePath = WCU_DIR. 'readme.txt';
+		$readmePath = WOOBEWOO_CS_DIR. 'readme.txt';
 		if(file_exists($readmePath)) {
 			$readmeContent = @file_get_contents($readmePath);
 			if(!empty($readmeContent)) {
 				$matchedData = '';
-				if(preg_match('/= '. WCU_VERSION. ' =(.+)=.+=/isU', $readmeContent, $matches)) {
+				if(preg_match('/= '. WOOBEWOO_CS_VERSION. ' =(.+)=.+=/isU', $readmeContent, $matches)) {
 					$matchedData = $matches[1];
-				} elseif(preg_match('/= '. WCU_VERSION. ' =(.+)/is', $readmeContent, $matches)) {
+				} elseif(preg_match('/= '. WOOBEWOO_CS_VERSION. ' =(.+)/is', $readmeContent, $matches)) {
 					$matchedData = $matches[1];
 				}
 				$matchedData = trim($matchedData);

@@ -31,7 +31,7 @@ class WooBeWoo_CS_Installer {
 		$wpPrefix = $wpdb->prefix; /* add to 0.0.3 Version */
 		require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 		$charsetCollate = $wpdb->get_charset_collate();
-		$current_version = get_option($wpPrefix. WCU_DB_PREF. 'db_version', 0);
+		$current_version = get_option($wpPrefix. WOOBEWOO_CS_DB_PREF. 'db_version', 0);
 		if(!$current_version) {
 			self::$_firstTimeActivated = true;
 		}
@@ -75,7 +75,7 @@ class WooBeWoo_CS_Installer {
 				(1,'system'),
 				(6,'addons');");
 		}
-		$wcuOrdersCurrencies = get_option(WCU_DB_PREF. 'orders_currencies');
+		$wcuOrdersCurrencies = get_option(WOOBEWOO_CS_DB_PREF. 'orders_currencies');
 		if (!empty($wcuOrdersCurrencies) && function_exists('wc_get_order')) {
 			$wcuOrdersCurrencies = json_decode($wcuOrdersCurrencies, true);
 			if (is_array($wcuOrdersCurrencies)) {
@@ -86,22 +86,26 @@ class WooBeWoo_CS_Installer {
 					}
 				}
 			}
-			delete_option(WCU_DB_PREF. 'orders_currencies');
+			delete_option(WOOBEWOO_CS_DB_PREF. 'orders_currencies');
 		}
 	}
 
 	/**
 	 * setUsed.
+	 *
+	 * @version 2.4.3
 	 */
 	static public function setUsed() {
-		update_option(WCU_DB_PREF. 'plug_was_used', 1);
+		update_option(WOOBEWOO_CS_DB_PREF. 'plug_was_used', 1);
 	}
 
 	/**
 	 * isUsed.
+	 *
+	 * @version 2.4.3
 	 */
 	static public function isUsed() {
-		return (int) get_option(WCU_DB_PREF. 'plug_was_used');
+		return (int) get_option(WOOBEWOO_CS_DB_PREF. 'plug_was_used');
 	}
 
 	/**
@@ -112,12 +116,12 @@ class WooBeWoo_CS_Installer {
 	static public function delete() {
 		global $wpdb;
 		$wpPrefix = $wpdb->prefix;
-		$wpdb->query( "DROP TABLE IF EXISTS `" . $wpPrefix . WCU_DB_PREF . "modules`" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->query( "DROP TABLE IF EXISTS `" . $wpPrefix . WCU_DB_PREF . "modules_type`" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->query( "DROP TABLE IF EXISTS `" . $wpPrefix . WCU_DB_PREF . "usage_stat`" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
-		delete_option( $wpPrefix . WCU_DB_PREF . 'db_version' );
-		delete_option( $wpPrefix . WCU_DB_PREF . 'db_installed' );
-		delete_option( WCU_DB_PREF . 'orders_currencies' );
+		$wpdb->query( "DROP TABLE IF EXISTS `" . $wpPrefix . WOOBEWOO_CS_DB_PREF . "modules`" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( "DROP TABLE IF EXISTS `" . $wpPrefix . WOOBEWOO_CS_DB_PREF . "modules_type`" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( "DROP TABLE IF EXISTS `" . $wpPrefix . WOOBEWOO_CS_DB_PREF . "usage_stat`" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
+		delete_option( $wpPrefix . WOOBEWOO_CS_DB_PREF . 'db_version' );
+		delete_option( $wpPrefix . WOOBEWOO_CS_DB_PREF . 'db_installed' );
+		delete_option( WOOBEWOO_CS_DB_PREF . 'orders_currencies' );
 	}
 
 	/**
@@ -132,7 +136,7 @@ class WooBeWoo_CS_Installer {
 	/**
 	 * _updateOrdersCurrency.
 	 *
-	 * @version 2.2.3
+	 * @version 2.4.3
 	 */
 	static private function _updateOrdersCurrency() {
 		$wcuCurrency = get_option('woocommerce_currency', 'USD');
@@ -167,21 +171,23 @@ class WooBeWoo_CS_Installer {
 			}
 
 			if (!empty($oldCurrencies)) {
-				update_option(WCU_DB_PREF. 'orders_currencies', json_encode($oldCurrencies, JSON_UNESCAPED_UNICODE));
+				update_option(WOOBEWOO_CS_DB_PREF. 'orders_currencies', json_encode($oldCurrencies, JSON_UNESCAPED_UNICODE));
 			}
 		}
 	}
 
 	/**
 	 * update.
+	 *
+	 * @version 2.4.3
 	 */
 	static public function update() {
 		global $wpdb;
 		$wpPrefix = $wpdb->prefix; /* add to 0.0.3 Version */
-		$currentVersion = get_option($wpPrefix. WCU_DB_PREF. 'db_version', 0);
-		if(!$currentVersion || version_compare(WCU_VERSION, $currentVersion, '>')) {
+		$currentVersion = get_option($wpPrefix. WOOBEWOO_CS_DB_PREF. 'db_version', 0);
+		if(!$currentVersion || version_compare(WOOBEWOO_CS_VERSION, $currentVersion, '>')) {
 			self::init( true );
-			update_option($wpPrefix. WCU_DB_PREF. 'db_version', WCU_VERSION);
+			update_option($wpPrefix. WOOBEWOO_CS_DB_PREF. 'db_version', WOOBEWOO_CS_VERSION);
 		}
 	}
 

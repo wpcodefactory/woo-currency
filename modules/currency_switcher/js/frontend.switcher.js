@@ -1,13 +1,13 @@
 /**
  * WBW Currency Switcher for WooCommerce - Frontend Switcher JS
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @author woobewoo
  */
 
 jQuery(document).ready(function () {
-	if (WCU_DATA && WCU_DATA.isPreview) {
+	if (WOOBEWOO_CS_DATA && WOOBEWOO_CS_DATA.isPreview) {
 		var isPreview = true;
 	} else {
 		var isPreview = false;

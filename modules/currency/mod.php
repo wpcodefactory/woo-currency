@@ -19,8 +19,8 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	public $optionsDbOptPro = 'wcu_options_pro';
 	public $currencyCookieName = 'wcu_current_currency';
 
-	public $defaultCurrency = WCU_DEFAULT_CURRENCY;
-	public $currentCurrency = WCU_DEFAULT_CURRENCY;
+	public $defaultCurrency = WOOBEWOO_CS_DEFAULT_CURRENCY;
+	public $currentCurrency = WOOBEWOO_CS_DEFAULT_CURRENCY;
 
 	public $currencyNames = array();
 	public $currencyPositions = array();
@@ -1298,7 +1298,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 		// We are not using wp methods here - as list can be very large - and it can take too much memory
 		$postTypesForPostsList = array('page', 'post', 'product', 'blog', 'grp_pages', 'documentation');
 		$allPages = WooBeWoo_CS_Db::get("SELECT ID, post_title FROM $wpdb->posts WHERE post_type IN ('". implode("','", $postTypesForPostsList). "') AND post_status IN ('publish','draft') ORDER BY post_title");
-		$array = array( WCU_HOME_PAGE_ID => __('Main Home page', 'woo-currency') );
+		$array = array( WOOBEWOO_CS_HOME_PAGE_ID => __('Main Home page', 'woo-currency') );
 		if (!empty($allPages)) {
 			foreach ($allPages as $p) {
 				$array[ $p['ID'] ] = $p['post_title'];
@@ -2047,7 +2047,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	public function overrideWcWidgetLayeredNavFilters() {
 		if (class_exists('WC_Widget_Layered_Nav_Filters')) {
 			unregister_widget('WC_Widget_Layered_Nav_Filters');
-			include(WCU_MODULES_DIR . 'currency/includes/class-wcu_widget_layered_nav_filters.php');
+			include(WOOBEWOO_CS_MODULES_DIR . 'currency/includes/class-wcu_widget_layered_nav_filters.php');
 			register_widget( 'WooBeWoo_CS_Widget_Layered_Nav_Filters' );
 		}
 	}

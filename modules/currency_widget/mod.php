@@ -10,12 +10,18 @@
 defined( 'ABSPATH' ) || exit;
 
 class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
+
+	/**
+	 * init.
+	 *
+	 * @version 2.4.3
+	 */
 	public function init() {
         parent::init();
 
-		add_shortcode(WCU_SHORTCODE_SWITCHER, array($this, 'drawSwitcherWidget'));
-		add_shortcode(WCU_SHORTCODE_CONVERTER, array($this, 'drawConverterWidget'));
-		add_shortcode(WCU_SHORTCODE_RATES, array($this, 'drawRatesWidget'));
+		add_shortcode(WOOBEWOO_CS_SHORTCODE_SWITCHER, array($this, 'drawSwitcherWidget'));
+		add_shortcode(WOOBEWOO_CS_SHORTCODE_CONVERTER, array($this, 'drawConverterWidget'));
+		add_shortcode(WOOBEWOO_CS_SHORTCODE_RATES, array($this, 'drawRatesWidget'));
 
 		add_action('widgets_init', array($this, 'registerWidget'));
 		add_action('admin_enqueue_scripts', array($this, 'addColorPickerScripts'));

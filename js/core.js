@@ -1,17 +1,19 @@
 /**
  * WBW Currency Switcher for WooCommerce - Core JS
  *
+ * @version 2.4.3
+ *
  * @author woobewoo
  */
 
-if(typeof(WCU_DATA) == 'undefined')
-	var WCU_DATA = {};
-if(isNumber(WCU_DATA.animationSpeed))
-	WCU_DATA.animationSpeed = parseInt(WCU_DATA.animationSpeed);
-else if(jQuery.inArray(WCU_DATA.animationSpeed, ['fast', 'slow']) == -1)
-	WCU_DATA.animationSpeed = 'fast';
-WCU_DATA.showSubscreenOnCenter = parseInt(WCU_DATA.showSubscreenOnCenter);
-var sdLoaderImgWcu = '<img src="'+ WCU_DATA.loader+ '" />';
+if(typeof(WOOBEWOO_CS_DATA) == 'undefined')
+	var WOOBEWOO_CS_DATA = {};
+if(isNumber(WOOBEWOO_CS_DATA.animationSpeed))
+	WOOBEWOO_CS_DATA.animationSpeed = parseInt(WOOBEWOO_CS_DATA.animationSpeed);
+else if(jQuery.inArray(WOOBEWOO_CS_DATA.animationSpeed, ['fast', 'slow']) == -1)
+	WOOBEWOO_CS_DATA.animationSpeed = 'fast';
+WOOBEWOO_CS_DATA.showSubscreenOnCenter = parseInt(WOOBEWOO_CS_DATA.showSubscreenOnCenter);
+var sdLoaderImgWcu = '<img src="'+ WOOBEWOO_CS_DATA.loader+ '" />';
 var g_wcuAnimationSpeed = 300;
 
 jQuery.fn.showLoaderWcu = function() {
@@ -102,18 +104,18 @@ jQuery.fn.sendFormWcu = function(params) {
 	if(typeof(params.url) != 'undefined')
 		url = params.url;
 	else if(typeof(ajaxurl) == 'undefined' || typeof(ajaxurl) !== 'string')
-		url = WCU_DATA.ajaxurl;
+		url = WOOBEWOO_CS_DATA.ajaxurl;
 	else
 		url = ajaxurl;
 
-	jQuery('.wcuErrorForField').hide(WCU_DATA.animationSpeed);
+	jQuery('.wcuErrorForField').hide(WOOBEWOO_CS_DATA.animationSpeed);
 	var dataType = params.dataType ? params.dataType : 'json';
 	// Set plugin orientation
 	if(typeof(data) == 'string') {
-		data += '&pl='+ WCU_DATA.WCU_CODE;
+		data += '&pl='+ WOOBEWOO_CS_DATA.WOOBEWOO_CS_CODE;
 		data += '&reqType=ajax';
 	} else {
-		data['pl'] = WCU_DATA.WCU_CODE;
+		data['pl'] = WOOBEWOO_CS_DATA.WOOBEWOO_CS_CODE;
 		data['reqType'] = 'ajax';
 	}
 
@@ -139,7 +141,7 @@ jQuery.fn.sendFormWcu = function(params) {
 jQuery.fn.animateClear = function() {
 	var newContent = jQuery('<span>'+ jQuery(this).html()+ '</span>');
 	jQuery(this).html( newContent );
-	jQuery(newContent).hide(WCU_DATA.animationSpeed, function(){
+	jQuery(newContent).hide(WOOBEWOO_CS_DATA.animationSpeed, function(){
 		jQuery(newContent).remove();
 	});
 };
@@ -147,7 +149,7 @@ jQuery.fn.animateClear = function() {
  * Hide content in element and then remove it
  */
 jQuery.fn.animateRemoveWcu = function(animationSpeed, onSuccess) {
-	animationSpeed = animationSpeed == undefined ? WCU_DATA.animationSpeed : animationSpeed;
+	animationSpeed = animationSpeed == undefined ? WOOBEWOO_CS_DATA.animationSpeed : animationSpeed;
 	jQuery(this).hide(animationSpeed, function(){
 		jQuery(this).remove();
 		if(typeof(onSuccess) === 'function')
@@ -219,18 +221,18 @@ function getDialogElementWcu() {
 }
 
 function toeOptionWcu(key) {
-	if(WCU_DATA.options && WCU_DATA.options[ key ])
-		return WCU_DATA.options[ key ];
+	if(WOOBEWOO_CS_DATA.options && WOOBEWOO_CS_DATA.options[ key ])
+		return WOOBEWOO_CS_DATA.options[ key ];
 	return false;
 }
 function toeLangWcu(key) {
-	if(WCU_DATA.siteLang && WCU_DATA.siteLang[key])
-		return WCU_DATA.siteLang[key];
+	if(WOOBEWOO_CS_DATA.siteLang && WOOBEWOO_CS_DATA.siteLang[key])
+		return WOOBEWOO_CS_DATA.siteLang[key];
 	return key;
 }
 function toePagesWcu(key) {
-	if(typeof(WCU_DATA) != 'undefined' && WCU_DATA[key])
-		return WCU_DATA[key];
+	if(typeof(WOOBEWOO_CS_DATA) != 'undefined' && WOOBEWOO_CS_DATA[key])
+		return WOOBEWOO_CS_DATA[key];
 	return false;;
 }
 /**
@@ -294,7 +296,7 @@ function toeShowDialogCustomized(element, options) {
 			,	'height': '27px'
 			});
 			jQuery('.ui-dialog-titlebar-close').css({
-				'background': 'url("'+ WCU_DATA.cssPath+ 'img/tb-close.png") no-repeat scroll 0 0 transparent'
+				'background': 'url("'+ WOOBEWOO_CS_DATA.cssPath+ 'img/tb-close.png") no-repeat scroll 0 0 transparent'
 			,	'border': '0'
 			,	'width': '15px'
 			,	'height': '15px'
@@ -350,7 +352,7 @@ function wcuReloadCoreJs(clb, params) {
 	var scriptsHtml = ''
 	,	coreScripts = ['common.js', 'core.js'];
 	for(var i = 0; i < coreScripts.length; i++) {
-		scriptsHtml += '<script type="text/javascript" class="wcuReloadedScript" src="'+ WCU_DATA.jsPath+ coreScripts[ i ]+ '"></script>';
+		scriptsHtml += '<script type="text/javascript" class="wcuReloadedScript" src="'+ WOOBEWOO_CS_DATA.jsPath+ coreScripts[ i ]+ '"></script>';
 	}
 	jQuery('head').append( scriptsHtml );
 	if(clb) {
@@ -395,12 +397,12 @@ document.addEventListener('DOMContentLoaded', () => {
 	}
 });
 function wcuReplaceShippingCost ( tt ) {
-	if (WCU_DATA.shippingCosts) {
+	if (WOOBEWOO_CS_DATA.shippingCosts) {
 		setTimeout(function () {
-			for(var key in WCU_DATA.shippingCosts) {
+			for(var key in WOOBEWOO_CS_DATA.shippingCosts) {
 				var $input = jQuery('.wc-block-components-radio-control__input[value="'+key+'"]');
 				if ($input.length) {
-					$input.parent().find('.wc-block-formatted-money-amount').html(WCU_DATA.shippingCosts[key]);
+					$input.parent().find('.wc-block-formatted-money-amount').html(WOOBEWOO_CS_DATA.shippingCosts[key]);
 				}
 			}
 		}, tt);

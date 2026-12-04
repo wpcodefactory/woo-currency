@@ -377,7 +377,7 @@ class WooBeWoo_CS_Utils {
      */
     static public function activatePlugin() {
         global $wpdb;
-		if(WCU_TEST_MODE) {
+		if(WOOBEWOO_CS_TEST_MODE) {
 			add_action('activated_plugin', array(WooBeWoo_CS_Frame::_(), 'savePluginActivationErrors'));
 		}
         if (function_exists('is_multisite') && is_multisite()) {

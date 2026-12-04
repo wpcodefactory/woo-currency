@@ -38,10 +38,15 @@ class WooBeWoo_CS_Currency_Switcher_Controller extends WooBeWoo_CS_Controller { 
 		$res->ajaxExec();
 	}
 
+	/**
+	 * getPermissions.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getPermissions() {
 		return array(
-			WCU_USERLEVELS => array(
-				WCU_ADMIN => array('drawCurrencySwitcherAjax')
+			WOOBEWOO_CS_USERLEVELS => array(
+				WOOBEWOO_CS_ADMIN => array('drawCurrencySwitcherAjax')
 			),
 		);
 	}

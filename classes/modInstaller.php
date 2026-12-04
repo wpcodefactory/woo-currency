@@ -70,7 +70,7 @@ class WooBeWoo_CS_Mod_Installer {
      * @version 2.4.3
      */
     static protected function _runModuleInstall($module, $action = 'install') {
-        $moduleLocationDir = WCU_MODULES_DIR;
+        $moduleLocationDir = WOOBEWOO_CS_MODULES_DIR;
         if(!empty($module['ex_plug_dir']))
             $moduleLocationDir = WooBeWoo_CS_Utils::getPluginDir( $module['ex_plug_dir'] );
         if(is_dir($moduleLocationDir. $module['code'])) {
@@ -102,9 +102,9 @@ class WooBeWoo_CS_Mod_Installer {
      * @return bool is success - true, else - false
      */
 	static public function moveFiles( $code, $path ) {
-		if ( ! is_dir( WCU_MODULES_DIR . $code ) ) {
-			if ( wp_mkdir_p( WCU_MODULES_DIR . $code ) ) {
-				WooBeWoo_CS_Utils::copyDirectories( $path, WCU_MODULES_DIR . $code );
+		if ( ! is_dir( WOOBEWOO_CS_MODULES_DIR . $code ) ) {
+			if ( wp_mkdir_p( WOOBEWOO_CS_MODULES_DIR . $code ) ) {
+				WooBeWoo_CS_Utils::copyDirectories( $path, WOOBEWOO_CS_MODULES_DIR . $code );
 
 				return true;
 			} else {
@@ -112,7 +112,7 @@ class WooBeWoo_CS_Mod_Installer {
 					sprintf(
 						/* Translators: %s: Directory path. */
 						__( 'Cannot create module directory. Try to set permission to %s directory 755 or 777', 'woo-currency' ),
-						WCU_MODULES_DIR
+						WOOBEWOO_CS_MODULES_DIR
 					)
 				);
 			}
@@ -175,7 +175,7 @@ class WooBeWoo_CS_Mod_Installer {
 	 * @version 2.4.3
 	 */
 	static public function check( $extPlugName = '' ) {
-		if ( WCU_TEST_MODE ) {
+		if ( WOOBEWOO_CS_TEST_MODE ) {
 			add_action( 'activated_plugin', array( WooBeWoo_CS_Frame::_(), 'savePluginActivationErrors' ) );
 		}
 		$locations = self::_getPluginLocations();
@@ -208,7 +208,7 @@ class WooBeWoo_CS_Mod_Installer {
 
 			return false;
 		}
-		update_option( WCU_CODE . '_full_installed', 1 );
+		update_option( WOOBEWOO_CS_CODE . '_full_installed', 1 );
 
 		return true;
 	}
@@ -300,7 +300,7 @@ class WooBeWoo_CS_Mod_Installer {
                 $modDataArr = WooBeWoo_CS_Utils::xmlNodeAttrsToArr($m);
                 self::_uninstallTables($modDataArr);
                 WooBeWoo_CS_Frame::_()->getModule('options')->getModel('modules')->delete(array('code' => $modDataArr['code']));
-                WooBeWoo_CS_Utils::deleteDir(WCU_MODULES_DIR. $modDataArr['code']);
+                WooBeWoo_CS_Utils::deleteDir(WOOBEWOO_CS_MODULES_DIR. $modDataArr['code']);
             }
         }
     }
@@ -310,8 +310,8 @@ class WooBeWoo_CS_Mod_Installer {
      * @version 2.4.3
      */
     static protected  function _uninstallTables($module) {
-        if(is_dir(WCU_MODULES_DIR. $module['code']. DS. 'tables')) {
-            $tableFiles = WooBeWoo_CS_Utils::getFilesList(WCU_MODULES_DIR. $module['code']. DS. 'tables');
+        if(is_dir(WOOBEWOO_CS_MODULES_DIR. $module['code']. DS. 'tables')) {
+            $tableFiles = WooBeWoo_CS_Utils::getFilesList(WOOBEWOO_CS_MODULES_DIR. $module['code']. DS. 'tables');
             if(!empty($tableNames)) {
                 foreach($tableFiles as $file) {
                     $tableName = str_replace('.php', '', $file);
@@ -328,7 +328,7 @@ class WooBeWoo_CS_Mod_Installer {
      */
     static public function _installTables($module, $action = 'install') {
 		$modDir = empty($module['ex_plug_dir']) ? 
-            WCU_MODULES_DIR. $module['code']. DS :
+            WOOBEWOO_CS_MODULES_DIR. $module['code']. DS :
             WooBeWoo_CS_Utils::getPluginDir($module['ex_plug_dir']). $module['code']. DS;
         if(is_dir($modDir. 'tables')) {
             $tableFiles = WooBeWoo_CS_Utils::getFilesList($modDir. 'tables');

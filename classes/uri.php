@@ -14,17 +14,28 @@ class WooBeWoo_CS_Uri {
 	 * Tell link form method to replace symbols for special html caracters only for ONE output
 	 */
 	static private $_oneHtmlEnc = false;
+
+	/**
+	 * fileToPageParam.
+	 *
+	 * @version 2.4.3
+	 */
     static public function fileToPageParam($file) {
         $file = str_replace(DS, '/', $file);
-        return substr($file, strpos($file, WCU_PLUG_NAME));
+        return substr($file, strpos($file, WOOBEWOO_CS_PLUG_NAME));
     }
 
+	/**
+	 * _.
+	 *
+	 * @version 2.4.3
+	 */
 	static public function _( $params ) {
 		global $wp_rewrite;
 		$link = '';
 		if ( is_string( $params )
 		     && ( strpos( $params, 'http' ) === 0
-		          || strpos( $params, WCU_PLUG_NAME ) !== false )    // If relative links in WP is used (by other plugin for example)
+		          || strpos( $params, WOOBEWOO_CS_PLUG_NAME ) !== false )    // If relative links in WP is used (by other plugin for example)
 		) {
 			if ( self::isHttps() ) {
 				$params = self::makeHttps( $params );
@@ -41,7 +52,7 @@ class WooBeWoo_CS_Uri {
 			$link = $params['baseUrl'];
 			unset( $params['baseUrl'] );
 		} else {
-			$link = WCU_URL;
+			$link = WOOBEWOO_CS_URL;
 		}
 		if ( ! empty( $params ) ) {
 			$query = is_array( $params ) ? http_build_query( $params, '', '&' ) : $params;
@@ -86,11 +97,17 @@ class WooBeWoo_CS_Uri {
 
 		return $res;
 	}
+
+	/**
+	 * mod.
+	 *
+	 * @version 2.4.3
+	 */
     static public function mod($name, $action = '', $data = NULL) {
         $params = array('mod' => $name);
         if($action)
             $params['action'] = $action;
-		$params['pl'] = WCU_CODE;
+		$params['pl'] = WOOBEWOO_CS_CODE;
         if($data) {
             if(is_array($data)) {
                 $params = array_merge($params, $data);

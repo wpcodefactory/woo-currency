@@ -25,13 +25,13 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 				$this->loadAdminCoreJs();
 				$this->loadCoreCss();
 				add_action( 'admin_enqueue_scripts', array( $this, 'load_selectwoo' ) );
-				WooBeWoo_CS_Frame::_()->addScript( 'adminOptionsWcu', WCU_JS_PATH . 'admin.options.js', array(), false, true );
+				WooBeWoo_CS_Frame::_()->addScript( 'adminOptionsWcu', WOOBEWOO_CS_JS_PATH . 'admin.options.js', array(), false, true );
 				add_action( 'admin_enqueue_scripts', array( $this, 'loadMediaScripts' ) );
 				add_action( 'init', array( $this, 'connectAdditionalAdminAssets' ) );
 				// Some common styles - that need to be on all admin pages - be careful with them.
-				WooBeWoo_CS_Frame::_()->addStyle( 'woobewoo-for-all-admin-' . WCU_CODE, WCU_CSS_PATH . 'woobewoo-for-all-admin.css' );
+				WooBeWoo_CS_Frame::_()->addStyle( 'woobewoo-for-all-admin-' . WOOBEWOO_CS_CODE, WOOBEWOO_CS_CSS_PATH . 'woobewoo-for-all-admin.css' );
 			}
-			WooBeWoo_CS_Frame::_()->addScript( 'adminStartWcu', WCU_JS_PATH . 'admin.wcu.start.js', array(), false, true );
+			WooBeWoo_CS_Frame::_()->addScript( 'adminStartWcu', WOOBEWOO_CS_JS_PATH . 'admin.wcu.start.js', array(), false, true );
 		}
 		parent::init();
 	}
@@ -43,7 +43,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	 */
 	public function connectAdditionalAdminAssets() {
 		if ( is_rtl() ) {
-			WooBeWoo_CS_Frame::_()->addStyle( 'styleWcu-rtl', WCU_CSS_PATH . 'style-rtl.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'styleWcu-rtl', WOOBEWOO_CS_CSS_PATH . 'style-rtl.css' );
 		}
 	}
 
@@ -62,7 +62,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 		WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-dialog' );
 		WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-slider' );
 		WooBeWoo_CS_Frame::_()->addScript( 'wp-color-picker' );
-		WooBeWoo_CS_Frame::_()->addScript( 'icheck', WCU_JS_PATH . 'icheck.min.js' );
+		WooBeWoo_CS_Frame::_()->addScript( 'icheck', WOOBEWOO_CS_JS_PATH . 'icheck.min.js' );
 		$this->loadTooltipster();
 	}
 
@@ -75,21 +75,21 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 		static $loaded = false;
 		if ( ! $loaded ) {
 			WooBeWoo_CS_Frame::_()->addScript( 'jquery' );
-			$suf = WCU_MINIFY_ASSETS ? '.min' : '';
-			WooBeWoo_CS_Frame::_()->addScript( 'commonWcu', WCU_JS_PATH . 'common' . $suf . '.js' );
-			WooBeWoo_CS_Frame::_()->addScript( 'coreWcu', WCU_JS_PATH . 'core' . $suf . '.js' );
+			$suf = WOOBEWOO_CS_MINIFY_ASSETS ? '.min' : '';
+			WooBeWoo_CS_Frame::_()->addScript( 'commonWcu', WOOBEWOO_CS_JS_PATH . 'common' . $suf . '.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'coreWcu', WOOBEWOO_CS_JS_PATH . 'core' . $suf . '.js' );
 
 			$ajaxurl = admin_url( 'admin-ajax.php' );
 			$jsData  = array(
-				'siteUrl'  => WCU_SITE_URL,
-				'imgPath'  => WCU_IMG_PATH,
-				'cssPath'  => WCU_CSS_PATH,
-				'loader'   => WCU_LOADER_IMG,
-				'close'    => WCU_IMG_PATH . 'cross.gif',
+				'siteUrl'  => WOOBEWOO_CS_SITE_URL,
+				'imgPath'  => WOOBEWOO_CS_IMG_PATH,
+				'cssPath'  => WOOBEWOO_CS_CSS_PATH,
+				'loader'   => WOOBEWOO_CS_LOADER_IMG,
+				'close'    => WOOBEWOO_CS_IMG_PATH . 'cross.gif',
 				'ajaxurl'  => $ajaxurl,
 				'options'  => WooBeWoo_CS_Frame::_()->getModule( 'options' )->getAllowedPublicOptions(),
-				'WCU_CODE' => WCU_CODE,
-				'jsPath'   => WCU_JS_PATH,
+				'WOOBEWOO_CS_CODE' => WOOBEWOO_CS_CODE,
+				'jsPath'   => WOOBEWOO_CS_JS_PATH,
 			);
 			if ( is_admin() ) {
 				$jsData['isPro']     = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->isPro();
@@ -98,7 +98,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 				$jsData['ajaxNonce'] = wp_create_nonce( 'woobewoo_cs_ajax_nonce' );
 			}
 			$jsData = WooBeWoo_CS_Dispatcher::applyFilters( 'jsInitVariables', $jsData );
-			WooBeWoo_CS_Frame::_()->addJSVar( 'coreWcu', 'WCU_DATA', $jsData );
+			WooBeWoo_CS_Frame::_()->addJSVar( 'coreWcu', 'WOOBEWOO_CS_DATA', $jsData );
 			$loaded = true;
 		}
 	}
@@ -119,7 +119,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	 * @version 2.4.3
 	 */
 	public function loadSlimscroll() {
-		WooBeWoo_CS_Frame::_()->addScript( 'jquery.slimscroll', WCU_JS_PATH . 'slimscroll.min.js' );
+		WooBeWoo_CS_Frame::_()->addScript( 'jquery.slimscroll', WOOBEWOO_CS_JS_PATH . 'slimscroll.min.js' );
 	}
 
 	/**
@@ -130,20 +130,20 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	public function loadCoreCss() {
 		$this->_styles = array(
 			'styleWcu'         => array(
-				'path' => WCU_CSS_PATH . 'style.css',
+				'path' => WOOBEWOO_CS_CSS_PATH . 'style.css',
 				'for'  => 'admin',
 			),
 			'woobewoo-uiWcu'   => array(
-				'path' => WCU_CSS_PATH . 'woobewoo-ui.css',
+				'path' => WOOBEWOO_CS_CSS_PATH . 'woobewoo-ui.css',
 				'for'  => 'admin',
 			),
 			'dashicons'        => array( 'for' => 'admin' ),
 			'bootstrap-alerts' => array(
-				'path' => WCU_CSS_PATH . 'bootstrap-alerts.css',
+				'path' => WOOBEWOO_CS_CSS_PATH . 'bootstrap-alerts.css',
 				'for'  => 'admin',
 			),
 			'icheck'           => array(
-				'path' => WCU_CSS_PATH . 'jquery.icheck.css',
+				'path' => WOOBEWOO_CS_CSS_PATH . 'jquery.icheck.css',
 				'for'  => 'admin',
 			),
 			'wp-color-picker'  => array( 'for' => 'admin' ),
@@ -166,10 +166,10 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	public function loadJqueryUi() {
 		static $loaded = false;
 		if ( ! $loaded ) {
-			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui', WCU_CSS_PATH . 'jquery-ui.min.css' );
-			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui.structure', WCU_CSS_PATH . 'jquery-ui.structure.min.css' );
-			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui.theme', WCU_CSS_PATH . 'jquery-ui.theme.min.css' );
-			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-slider', WCU_CSS_PATH . 'jquery-slider.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui', WOOBEWOO_CS_CSS_PATH . 'jquery-ui.min.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui.structure', WOOBEWOO_CS_CSS_PATH . 'jquery-ui.structure.min.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-ui.theme', WOOBEWOO_CS_CSS_PATH . 'jquery-ui.theme.min.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'jquery-slider', WOOBEWOO_CS_CSS_PATH . 'jquery-slider.css' );
 			$loaded = true;
 		}
 	}
@@ -294,7 +294,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	public function loadBootstrapSimple() {
 		static $loaded = false;
 		if ( ! $loaded ) {
-			WooBeWoo_CS_Frame::_()->addStyle( 'bootstrap-simple', WCU_CSS_PATH . 'bootstrap-simple.css' );
+			WooBeWoo_CS_Frame::_()->addStyle( 'bootstrap-simple', WOOBEWOO_CS_CSS_PATH . 'bootstrap-simple.css' );
 			$loaded = true;
 		}
 	}

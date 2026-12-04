@@ -28,13 +28,19 @@ class WooBeWoo_CS_User extends WooBeWoo_CS_Module {
 		}
         return current_user_can( WooBeWoo_CS_Frame::_()->getModule('adminmenu')->getMainCap() );
     }
+
+	/**
+	 * getCurrentUserPosition.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCurrentUserPosition() {
 		if($this->isAdmin())
-			return WCU_ADMIN;
+			return WOOBEWOO_CS_ADMIN;
 		else if($this->getCurrentID())
-			return WCU_LOGGED;
+			return WOOBEWOO_CS_LOGGED;
 		else
-			return WCU_GUEST;
+			return WOOBEWOO_CS_GUEST;
 	}
     public function getCurrent() {
 		return wp_get_current_user();

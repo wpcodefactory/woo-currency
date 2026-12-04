@@ -358,7 +358,7 @@ abstract class WooBeWoo_CS_Table {
 			else
 				return true;
 		} else
-			$this->_addError(WCU_TEST_MODE ? WooBeWoo_CS_Db::getError() : __('Database error. Please contact your developer.', 'woo-currency'));
+			$this->_addError(WOOBEWOO_CS_TEST_MODE ? WooBeWoo_CS_Db::getError() : __('Database error. Please contact your developer.', 'woo-currency'));
 		return false;
 	}
 
@@ -553,7 +553,7 @@ abstract class WooBeWoo_CS_Table {
 					if($d[$key] == '0000-00-00' || empty($d[$key]))
 						$d[$key] = '';
 					else {
-						$d[$key] = wp_date(WCU_DATE_FORMAT, WooBeWoo_CS_Db::dateToTime($d[$key]));
+						$d[$key] = wp_date(WOOBEWOO_CS_DATE_FORMAT, WooBeWoo_CS_Db::dateToTime($d[$key]));
 					}
 					break;
 				case 'int':

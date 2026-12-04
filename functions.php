@@ -23,13 +23,15 @@ if ( ! function_exists( 'strFirstUp' ) ) {
 
 /**
  * Deprecated - class must be created.
+ *
+ * @version 2.4.3
  */
 if ( ! function_exists( 'dateToTimestampWcu' ) ) {
 	function dateToTimestampWcu( $date ) {
 		if ( empty( $a ) ) {
 			return false;
 		}
-		$a = explode( WCU_DATE_DL, $date );
+		$a = explode( WOOBEWOO_CS_DATE_DL, $date );
 		return mktime( 0, 0, 0, $a[1], $a[0], $a[2] );
 	}
 }
@@ -98,10 +100,10 @@ if ( ! function_exists( 'importClassWcu' ) ) {
 					foreach ( $parts as $part ) {
 						$classFile .= ucfirst( strtolower( $part ) );
 					}
-				} elseif ( strpos( strtolower( $classFile ), WCU_CODE ) !== false ) {
-					$classFile = preg_replace( '/' . WCU_CODE . '/i', '', $classFile );
+				} elseif ( strpos( strtolower( $classFile ), WOOBEWOO_CS_CODE ) !== false ) {
+					$classFile = preg_replace( '/' . WOOBEWOO_CS_CODE . '/i', '', $classFile );
 				}
-				$path = WCU_CLASSES_DIR . $classFile . '.php';
+				$path = WOOBEWOO_CS_CLASSES_DIR . $classFile . '.php';
 			}
 			return importWcu( $path );
 		}

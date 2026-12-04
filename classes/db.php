@@ -89,15 +89,18 @@ class WooBeWoo_CS_Db {
     /**
      * Replace prefixes in custom query. Suported next prefixes:
      * #__  Wordpress prefix
-     * ^__  Store plugin tables prefix (@see WCU_DB_PREF if config.php)
+     * ^__  Store plugin tables prefix (@see WOOBEWOO_CS_DB_PREF if config.php)
      * @__  Compared of WP table prefix + Store plugin prefix (@example wp_s_)
+     *
+     * @version 2.4.3
+     *
      * @param string $query query to be executed
      */
     static public function prepareQuery($query) {
         global $wpdb;
         return str_replace(
                 array('#__', '^__', '@__'),
-                array($wpdb->prefix, WCU_DB_PREF, $wpdb->prefix. WCU_DB_PREF),
+                array($wpdb->prefix, WOOBEWOO_CS_DB_PREF, $wpdb->prefix. WOOBEWOO_CS_DB_PREF),
                 $query);
     }
     static public function getError() {
@@ -123,11 +126,17 @@ class WooBeWoo_CS_Db {
             return gmdate('Y-m-d');
         }
     }
+
+	/**
+	 * dateToTime.
+	 *
+	 * @version 2.4.3
+	 */
     static public function dateToTime($date) {
         if(empty($date)) return '';
-        if(strpos($date, WCU_DATE_DL)) return dateToTimestampWcu($date);
+        if(strpos($date, WOOBEWOO_CS_DATE_DL)) return dateToTimestampWcu($date);
         $arr = explode('-', $date);
-        return dateToTimestampWcu($arr[2]. WCU_DATE_DL. $arr[1]. WCU_DATE_DL. $arr[0]);
+        return dateToTimestampWcu($arr[2]. WOOBEWOO_CS_DATE_DL. $arr[1]. WOOBEWOO_CS_DATE_DL. $arr[0]);
     }
     static public function exist($table, $column = '', $value = '') {
         if(empty($column) && empty($value)) {       //Check if table exist

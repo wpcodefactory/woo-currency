@@ -408,7 +408,7 @@ function wcuInitPlugNotices() {
 								action: "addNoticeAction",
 								code: $notice.data("code"),
 								choice: "hide",
-								_wpnonce: WCU_DATA.ajaxNonce,
+								_wpnonce: WOOBEWOO_CS_DATA.ajaxNonce,
 							},
 						});
 					}
@@ -424,7 +424,7 @@ function wcuInitPlugNotices() {
 							action: "addNoticeAction",
 							code: $notice.data("code"),
 							choice: jQuery(this).data("statistic-code"),
-							_wpnonce: WCU_DATA.ajaxNonce,
+							_wpnonce: WOOBEWOO_CS_DATA.ajaxNonce,
 						},
 					});
 					$notice
@@ -455,7 +455,7 @@ function wcuGetMainPromoPopup() {
 	});
 }
 function wcuInitMainPromoPopup() {
-	if (!WCU_DATA.isPro) {
+	if (!WOOBEWOO_CS_DATA.isPro) {
 		var $proOptWnd = wcuGetMainPromoPopup();
 		jQuery(".wcuProOpt").change(function (e) {
 			e.stopPropagation();

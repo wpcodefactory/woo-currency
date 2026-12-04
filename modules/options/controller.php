@@ -31,10 +31,16 @@ class WooBeWoo_CS_Options_Controller extends WooBeWoo_CS_Controller {
 			$res->pushError ($this->getModel('options')->getErrors());
 		return $res->ajaxExec();
 	}
+
+	/**
+	 * getPermissions.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getPermissions() {
 		return array(
-			WCU_USERLEVELS => array(
-				WCU_ADMIN => array('saveGroup')
+			WOOBEWOO_CS_USERLEVELS => array(
+				WOOBEWOO_CS_ADMIN => array('saveGroup')
 			),
 		);
 	}
