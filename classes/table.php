@@ -75,7 +75,7 @@ abstract class WooBeWoo_CS_Table {
 			throw new Exception('Unknown table ['. esc_attr($table). ']');
 		}
 		if(!isset($instances[$table])) {
-			$class = woobewoo_cs_toe_get_class_name( 'table' . strFirstUp( $table ) );
+			$class = woobewoo_cs_toe_get_class_name( 'table' . woobewoo_cs_str_first_up( $table ) );
 			if(class_exists($class))
 				$instances[$table] = new $class();
 			else

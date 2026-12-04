@@ -25,7 +25,7 @@ class WooBeWoo_CS_Currency_Switcher_Controller extends WooBeWoo_CS_Controller { 
 			return $res->ajaxExec();
 		}
 
-		$data = escHtmlRecursively( WooBeWoo_CS_Req::get( 'post' ) );
+		$data = woobewoo_cs_esc_html_recursively( WooBeWoo_CS_Req::get( 'post' ) );
 
 		if ( isset( $data ) && $data ) {
 			$moduleResponse = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->drawModuleAjax( 'currency_switcher', $data );

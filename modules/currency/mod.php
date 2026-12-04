@@ -1150,11 +1150,6 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 		}
 	}
 
-	public function addToCartHash($hash) {
-		// for normal shipping update if to change currency
-		return '';
-	}
-
 	/**
 	 * checkThePostOrder.
 	 *

@@ -10,8 +10,14 @@
 defined( 'ABSPATH' ) || exit;
 
 class WooBeWoo_CS_Utils {
+
+	/**
+	 * jsonEncode.
+	 *
+	 * @version 2.4.3
+	 */
     static public function jsonEncode($arr) {
-        return (is_array($arr) || is_object($arr)) ? json_encode_utf_normal($arr) : json_encode_utf_normal(array());
+        return (is_array($arr) || is_object($arr)) ? woobewoo_cs_json_encode_utf_normal($arr) : woobewoo_cs_json_encode_utf_normal(array());
     }
     static public function jsonDecode($str) {
         if(is_array($str))

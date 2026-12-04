@@ -501,8 +501,13 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model { // phpcs:ignore Wor
 		return $rate;
 	}
 
+	/**
+	 * saveOptions.
+	 *
+	 * @version 2.4.3
+	 */
 	public function saveOptions($options) {
-		return update_option($this->getModule()->optionsDbOpt, escHtmlRecursively($options));
+		return update_option($this->getModule()->optionsDbOpt, woobewoo_cs_esc_html_recursively($options));
 	}
 
 	public function getOptions() {

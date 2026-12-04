@@ -14,9 +14,11 @@ defined( 'ABSPATH' ) || exit;
  *
  * @param string $str string to modify
  * @return string string with first Uppercase letter
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'strFirstUp' ) ) {
-	function strFirstUp( $str ) {
+if ( ! function_exists( 'woobewoo_cs_str_first_up' ) ) {
+	function woobewoo_cs_str_first_up( $str ) {
 		return strtoupper( substr( $str, 0, 1 ) ) . strtolower( substr( $str, 1, strlen( $str ) ) );
 	}
 }
@@ -39,14 +41,14 @@ if ( ! function_exists( 'woobewoo_cs_date_to_timestamp' ) ) {
 /**
  * Generate random string name.
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @param int $lenFrom min len
  * @param int $lenTo max len
  * @return string random string with length from $lenFrom to $lenTo
  */
-if ( ! function_exists( 'getRandName' ) ) {
-	function getRandName( $lenFrom = 6, $lenTo = 9 ) {
+if ( ! function_exists( 'woobewoo_cs_get_rand_name' ) ) {
+	function woobewoo_cs_get_rand_name( $lenFrom = 6, $lenTo = 9 ) {
 		$res = '';
 		$len = wp_rand( $lenFrom, $lenTo );
 		if ( $len ) {
@@ -74,10 +76,12 @@ if ( ! function_exists( 'woobewoo_cs_import' ) ) {
 }
 
 /**
- * setDefaultParams.
+ * woobewoo_cs_set_default_params.
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'setDefaultParams' ) ) {
-	function setDefaultParams( $params, $default ) {
+if ( ! function_exists( 'woobewoo_cs_set_default_params' ) ) {
+	function woobewoo_cs_set_default_params( $params, $default ) {
 		foreach ( $default as $k => $v ) {
 			$params[ $k ] = isset( $params[ $k ] ) ? $params[ $k ] : $default[ $k ];
 		}
@@ -191,10 +195,12 @@ if ( ! function_exists( 'woobewoo_cs_redirect' ) ) {
 }
 
 /**
- * in_array_array.
+ * woobewoo_cs_in_array_array.
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'in_array_array' ) ) {
-	function in_array_array( $needle, $haystack ) {
+if ( ! function_exists( 'woobewoo_cs_in_array_array' ) ) {
+	function woobewoo_cs_in_array_array( $needle, $haystack ) {
 		if ( is_array( $needle ) ) {
 			foreach ( $needle as $n ) {
 				if ( in_array( $n, $haystack ) ) {
@@ -203,16 +209,18 @@ if ( ! function_exists( 'in_array_array' ) ) {
 			}
 			return false;
 		} else {
-			return in_array_array( $needle, $haystack );
+			return woobewoo_cs_in_array_array( $needle, $haystack );
 		}
 	}
 }
 
 /**
- * json_encode_utf_normal.
+ * woobewoo_cs_json_encode_utf_normal.
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'json_encode_utf_normal' ) ) {
-	function json_encode_utf_normal( $value ) {
+if ( ! function_exists( 'woobewoo_cs_json_encode_utf_normal' ) ) {
+	function woobewoo_cs_json_encode_utf_normal( $value ) {
 		if ( is_int( $value ) ) {
 			return (string) $value;
 		} elseif ( is_string( $value ) ) {
@@ -251,12 +259,12 @@ if ( ! function_exists( 'json_encode_utf_normal' ) ) {
 		$result = array();
 		if ( $with_keys ) {
 			foreach ( $value as $key => $v ) {
-				$result[] = json_encode_utf_normal( (string) $key ) . ':' . json_encode_utf_normal( $v );
+				$result[] = woobewoo_cs_json_encode_utf_normal( (string) $key ) . ':' . woobewoo_cs_json_encode_utf_normal( $v );
 			}
 			return '{' . implode( ',', $result ) . '}';
 		} else {
 			foreach ( $value as $key => $v ) {
-				$result[] = json_encode_utf_normal( $v );
+				$result[] = woobewoo_cs_json_encode_utf_normal( $v );
 			}
 			return '[' . implode( ',', $result ) . ']';
 		}
@@ -327,19 +335,21 @@ if ( ! function_exists( 'woobewoo_cs_prepare_field_code' ) ) {
 /**
  * Recursive implode of array.
  *
+ * @version 2.4.3
+ *
  * @param string $glue imploder
  * @param array $array array to implode
  * @return string imploded array in string
  */
-if ( ! function_exists( 'recImplode' ) ) {
-	function recImplode( $glue, $array ) {
+if ( ! function_exists( 'woobewoo_cs_rec_implode' ) ) {
+	function woobewoo_cs_rec_implode( $glue, $array ) {
 		$res   = '';
 		$i     = 0;
 		$count = count( $array );
 		foreach ( $array as $el ) {
 			$str = '';
 			if ( is_array( $el ) ) {
-				$str = recImplode( '', $el );
+				$str = woobewoo_cs_rec_implode( '', $el );
 			} else {
 				$str = $el;
 			}
@@ -354,10 +364,12 @@ if ( ! function_exists( 'recImplode' ) ) {
 }
 
 /**
- * toeObjectToArray.
+ * woobewoo_cs_toe_object_to_array.
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'toeObjectToArray' ) ) {
-	function toeObjectToArray( $data ) {
+if ( ! function_exists( 'woobewoo_cs_toe_object_to_array' ) ) {
+	function woobewoo_cs_toe_object_to_array( $data ) {
 		if ( ( ! is_array( $data ) ) and ( ! is_object( $data ) ) ) {
 			return $data;
 		}
@@ -368,7 +380,7 @@ if ( ! function_exists( 'toeObjectToArray' ) ) {
 				$value = (array) $value;
 			}
 			if ( is_array( $value ) ) {
-				$result[ $key ] = toeObjectToArray( $value );
+				$result[ $key ] = woobewoo_cs_toe_object_to_array( $value );
 			} else {
 				$result[ $key ] = $value;
 			}
@@ -380,15 +392,17 @@ if ( ! function_exists( 'toeObjectToArray' ) ) {
 /**
  * Correct apply array_map even if array contains sub-arrays.
  *
+ * @version 2.4.3
+ *
  * @param array $array - input array
  * @return array - result array with array_map applied
  */
-if ( ! function_exists( 'toeMultArrayMap' ) ) {
-	function toeMultArrayMap( $callback, $array ) {
+if ( ! function_exists( 'woobewoo_cs_toe_mult_array_map' ) ) {
+	function woobewoo_cs_toe_mult_array_map( $callback, $array ) {
 		if ( is_array( $array ) ) {
 			foreach ( $array as $k => $v ) {
 				if ( is_array( $v ) ) {
-					$array[ $k ] = toeMultArrayMap( $callback, $v );
+					$array[ $k ] = woobewoo_cs_toe_mult_array_map( $callback, $v );
 				} else {
 					$array[ $k ] = call_user_func( $callback, $v );
 				}
@@ -402,30 +416,36 @@ if ( ! function_exists( 'toeMultArrayMap' ) ) {
 
 /**
  * Twig require this function, but it is present not on all servers.
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'hash' ) ) {
-	function hash( $method, $data ) {
+if ( ! function_exists( 'woobewoo_cs_hash' ) ) {
+	function woobewoo_cs_hash( $method, $data ) {
 		return md5( $data );
 	}
 }
 
 /**
- * ctype_alpha.
+ * woobewoo_cs_ctype_alpha.
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'ctype_alpha' ) ) {
-	function ctype_alpha( $text ) {
+if ( ! function_exists( 'woobewoo_cs_ctype_alpha' ) ) {
+	function woobewoo_cs_ctype_alpha( $text ) {
 		return (bool) preg_match( '/[^\pL]+/', $text );
 	}
 }
 
 /**
- * escHtmlRecursively.
+ * woobewoo_cs_esc_html_recursively.
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'escHtmlRecursively' ) ) {
-	function escHtmlRecursively( $options ) {
+if ( ! function_exists( 'woobewoo_cs_esc_html_recursively' ) ) {
+	function woobewoo_cs_esc_html_recursively( $options ) {
 		foreach ( $options as $key => $value ) {
 			if ( is_array( $value ) ) {
-				$options[ $key ] = escHtmlRecursively( $value );
+				$options[ $key ] = woobewoo_cs_esc_html_recursively( $value );
 			} elseif ( is_string( $value ) ) {
 				$options[ $key ] = esc_html( $value );
 			}

@@ -233,9 +233,9 @@ class WooBeWoo_CS_Field {
 							foreach($this->value as $v) {
 								$valArr[] = $options[$v];
 							}
-							$value = recImplode('<br />', $valArr);
+							$value = woobewoo_cs_rec_implode('<br />', $valArr);
 						} else {
-							$value = recImplode('<br />', $this->value);
+							$value = woobewoo_cs_rec_implode('<br />', $this->value);
 						}
 					} else
 						$value = $this->value;
@@ -415,7 +415,7 @@ class WooBeWoo_CS_Field {
 		if(is_string($this->value))
 			$params = Utils::jsonDecode($this->value);
 		elseif(is_object($this->value) || is_array($this->value))
-			$params = toeObjectToArray($this->value);
+			$params = woobewoo_cs_toe_object_to_array($this->value);
 		if (!empty($configOptions)){
 			$i = 0;
 			if (empty($params)) {

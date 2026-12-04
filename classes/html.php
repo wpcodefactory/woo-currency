@@ -1053,7 +1053,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * galleryBtn.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	static public function galleryBtn($name, $params = array()) {
 		$galleryType = isset($params['galleryType']) ? $params['galleryType'] : 'all';
@@ -1071,7 +1071,7 @@ class WooBeWoo_CS_Html {
 		$buttonParams['value'] = $params['btnVal'] ?? sprintf(
 			/* Translators: %s: Gallery Type. */
 			__( 'Select %s', 'woo-currency' ),
-			strFirstUp( $galleryType )
+			woobewoo_cs_str_first_up( $galleryType )
 		);
 		$out .= self::button($buttonParams);
 		$out .= '<script type="text/javascript">
