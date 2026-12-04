@@ -9,5 +9,5 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class WooBeWoo_CS_Promo_Model extends WooBeWoo_CS_Model { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Promo_Model extends WooBeWoo_CS_Model {
 }

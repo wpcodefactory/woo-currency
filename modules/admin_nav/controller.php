@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class WooBeWoo_CS_Admin_Nav_Controller extends WooBeWoo_CS_Controller { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Admin_Nav_Controller extends WooBeWoo_CS_Controller {
 
 	/**
 	 * getPermissions.

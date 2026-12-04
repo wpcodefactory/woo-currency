@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class WooBeWoo_CS_Modules_Model extends WooBeWoo_CS_Model { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Modules_Model extends WooBeWoo_CS_Model {
 	public function __construct() {
 		$this->_setTbl('modules');
 	}

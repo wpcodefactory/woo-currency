@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class WooBeWoo_CS_Csvgenerator { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Csvgenerator {
     protected $_filename = '';
     protected $_delimiter = ';';
     protected $_enclosure = "\n";

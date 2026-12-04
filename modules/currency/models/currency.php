@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 
 	public static $savedCurrencies = null;
 
@@ -44,13 +44,18 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model { // phpcs:ignore Wor
 					}
 				}
 				if (isset($currencies[$key]['symbol'])) {
-					$currencies[$key]['symbol'] = apply_filters('wcu_get_change_custom_symbol', sanitize_text_field(wp_unslash($currencies[$key]['symbol'])), $key);
+					$currencies[$key]['symbol'] = apply_filters('woobewoo_cs_get_change_custom_symbol', sanitize_text_field(wp_unslash($currencies[$key]['symbol'])), $key);
 				}
 			}
 		}
 		return update_option($this->getModule()->currencyDbOpt, $currencies);
 	}
 
+	/**
+	 * getCurrencies.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getCurrencies() {
 		if (!is_null(self::$savedCurrencies)) {
 			return self::$savedCurrencies;
@@ -63,7 +68,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model { // phpcs:ignore Wor
 			$currencies[$key]['rate'] = !empty($currencies[$key]['rate_custom']) ? $currencies[$key]['rate_custom'] : $currencies[$key]['rate'];
 		}
 
-		self::$savedCurrencies = apply_filters('wcu_get_currencies_data', $currencies);
+		self::$savedCurrencies = apply_filters('woobewoo_cs_get_currencies_data', $currencies);
 
 		return self::$savedCurrencies;
 	}

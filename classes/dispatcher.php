@@ -30,7 +30,7 @@ class WooBeWoo_CS_Dispatcher {
             $args = func_get_arg(1);
         } else
             $args = NULL;
-        return do_action($tag, $args);
+        return do_action($tag, $args); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
     }
     static public function addFilter($tag, $function_to_add, $priority = 10, $accepted_args = 1) {
         if(strpos($tag, 'wcu_') === false)
@@ -47,7 +47,7 @@ class WooBeWoo_CS_Dispatcher {
             }
             return call_user_func_array('apply_filters', $args);
         } else {
-            return apply_filters( $tag, $value );
+            return apply_filters( $tag, $value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
         }
     }
 }

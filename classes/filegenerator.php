@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Class to generate fiels and output them in attachment by http (https) protocol
  */
-class WooBeWoo_CS_Filegenerator { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Filegenerator {
     static protected $_instances = array();
     protected $_filename = '';
     protected $_data = '';

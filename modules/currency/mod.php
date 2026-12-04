@@ -177,7 +177,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 
 		add_filter( 'woocommerce_format_localized_price', array( $this, 'getFormatLocalizedPrice' ), 10, 2 );
 
-		add_filter( 'wcu_get_currencies_data', array( $this, 'setOrderRate' ) );
+		add_filter( 'woobewoo_cs_get_currencies_data', array( $this, 'setOrderRate' ) );
 
 		// for Yith Product Add-ons & Extra Options
 		add_action('yith_wapo_before_main_container', array($this, 'enableYithAddonConverter'));

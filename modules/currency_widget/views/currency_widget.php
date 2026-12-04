@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 	public function displayForm($data, $widget, $template) {
 		$this->addCommonValidation();
 		$this->addCommonAdminAssets();
