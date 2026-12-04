@@ -127,7 +127,7 @@ class WooBeWoo_CS_Frame {
 					$this->_allModules[ $m['code'] ] = 1;
 					if ( (bool) $m['active'] ) {
 						$moduleClass = woobewoo_cs_toe_get_class_name( $code );
-						woobewoo_cs_import_class( $moduleClass, $moduleLocationDir . $code . WOOBEWOO_CS_DS . 'mod.php' );
+						woobewoo_cs_import_class( $moduleClass, $moduleLocationDir . $code . WOOBEWOO_CS_DS . woobewoo_cs_get_class_file_name( $moduleClass ) );
 						if ( class_exists( $moduleClass ) ) {
 							$this->_modules[ $code ] = new $moduleClass( $m );
 							if ( is_dir( $moduleLocationDir . $code . WOOBEWOO_CS_DS . 'tables' ) ) {
@@ -344,13 +344,15 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * _extractTables.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
 	protected function _extractTables( $tablesDir = WOOBEWOO_CS_TABLES_DIR ) {
 		$mDirHandle = opendir( $tablesDir );
 		while ( ( $file = readdir( $mDirHandle ) ) !== false ) {
 			if ( is_file( $tablesDir . $file ) && $file != '.' && $file != '..' && strpos( $file, '.php' ) ) {
-				$this->_extractTable( str_replace( '.php', '', $file ), $tablesDir );
+				$tableName = preg_replace( '/^class-woobewoo-cs-table-/', '', $file );
+				$tableName = str_replace( '-', '_', preg_replace( '/\.php$/', '', $tableName ) );
+				$this->_extractTable( $tableName, $tablesDir );
 			}
 		}
 	}
@@ -361,7 +363,8 @@ class WooBeWoo_CS_Frame {
 	 * @version 2.4.3
 	 */
 	protected function _extractTable( $tableName, $tablesDir = WOOBEWOO_CS_TABLES_DIR ) {
-		woobewoo_cs_import_class( 'noClassNameHere', $tablesDir . $tableName . '.php' );
+		$tableFile = 'class-woobewoo-cs-table-' . str_replace( '_', '-', $tableName ) . '.php';
+		woobewoo_cs_import_class( 'noClassNameHere', $tablesDir . $tableFile );
 		$this->_tables[ $tableName ] = WooBeWoo_CS_Table::_( $tableName );
 	}
 

@@ -90,6 +90,25 @@ if ( ! function_exists( 'woobewoo_cs_set_default_params' ) ) {
 }
 
 /**
+ * Get class file name by class name.
+ *
+ * @version 2.4.3
+ * @since   2.4.3
+ *
+ * @param string $class Class name.
+ * @return string
+ */
+if ( ! function_exists( 'woobewoo_cs_get_class_file_name' ) ) {
+	function woobewoo_cs_get_class_file_name( $class ) {
+		$classFile = preg_replace( '/^WooBeWoo_CS_/', '', $class );
+		$classFile = preg_replace( '/(?<=[a-z0-9])(?=[A-Z])/', '-', $classFile );
+		$classFile = str_replace( '_', '-', $classFile );
+		$classFile = strtolower( preg_replace( '/-+/', '-', $classFile ) );
+		return 'class-woobewoo-cs-' . trim( $classFile, '-' ) . '.php';
+	}
+}
+
+/**
  * woobewoo_cs_import_class.
  *
  * @version 2.4.3
@@ -100,16 +119,14 @@ if ( ! function_exists( 'woobewoo_cs_import_class' ) ) {
 			if ( ! $path ) {
 				$classFile = $class;
 				if ( 0 === strpos( $classFile, 'WooBeWoo_CS_' ) ) {
-					$classFile = substr( $classFile, strlen( 'WooBeWoo_CS_' ) );
-					$parts     = explode( '_', $classFile );
-					$classFile = strtolower( array_shift( $parts ) );
-					foreach ( $parts as $part ) {
-						$classFile .= ucfirst( strtolower( $part ) );
+					$classFile = woobewoo_cs_get_class_file_name( $classFile );
+				} else {
+					if ( strpos( strtolower( $classFile ), WOOBEWOO_CS_CODE ) !== false ) {
+						$classFile = preg_replace( '/' . WOOBEWOO_CS_CODE . '/i', '', $classFile );
 					}
-				} elseif ( strpos( strtolower( $classFile ), WOOBEWOO_CS_CODE ) !== false ) {
-					$classFile = preg_replace( '/' . WOOBEWOO_CS_CODE . '/i', '', $classFile );
+					$classFile .= '.php';
 				}
-				$path = WOOBEWOO_CS_CLASSES_DIR . $classFile . '.php';
+				$path = WOOBEWOO_CS_CLASSES_DIR . $classFile;
 			}
 			return woobewoo_cs_import( $path );
 		}

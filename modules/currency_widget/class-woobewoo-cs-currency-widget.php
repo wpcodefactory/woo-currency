@@ -125,6 +125,6 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 /**
  * Load widget classes
  */
-include_once 'classes/wcuCurrencySwitcherWidget.php';
-include_once 'classes/wcuCurrencyConverterWidget.php';
-include_once 'classes/wcuCurrencyRatesWidget.php';
+include_once 'classes/class-woobewoo-cs-currency-switcher-widget.php';
+include_once 'classes/class-woobewoo-cs-currency-converter-widget.php';
+include_once 'classes/class-woobewoo-cs-currency-rates-widget.php';

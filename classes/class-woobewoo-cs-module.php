@@ -155,14 +155,16 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	 * @version 2.4.3
 	 */
 	protected function _createController() {
-		if(!file_exists($this->getModDir(). 'controller.php')) {
+		$controllerClass = woobewoo_cs_toe_get_class_name( $this->getCode() . 'Controller' );
+		$controllerFile  = $this->getModDir() . woobewoo_cs_get_class_file_name( $controllerClass );
+		if(!file_exists($controllerFile)) {
 			return false;	// EXCEPTION!!!
 		}
 		if($this->_controller) return true;
-		if(file_exists($this->getModDir(). 'controller.php')) {
+		if(file_exists($controllerFile)) {
 			$className = '';
-			if(woobewoo_cs_import($this->getModDir(). 'controller.php')) {
-				$className = woobewoo_cs_toe_get_class_name($this->getCode(). 'Controller');
+			if(woobewoo_cs_import($controllerFile)) {
+				$className = $controllerClass;
 			}
 			if(!empty($className)) {
 				$this->_controller = new $className($this->getCode());
@@ -193,9 +195,10 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	 */
 	protected function _createHelper() {
 		if ($this->_helper) return true;
-		if (file_exists($this->getModDir().'helper.php')) {
-			$helper = $this->getCode().'Helper';
-			woobewoo_cs_import_class($helper, $this->getModDir(). 'helper.php');
+		$helper = woobewoo_cs_toe_get_class_name( $this->getCode() . 'Helper' );
+		$helperFile = $this->getModDir() . woobewoo_cs_get_class_file_name( $helper );
+		if (file_exists($helperFile)) {
+			woobewoo_cs_import_class($helper, $helperFile);
 			if (class_exists($helper)) {
 				$this->_helper = new $helper($this->_code);
 				$this->_helper->init();

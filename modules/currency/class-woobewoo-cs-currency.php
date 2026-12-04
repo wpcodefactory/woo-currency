@@ -2042,7 +2042,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	public function overrideWcWidgetLayeredNavFilters() {
 		if (class_exists('WC_Widget_Layered_Nav_Filters')) {
 			unregister_widget('WC_Widget_Layered_Nav_Filters');
-			include(WOOBEWOO_CS_MODULES_DIR . 'currency/includes/class-wcu_widget_layered_nav_filters.php');
+			include(WOOBEWOO_CS_MODULES_DIR . 'currency/includes/class-woobewoo-cs-widget-layered-nav-filters.php');
 			register_widget( 'WooBeWoo_CS_Widget_Layered_Nav_Filters' );
 		}
 	}

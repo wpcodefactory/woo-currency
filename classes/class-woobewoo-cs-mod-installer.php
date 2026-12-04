@@ -16,7 +16,7 @@ class WooBeWoo_CS_Mod_Installer {
      *
      * @version 2.4.3
      *
-     * @param string $module new WooBeWoo_CS_Module data (@see classes/tables/modules.php)
+     * @param string $module new WooBeWoo_CS_Module data (@see classes/tables/class-woobewoo-cs-table-modules.php)
      * @param string $path path to the main plugin file from what module is installed
      * @return bool true - if install success, else - false
      */
@@ -77,7 +77,7 @@ class WooBeWoo_CS_Mod_Installer {
         if(is_dir($moduleLocationDir. $module['code'])) {
             $moduleClass = woobewoo_cs_toe_get_class_name($module['code']);
 			if(!class_exists($moduleClass)) {
-				woobewoo_cs_import_class($moduleClass, $moduleLocationDir. $module['code']. WOOBEWOO_CS_DS. 'mod.php');
+				woobewoo_cs_import_class($moduleClass, $moduleLocationDir. $module['code']. WOOBEWOO_CS_DS. woobewoo_cs_get_class_file_name($moduleClass));
 			}
             $moduleObj = new $moduleClass($module);
             if($moduleObj) {

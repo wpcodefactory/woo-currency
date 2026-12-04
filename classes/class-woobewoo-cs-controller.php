@@ -65,8 +65,10 @@ abstract class WooBeWoo_CS_Controller {
 		if(empty($name)) $name = $this->getCode();
 		$parentModule = WooBeWoo_CS_Frame::_()->getModule( $this->getCode() );
 		$className = '';
-		if(woobewoo_cs_import($parentModule->getModDir(). 'models'. WOOBEWOO_CS_DS. $name. '.php')) {
-			$className = woobewoo_cs_toe_get_class_name($name. 'Model');
+		$modelClass = woobewoo_cs_toe_get_class_name( $name . 'Model' );
+		$modelFile  = $parentModule->getModDir() . 'models' . WOOBEWOO_CS_DS . woobewoo_cs_get_class_file_name( $modelClass );
+		if(woobewoo_cs_import($modelFile)) {
+			$className = $modelClass;
 		}
 		
 		if($className) {
@@ -85,9 +87,10 @@ abstract class WooBeWoo_CS_Controller {
 		if(empty($name)) $name = $this->getCode();
 		$parentModule = WooBeWoo_CS_Frame::_()->getModule( $this->getCode() );
 		$className = '';
-		
-		if(woobewoo_cs_import($parentModule->getModDir(). 'views'. WOOBEWOO_CS_DS. $name. '.php')) {
-			$className = woobewoo_cs_toe_get_class_name($name. 'View');
+		$viewClass = woobewoo_cs_toe_get_class_name( $name . 'View' );
+		$viewFile  = $parentModule->getModDir() . 'views' . WOOBEWOO_CS_DS . woobewoo_cs_get_class_file_name( $viewClass );
+		if(woobewoo_cs_import($viewFile)) {
+			$className = $viewClass;
 		}
 		
 		if($className) {
