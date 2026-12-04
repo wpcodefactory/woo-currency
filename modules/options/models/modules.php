@@ -45,7 +45,7 @@ class WooBeWoo_CS_Modules_Model extends WooBeWoo_CS_Model { // phpcs:ignore Word
     public function put($d = array()) {
         $res = new WooBeWoo_CS_Response();
         $id = $this->_getIDFromReq($d);
-        $d = prepareParamsWcu($d);
+        $d = woobewoo_cs_prepare_params($d);
         if(is_numeric($id) && $id) {
             if(isset($d['active']))
                 $d['active'] = ((is_string($d['active']) && $d['active'] == 'true') || $d['active'] == 1) ? 1 : 0;           //mmm.... govnokod?....)))

@@ -21,7 +21,7 @@ class WooBeWoo_CS_Uri {
 	 * @version 2.4.3
 	 */
     static public function fileToPageParam($file) {
-        $file = str_replace(DS, '/', $file);
+        $file = str_replace(WOOBEWOO_CS_DS, '/', $file);
         return substr($file, strpos($file, WOOBEWOO_CS_PLUG_NAME));
     }
 

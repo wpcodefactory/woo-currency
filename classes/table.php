@@ -75,7 +75,7 @@ abstract class WooBeWoo_CS_Table {
 			throw new Exception('Unknown table ['. esc_attr($table). ']');
 		}
 		if(!isset($instances[$table])) {
-			$class = toeGetClassNameWcu( 'table' . strFirstUp( $table ) );
+			$class = woobewoo_cs_toe_get_class_name( 'table' . strFirstUp( $table ) );
 			if(class_exists($class))
 				$instances[$table] = new $class();
 			else
@@ -142,7 +142,7 @@ abstract class WooBeWoo_CS_Table {
 					$row = array();
 					foreach($field as $k => $v) {
 						if(isset($this->_fields[$k])) {
-							$row[$k] = toeCreateObjWcu(
+							$row[$k] = woobewoo_cs_toe_create_obj(
 								'WooBeWoo_CS_Field',
 								array(
 									$this->_fields[$k]->name,
@@ -467,7 +467,7 @@ abstract class WooBeWoo_CS_Table {
 	 * @return object $this - pointer to current object
 	 */
 	protected function _addField($name, $html = 'text', $type = 'other', $default = '', $label = '', $maxlen = 0, $dbAdapt = '', $htmlAdapt = '', $description = '') {
-		$this->_fields[$name] = toeCreateObjWcu('WooBeWoo_CS_Field', array($name, $html, $type, $default, $label, $maxlen, $dbAdapt, $htmlAdapt, $description));
+		$this->_fields[$name] = woobewoo_cs_toe_create_obj('WooBeWoo_CS_Field', array($name, $html, $type, $default, $label, $maxlen, $dbAdapt, $htmlAdapt, $description));
 		return $this;
 	}
 

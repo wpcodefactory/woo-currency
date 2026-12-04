@@ -61,9 +61,9 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	 */
 	public function getModDir() {
 		if(empty($this->_externalDir)) {
-			return WOOBEWOO_CS_MODULES_DIR. $this->getCode(). DS;
+			return WOOBEWOO_CS_MODULES_DIR. $this->getCode(). WOOBEWOO_CS_DS;
 		} else {
-			return $this->_externalDir. $this->getCode(). DS;
+			return $this->_externalDir. $this->getCode(). WOOBEWOO_CS_DS;
 		}
 	}
 
@@ -79,8 +79,14 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 			return $this->_externalPath. $this->getCode(). '/';
 		}
 	}
+
+	/**
+	 * getModRealDir.
+	 *
+	 * @version 2.4.3
+	 */
 	public function getModRealDir() {
-		return dirname(__FILE__). DS;
+		return dirname(__FILE__). WOOBEWOO_CS_DS;
 	}
 	public function setExternalDir($dir) {
 		$this->_externalDir = $dir;
@@ -142,6 +148,12 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 		}
 		return $this->_controller;
 	}
+
+	/**
+	 * _createController.
+	 *
+	 * @version 2.4.3
+	 */
 	protected function _createController() {
 		if(!file_exists($this->getModDir(). 'controller.php')) {
 			return false;	// EXCEPTION!!!
@@ -149,8 +161,8 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 		if($this->_controller) return true;
 		if(file_exists($this->getModDir(). 'controller.php')) {
 			$className = '';
-			if(importWcu($this->getModDir(). 'controller.php')) {
-				$className = toeGetClassNameWcu($this->getCode(). 'Controller');
+			if(woobewoo_cs_import($this->getModDir(). 'controller.php')) {
+				$className = woobewoo_cs_toe_get_class_name($this->getCode(). 'Controller');
 			}
 			if(!empty($className)) {
 				$this->_controller = new $className($this->getCode());
@@ -183,7 +195,7 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 		if ($this->_helper) return true;
 		if (file_exists($this->getModDir().'helper.php')) {
 			$helper = $this->getCode().'Helper';
-			importClassWcu($helper, $this->getModDir(). 'helper.php');
+			woobewoo_cs_import_class($helper, $this->getModDir(). 'helper.php');
 			if (class_exists($helper)) {
 				$this->_helper = new $helper($this->_code);
 				$this->_helper->init();

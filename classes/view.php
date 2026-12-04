@@ -46,8 +46,8 @@ abstract class WooBeWoo_CS_View extends WooBeWoo_CS_Base_Object {
 	public function getPath($tpl) {
 		$path = '';
 		$parentModule = WooBeWoo_CS_Frame::_()->getModule( $this->_code );
-		if(file_exists($parentModule->getModDir(). 'views'. DS. 'tpl'. DS. $tpl. '.php')) { //Then try to find it in module directory
-			$path = $parentModule->getModDir(). DS. 'views'. DS. 'tpl'. DS. $tpl. '.php';
+		if(file_exists($parentModule->getModDir(). 'views'. WOOBEWOO_CS_DS. 'tpl'. WOOBEWOO_CS_DS. $tpl. '.php')) { //Then try to find it in module directory
+			$path = $parentModule->getModDir(). WOOBEWOO_CS_DS. 'views'. WOOBEWOO_CS_DS. 'tpl'. WOOBEWOO_CS_DS. $tpl. '.php';
 		}
 		return $path;
 	}

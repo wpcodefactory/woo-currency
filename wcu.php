@@ -39,37 +39,41 @@ add_action(
 
 /**
  * Connect all required core classes.
+ *
+ * @version 2.4.3
  */
-importClassWcu( 'WooBeWoo_CS_Db' );
-importClassWcu( 'WooBeWoo_CS_Installer' );
-importClassWcu( 'WooBeWoo_CS_Base_Object' );
-importClassWcu( 'WooBeWoo_CS_Module' );
-importClassWcu( 'WooBeWoo_CS_Model' );
-importClassWcu( 'WooBeWoo_CS_View' );
-importClassWcu( 'WooBeWoo_CS_Controller' );
-importClassWcu( 'WooBeWoo_CS_Helper' );
-importClassWcu( 'WooBeWoo_CS_Dispatcher' );
-importClassWcu( 'WooBeWoo_CS_Field' );
-importClassWcu( 'WooBeWoo_CS_Table' );
-importClassWcu( 'WooBeWoo_CS_Frame' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Db' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Installer' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Base_Object' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Module' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Model' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_View' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Controller' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Helper' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Dispatcher' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Field' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Table' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Frame' );
 
 /**
  * Deprecated.
  *
+ * @version 2.4.3
+ *
  * @deprecated since version 1.0.1.
  */
-importClassWcu( 'WooBeWoo_CS_Lang' );
-importClassWcu( 'WooBeWoo_CS_Req' );
-importClassWcu( 'WooBeWoo_CS_Uri' );
-importClassWcu( 'WooBeWoo_CS_Html' );
-importClassWcu( 'WooBeWoo_CS_Response' );
-importClassWcu( 'WooBeWoo_CS_Field_Adapter' );
-importClassWcu( 'WooBeWoo_CS_Validator' );
-importClassWcu( 'WooBeWoo_CS_Errors' );
-importClassWcu( 'WooBeWoo_CS_Utils' );
-importClassWcu( 'WooBeWoo_CS_Mod_Installer' );
-importClassWcu( 'WooBeWoo_CS_Installer_Db_Updater' );
-importClassWcu( 'WooBeWoo_CS_Date' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Lang' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Req' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Uri' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Html' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Response' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Field_Adapter' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Validator' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Errors' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Utils' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Mod_Installer' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Installer_Db_Updater' );
+woobewoo_cs_import_class( 'WooBeWoo_CS_Date' );
 
 /**
  * Register activation/deactivation/uninstall hooks.

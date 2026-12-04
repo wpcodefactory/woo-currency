@@ -26,8 +26,8 @@ if ( ! function_exists( 'strFirstUp' ) ) {
  *
  * @version 2.4.3
  */
-if ( ! function_exists( 'dateToTimestampWcu' ) ) {
-	function dateToTimestampWcu( $date ) {
+if ( ! function_exists( 'woobewoo_cs_date_to_timestamp' ) ) {
+	function woobewoo_cs_date_to_timestamp( $date ) {
 		if ( empty( $a ) ) {
 			return false;
 		}
@@ -59,10 +59,12 @@ if ( ! function_exists( 'getRandName' ) ) {
 }
 
 /**
- * importWcu.
+ * woobewoo_cs_import.
+ *
+ * @version 2.4.3
  */
-if ( ! function_exists( 'importWcu' ) ) {
-	function importWcu( $path ) {
+if ( ! function_exists( 'woobewoo_cs_import' ) ) {
+	function woobewoo_cs_import( $path ) {
 		if ( file_exists( $path ) ) {
 			require $path;
 			return true;
@@ -84,12 +86,12 @@ if ( ! function_exists( 'setDefaultParams' ) ) {
 }
 
 /**
- * importClassWcu.
+ * woobewoo_cs_import_class.
  *
  * @version 2.4.3
  */
-if ( ! function_exists( 'importClassWcu' ) ) {
-	function importClassWcu( $class, $path = '' ) {
+if ( ! function_exists( 'woobewoo_cs_import_class' ) ) {
+	function woobewoo_cs_import_class( $class, $path = '' ) {
 		if ( ! class_exists( $class ) ) {
 			if ( ! $path ) {
 				$classFile = $class;
@@ -105,7 +107,7 @@ if ( ! function_exists( 'importClassWcu' ) ) {
 				}
 				$path = WOOBEWOO_CS_CLASSES_DIR . $classFile . '.php';
 			}
-			return importWcu( $path );
+			return woobewoo_cs_import( $path );
 		}
 		return false;
 	}
@@ -119,8 +121,8 @@ if ( ! function_exists( 'importClassWcu' ) ) {
  * @param string $class preferred class name
  * @return string existing class name
  */
-if ( ! function_exists( 'toeGetClassNameWcu' ) ) {
-	function toeGetClassNameWcu( $class ) {
+if ( ! function_exists( 'woobewoo_cs_toe_get_class_name' ) ) {
+	function woobewoo_cs_toe_get_class_name( $class ) {
 		if ( class_exists( $class ) || 0 === strpos( $class, 'WooBeWoo_CS_' ) ) {
 			return $class;
 		}
@@ -145,13 +147,15 @@ if ( ! function_exists( 'toeGetClassNameWcu' ) ) {
 /**
  * Create object of specified class.
  *
+ * @version 2.4.3
+ *
  * @param string $class class that you want to create
  * @param array $params array of arguments for class __construct function
  * @return object new object of specified class
  */
-if ( ! function_exists( 'toeCreateObjWcu' ) ) {
-	function toeCreateObjWcu( $class, $params ) {
-		$className = toeGetClassNameWcu( $class );
+if ( ! function_exists( 'woobewoo_cs_toe_create_obj' ) ) {
+	function woobewoo_cs_toe_create_obj( $class, $params ) {
+		$className = woobewoo_cs_toe_get_class_name( $class );
 		$obj       = null;
 		if ( class_exists( 'ReflectionClass' ) ) {
 			$reflection = new ReflectionClass( $className );
@@ -171,12 +175,12 @@ if ( ! function_exists( 'toeCreateObjWcu' ) ) {
 /**
  * Redirect user to specified location. Be advised that it should redirect even if headers already sent.
  *
- * @version 2.4.0
+ * @version 2.4.3
  *
  * @param string $url where page must be redirected
  */
-if ( ! function_exists( 'redirectWcu' ) ) {
-	function redirectWcu( $url ) {
+if ( ! function_exists( 'woobewoo_cs_redirect' ) ) {
+	function woobewoo_cs_redirect( $url ) {
 		if ( headers_sent() ) {
 			echo '<script type="text/javascript"> document.location.href = "' . esc_url_raw( $url ) . '"; </script>';
 		} else {
@@ -267,8 +271,8 @@ if ( ! function_exists( 'json_encode_utf_normal' ) ) {
  * @param array $d $_POST array
  * @return array
  */
-if ( ! function_exists( 'prepareParamsWcu' ) ) {
-	function prepareParamsWcu( &$d = array(), &$options = array() ) {
+if ( ! function_exists( 'woobewoo_cs_prepare_params' ) ) {
+	function woobewoo_cs_prepare_params( &$d = array(), &$options = array() ) {
 		if ( ! empty( $d['params'] ) ) {
 			if ( isset( $d['params']['options'] ) ) {
 				$options = $d['params']['options'];
@@ -293,7 +297,7 @@ if ( ! function_exists( 'prepareParamsWcu' ) ) {
 		}
 		if ( isset( $d['code'] ) ) {
 			if ( $d['code'] == '' ) {
-				$d['code'] = prepareFieldCodeWcu( $d['label'] ) . '_' . wp_rand( 0, 9999999 );
+				$d['code'] = woobewoo_cs_prepare_field_code( $d['label'] ) . '_' . wp_rand( 0, 9999999 );
 			}
 		}
 		return $d;
@@ -301,12 +305,12 @@ if ( ! function_exists( 'prepareParamsWcu' ) ) {
 }
 
 /**
- * prepareFieldCodeWcu.
+ * woobewoo_cs_prepare_field_code.
  *
- * @version 2.4.0
+ * @version 2.4.3
  */
-if ( ! function_exists( 'prepareFieldCodeWcu' ) ) {
-	function prepareFieldCodeWcu( $string ) {
+if ( ! function_exists( 'woobewoo_cs_prepare_field_code' ) ) {
+	function woobewoo_cs_prepare_field_code( $string ) {
 		$string = preg_replace( '/[^a-zA-Z0-9\s]/', ' ', $string );
 		$string = preg_replace( '/\s+/', ' ', $string );
 		$string = preg_replace( '/ /', '', $string );

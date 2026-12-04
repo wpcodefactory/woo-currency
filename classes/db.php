@@ -115,12 +115,12 @@ class WooBeWoo_CS_Db {
 	/**
 	 * timeToDate.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
     static public function timeToDate($timestamp = 0) {
         if($timestamp) {
             if(!is_numeric($timestamp))
-                $timestamp = dateToTimestampWcu($timestamp);
+                $timestamp = woobewoo_cs_date_to_timestamp($timestamp);
             return gmdate('Y-m-d', $timestamp);
         } else {
             return gmdate('Y-m-d');
@@ -134,9 +134,9 @@ class WooBeWoo_CS_Db {
 	 */
     static public function dateToTime($date) {
         if(empty($date)) return '';
-        if(strpos($date, WOOBEWOO_CS_DATE_DL)) return dateToTimestampWcu($date);
+        if(strpos($date, WOOBEWOO_CS_DATE_DL)) return woobewoo_cs_date_to_timestamp($date);
         $arr = explode('-', $date);
-        return dateToTimestampWcu($arr[2]. WOOBEWOO_CS_DATE_DL. $arr[1]. WOOBEWOO_CS_DATE_DL. $arr[0]);
+        return woobewoo_cs_date_to_timestamp($arr[2]. WOOBEWOO_CS_DATE_DL. $arr[1]. WOOBEWOO_CS_DATE_DL. $arr[0]);
     }
     static public function exist($table, $column = '', $value = '') {
         if(empty($column) && empty($value)) {       //Check if table exist

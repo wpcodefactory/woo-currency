@@ -66,7 +66,7 @@ class WooBeWoo_CS_Response {
 			$redirectData['wcuMsgs'] = $this->messages;
 		}
 
-		return redirectWcu( $redirectUrl . ( strpos( $redirectUrl, '?' ) ? '&' : '?' ) . http_build_query( $redirectData ) );
+		return woobewoo_cs_redirect( $redirectUrl . ( strpos( $redirectUrl, '?' ) ? '&' : '?' ) . http_build_query( $redirectData ) );
 	}
 
 	public function error() {

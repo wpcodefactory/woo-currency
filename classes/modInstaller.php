@@ -12,19 +12,20 @@ defined( 'ABSPATH' ) || exit;
 class WooBeWoo_CS_Mod_Installer {
     static private $_current = array();
     /**
-     * Install new WooBeWoo_CS_Module into plugin
+     * Install new WooBeWoo_CS_Module into plugin.
+     *
+     * @version 2.4.3
+     *
      * @param string $module new WooBeWoo_CS_Module data (@see classes/tables/modules.php)
      * @param string $path path to the main plugin file from what module is installed
      * @return bool true - if install success, else - false
-     *
-     * @version 2.4.3
      */
     static public function install($module, $path) {
         $exPlugDest = explode('plugins', $path);
         if(!empty($exPlugDest[1])) {
-            $module['ex_plug_dir'] = str_replace(DS, '', $exPlugDest[1]);
+            $module['ex_plug_dir'] = str_replace(WOOBEWOO_CS_DS, '', $exPlugDest[1]);
         }
-        $path = $path. DS. $module['code'];
+        $path = $path. WOOBEWOO_CS_DS. $module['code'];
         if(!empty($module) && !empty($path) && is_dir($path)) {
             if(self::isModule($path)) {
                 $filesMoved = false;
@@ -74,9 +75,9 @@ class WooBeWoo_CS_Mod_Installer {
         if(!empty($module['ex_plug_dir']))
             $moduleLocationDir = WooBeWoo_CS_Utils::getPluginDir( $module['ex_plug_dir'] );
         if(is_dir($moduleLocationDir. $module['code'])) {
-            $moduleClass = toeGetClassNameWcu($module['code']);
+            $moduleClass = woobewoo_cs_toe_get_class_name($module['code']);
 			if(!class_exists($moduleClass)) {
-				importClassWcu($moduleClass, $moduleLocationDir. $module['code']. DS. 'mod.php');
+				woobewoo_cs_import_class($moduleClass, $moduleLocationDir. $module['code']. WOOBEWOO_CS_DS. 'mod.php');
 			}
             $moduleObj = new $moduleClass($module);
             if($moduleObj) {
@@ -135,9 +136,9 @@ class WooBeWoo_CS_Mod_Installer {
             $plug = $plug[0];
         }
         $locations['plugPath'] = plugin_basename( trim( $plug ) );
-        $locations['plugDir'] = dirname(WP_PLUGIN_DIR. DS. $locations['plugPath']);
-		$locations['plugMainFile'] = WP_PLUGIN_DIR. DS. $locations['plugPath'];
-        $locations['xmlPath'] = $locations['plugDir']. DS. 'install.xml';
+        $locations['plugDir'] = dirname(WP_PLUGIN_DIR. WOOBEWOO_CS_DS. $locations['plugPath']);
+		$locations['plugMainFile'] = WP_PLUGIN_DIR. WOOBEWOO_CS_DS. $locations['plugPath'];
+        $locations['xmlPath'] = $locations['plugDir']. WOOBEWOO_CS_DS. 'install.xml';
         return $locations;
     }
 
@@ -310,8 +311,8 @@ class WooBeWoo_CS_Mod_Installer {
      * @version 2.4.3
      */
     static protected  function _uninstallTables($module) {
-        if(is_dir(WOOBEWOO_CS_MODULES_DIR. $module['code']. DS. 'tables')) {
-            $tableFiles = WooBeWoo_CS_Utils::getFilesList(WOOBEWOO_CS_MODULES_DIR. $module['code']. DS. 'tables');
+        if(is_dir(WOOBEWOO_CS_MODULES_DIR. $module['code']. WOOBEWOO_CS_DS. 'tables')) {
+            $tableFiles = WooBeWoo_CS_Utils::getFilesList(WOOBEWOO_CS_MODULES_DIR. $module['code']. WOOBEWOO_CS_DS. 'tables');
             if(!empty($tableNames)) {
                 foreach($tableFiles as $file) {
                     $tableName = str_replace('.php', '', $file);
@@ -328,12 +329,12 @@ class WooBeWoo_CS_Mod_Installer {
      */
     static public function _installTables($module, $action = 'install') {
 		$modDir = empty($module['ex_plug_dir']) ? 
-            WOOBEWOO_CS_MODULES_DIR. $module['code']. DS :
-            WooBeWoo_CS_Utils::getPluginDir($module['ex_plug_dir']). $module['code']. DS;
+            WOOBEWOO_CS_MODULES_DIR. $module['code']. WOOBEWOO_CS_DS :
+            WooBeWoo_CS_Utils::getPluginDir($module['ex_plug_dir']). $module['code']. WOOBEWOO_CS_DS;
         if(is_dir($modDir. 'tables')) {
             $tableFiles = WooBeWoo_CS_Utils::getFilesList($modDir. 'tables');
             if(!empty($tableFiles)) {
-                WooBeWoo_CS_Frame::_()->extractTables($modDir. 'tables'. DS);
+                WooBeWoo_CS_Frame::_()->extractTables($modDir. 'tables'. WOOBEWOO_CS_DS);
                 foreach($tableFiles as $file) {
                     $tableName = str_replace('.php', '', $file);
                     if(WooBeWoo_CS_Frame::_()->getTable($tableName))

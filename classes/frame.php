@@ -41,8 +41,13 @@ class WooBeWoo_CS_Frame {
 	private $_res    = null;
 	private $_orders = array();
 
+	/**
+	 * __construct.
+	 *
+	 * @version 2.4.3
+	 */
 	public function __construct() {
-		$this->_res = toeCreateObjWcu( 'response', array() );
+		$this->_res = woobewoo_cs_toe_create_obj( 'response', array() );
 	}
 
 	/**
@@ -121,12 +126,12 @@ class WooBeWoo_CS_Frame {
 				if ( is_dir( $moduleLocationDir . $code ) ) {
 					$this->_allModules[ $m['code'] ] = 1;
 					if ( (bool) $m['active'] ) {
-						$moduleClass = toeGetClassNameWcu( $code );
-						importClassWcu( $moduleClass, $moduleLocationDir . $code . DS . 'mod.php' );
+						$moduleClass = woobewoo_cs_toe_get_class_name( $code );
+						woobewoo_cs_import_class( $moduleClass, $moduleLocationDir . $code . WOOBEWOO_CS_DS . 'mod.php' );
 						if ( class_exists( $moduleClass ) ) {
 							$this->_modules[ $code ] = new $moduleClass( $m );
-							if ( is_dir( $moduleLocationDir . $code . DS . 'tables' ) ) {
-								$this->_extractTables( $moduleLocationDir . $code . DS . 'tables' . DS );
+							if ( is_dir( $moduleLocationDir . $code . WOOBEWOO_CS_DS . 'tables' ) ) {
+								$this->_extractTables( $moduleLocationDir . $code . WOOBEWOO_CS_DS . 'tables' . WOOBEWOO_CS_DS );
 							}
 						}
 					}
@@ -356,7 +361,7 @@ class WooBeWoo_CS_Frame {
 	 * @version 2.4.3
 	 */
 	protected function _extractTable( $tableName, $tablesDir = WOOBEWOO_CS_TABLES_DIR ) {
-		importClassWcu( 'noClassNameHere', $tablesDir . $tableName . '.php' );
+		woobewoo_cs_import_class( 'noClassNameHere', $tablesDir . $tableName . '.php' );
 		$this->_tables[ $tableName ] = WooBeWoo_CS_Table::_( $tableName );
 	}
 

@@ -32,9 +32,9 @@ class WooBeWoo_CS_Lang {
 		if(isset($d['dir']) && !empty($d['dir']))
 			$langDirPath = $d['dir'];
 		else if(isset($d['langWcu']) && !empty($d['langWcu']))
-			$langDirPath = WOOBEWOO_CS_LANG_DIR. $d['langWcu']. DS;
+			$langDirPath = WOOBEWOO_CS_LANG_DIR. $d['langWcu']. WOOBEWOO_CS_DS;
 		else
-			$langDirPath = WOOBEWOO_CS_LANG_DIR. WOOBEWOO_CS_WPLANG. DS;
+			$langDirPath = WOOBEWOO_CS_LANG_DIR. WOOBEWOO_CS_WPLANG. WOOBEWOO_CS_DS;
 
 		if(is_dir($langDirPath)) {
 			$dh = opendir($langDirPath);

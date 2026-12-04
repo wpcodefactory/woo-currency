@@ -22,8 +22,8 @@ if ( ! defined( 'WPLANG' ) || '' === (string) WPLANG ) {
 	define( 'WOOBEWOO_CS_WPLANG', WPLANG );
 }
 
-if ( ! defined( 'DS' ) ) {
-	define( 'DS', DIRECTORY_SEPARATOR );
+if ( ! defined( 'WOOBEWOO_CS_DS' ) ) {
+	define( 'WOOBEWOO_CS_DS', DIRECTORY_SEPARATOR );
 }
 
 /**
@@ -33,16 +33,16 @@ if ( ! defined( 'DS' ) ) {
  */
 define( 'WOOBEWOO_CS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WOOBEWOO_CS_PLUG_NAME', basename( WOOBEWOO_CS_DIR ) );
-define( 'WOOBEWOO_CS_TPL_DIR', WOOBEWOO_CS_DIR . 'tpl' . DS );
-define( 'WOOBEWOO_CS_CLASSES_DIR', WOOBEWOO_CS_DIR . 'classes' . DS );
-define( 'WOOBEWOO_CS_TABLES_DIR', WOOBEWOO_CS_CLASSES_DIR . 'tables' . DS );
-define( 'WOOBEWOO_CS_HELPERS_DIR', WOOBEWOO_CS_CLASSES_DIR . 'helpers' . DS );
-define( 'WOOBEWOO_CS_LANG_DIR', WOOBEWOO_CS_DIR . 'languages' . DS );
-define( 'WOOBEWOO_CS_IMG_DIR', WOOBEWOO_CS_DIR . 'img' . DS );
-define( 'WOOBEWOO_CS_TEMPLATES_DIR', WOOBEWOO_CS_DIR . 'templates' . DS );
-define( 'WOOBEWOO_CS_MODULES_DIR', WOOBEWOO_CS_DIR . 'modules' . DS );
-define( 'WOOBEWOO_CS_FILES_DIR', WOOBEWOO_CS_DIR . 'files' . DS );
-define( 'WOOBEWOO_CS_ADMIN_DIR', ABSPATH . 'wp-admin' . DS );
+define( 'WOOBEWOO_CS_TPL_DIR', WOOBEWOO_CS_DIR . 'tpl' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_CLASSES_DIR', WOOBEWOO_CS_DIR . 'classes' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_TABLES_DIR', WOOBEWOO_CS_CLASSES_DIR . 'tables' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_HELPERS_DIR', WOOBEWOO_CS_CLASSES_DIR . 'helpers' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_LANG_DIR', WOOBEWOO_CS_DIR . 'languages' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_IMG_DIR', WOOBEWOO_CS_DIR . 'img' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_TEMPLATES_DIR', WOOBEWOO_CS_DIR . 'templates' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_MODULES_DIR', WOOBEWOO_CS_DIR . 'modules' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_FILES_DIR', WOOBEWOO_CS_DIR . 'files' . WOOBEWOO_CS_DS );
+define( 'WOOBEWOO_CS_ADMIN_DIR', ABSPATH . 'wp-admin' . WOOBEWOO_CS_DS );
 
 define( 'WOOBEWOO_CS_PLUGINS_URL', plugins_url() );
 define( 'WOOBEWOO_CS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -73,7 +73,7 @@ define( 'WOOBEWOO_CS_CURRENT', 'current' );
 define( 'WOOBEWOO_CS_EOL', "\n" );
 
 define( 'WOOBEWOO_CS_PLUGIN_INSTALLED', true );
-define( 'WOOBEWOO_CS_VERSION', '2.4.3-dev-202612041125' );
+define( 'WOOBEWOO_CS_VERSION', '2.4.3-dev-20261204-1435' );
 define( 'WOOBEWOO_CS_DEV_VER', 1 );
 define( 'WOOBEWOO_CS_USER', 'user' );
 

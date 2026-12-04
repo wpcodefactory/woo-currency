@@ -52,10 +52,16 @@ class WooBeWoo_CS_Utils {
 
 		return false;
 	}
+
+	/**
+	 * httpProtectDir.
+	 *
+	 * @version 2.4.3
+	 */
     static public function httpProtectDir($path) {
         $content = 'DENY FROM ALL';
-        if(strrpos($path, DS) != strlen($path))
-            $path .= DS;
+        if(strrpos($path, WOOBEWOO_CS_DS) != strlen($path))
+            $path .= WOOBEWOO_CS_DS;
         if(file_put_contents($path. '.htaccess', $content)) {
             return true;
         }
@@ -191,6 +197,8 @@ class WooBeWoo_CS_Utils {
 	}
     /**
      * Retrives list of directories ()
+     *
+     * @version 2.4.3
      */
     static public function getDirList($path) {
         $res = array();
@@ -199,20 +207,22 @@ class WooBeWoo_CS_Utils {
             foreach($files as $f) {
                 if($f == '.' || $f == '..' || $f == '.svn') continue;
                 if(!is_dir($path. $f))                      continue;
-                $res[$f] = array('path' => $path. $f. DS);
+                $res[$f] = array('path' => $path. $f. WOOBEWOO_CS_DS);
             }
         }
         return $res;
     }
     /**
      * Retrives list of files
+     *
+     * @version 2.4.3
      */
     static public function getFilesList($path) {
         $files = array();
         if(is_dir($path)){
             $dirHandle = opendir($path);
             while(($file = readdir($dirHandle)) !== false) {
-                if($file != '.' && $file != '..' && $f != '.svn' && is_file($path. DS. $file)) {
+                if($file != '.' && $file != '..' && $f != '.svn' && is_file($path. WOOBEWOO_CS_DS. $file)) {
                     $files[] = $file;
                 }
             }
@@ -249,9 +259,11 @@ class WooBeWoo_CS_Utils {
      * Retrive full directory of plugin
      * @param string $name - plugin name
      * @return string full path in file system to plugin directory
+     *
+     * @version 2.4.3
      */
     static public function getPluginDir($name = '') {
-        return WP_PLUGIN_DIR. DS. $name. DS;
+        return WP_PLUGIN_DIR. WOOBEWOO_CS_DS. $name. WOOBEWOO_CS_DS;
     }
 
     /**
