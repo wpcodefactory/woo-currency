@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Installer Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -24,7 +24,7 @@ class WooBeWoo_CS_Installer {
 	/**
 	 * init.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function init( $isUpdate = false ) {
 		global $wpdb;
@@ -93,7 +93,7 @@ class WooBeWoo_CS_Installer {
 	/**
 	 * setUsed.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function setUsed() {
 		update_option(WOOBEWOO_CS_DB_PREF. 'plug_was_used', 1);
@@ -102,7 +102,7 @@ class WooBeWoo_CS_Installer {
 	/**
 	 * isUsed.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function isUsed() {
 		return (int) get_option(WOOBEWOO_CS_DB_PREF. 'plug_was_used');
@@ -111,7 +111,7 @@ class WooBeWoo_CS_Installer {
 	/**
 	 * delete.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function delete() {
 		global $wpdb;
@@ -127,7 +127,7 @@ class WooBeWoo_CS_Installer {
 	/**
 	 * deactivate.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function deactivate() {
 		self::_updateOrdersCurrency();
@@ -136,7 +136,7 @@ class WooBeWoo_CS_Installer {
 	/**
 	 * _updateOrdersCurrency.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static private function _updateOrdersCurrency() {
 		$wcuCurrency = get_option('woocommerce_currency', 'USD');
@@ -179,7 +179,7 @@ class WooBeWoo_CS_Installer {
 	/**
 	 * update.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function update() {
 		global $wpdb;

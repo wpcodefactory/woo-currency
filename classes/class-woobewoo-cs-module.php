@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Module Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -32,7 +32,7 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	/**
 	 * __construct.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function __construct($d/*, $params = array()*/) {
 		$this->setTypeID($d['type_id']);
@@ -57,7 +57,7 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getModDir.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getModDir() {
 		if(empty($this->_externalDir)) {
@@ -70,7 +70,7 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getModPath.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getModPath() {
 		if(empty($this->_externalPath)) {
@@ -83,7 +83,7 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getModRealDir.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getModRealDir() {
 		return dirname(__FILE__). WOOBEWOO_CS_DS;
@@ -152,7 +152,7 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	/**
 	 * _createController.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _createController() {
 		$controllerClass = woobewoo_cs_toe_get_class_name( $this->getCode() . 'Controller' );
@@ -177,7 +177,7 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	/**
 	 * Method to call module helper if it exists.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @return class WooBeWoo_CS_Helper
 	 */
@@ -189,7 +189,7 @@ abstract class WooBeWoo_CS_Module extends WooBeWoo_CS_Base_Object {
 	/**
 	 * Method to create class of module helper
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @return class WooBeWoo_CS_Helper
 	 */

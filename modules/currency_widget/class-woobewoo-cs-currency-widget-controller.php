@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Widget_Controller Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Currency_Widget_Controller extends WooBeWoo_CS_Controller {
 	/**
 	 * getCurrencyRate.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrencyRate() {
 		$res = new WooBeWoo_CS_Response();
@@ -52,7 +52,7 @@ class WooBeWoo_CS_Currency_Widget_Controller extends WooBeWoo_CS_Controller {
 	/**
 	 * woobewoo_cs_get_currency_rates_list.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function woobewoo_cs_get_currency_rates_list() {
 		$res = new WooBeWoo_CS_Response();
@@ -101,7 +101,7 @@ class WooBeWoo_CS_Currency_Widget_Controller extends WooBeWoo_CS_Controller {
 	/**
 	 * getPermissions.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getPermissions() {
 		return array(

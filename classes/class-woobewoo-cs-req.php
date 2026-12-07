@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Req Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -26,7 +26,7 @@ class WooBeWoo_CS_Req {
 	/**
 	 * startSession.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function startSession() {
 		if(!WooBeWoo_CS_Utils::isSessionStarted()) {
@@ -42,7 +42,7 @@ class WooBeWoo_CS_Req {
 	 * @param mixed $default default value - will be returned if $name wasn't found
 	 *
 	 * @return mixed value of a variable, if didn't found - $default (NULL by default)
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 */
 	static public function getVar( $name, $from = 'all', $default = null ) {
@@ -120,7 +120,7 @@ class WooBeWoo_CS_Req {
     /**
      * setVar.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function setVar($name, $val, $in = 'input', $params = array()) {
         $in = strtolower($in);

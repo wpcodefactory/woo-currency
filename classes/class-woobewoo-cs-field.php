@@ -4,7 +4,7 @@
  *
  * @author woobewoo
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -89,7 +89,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * Set $value property.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * Sure - it is public and can be set directly, but it can be more
 	 * comfortable to use this method in future
@@ -144,7 +144,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * drawHtml.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function drawHtml($tag, $id) {
 		if(method_exists('WooBeWoo_CS_Html', $this->html)) {
@@ -188,7 +188,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * displayValue.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function displayValue( $echo = false ) {
 		$value = '';
@@ -252,7 +252,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * showValue.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function showValue() {
 		WooBeWoo_CS_Html::echo_escaped_html( $this->displayValue() );
@@ -261,7 +261,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * display.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function display($tag = 1, $id = 0) {
 		WooBeWoo_CS_Html::echo_escaped_html( $this->drawHtml($tag, $id) );
@@ -289,7 +289,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * Function to display userfields in front-end.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param string $name
 	 * @param mixed $fieldValue
@@ -335,7 +335,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * Check if the element exists in array.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param array $param
 	 */
@@ -389,7 +389,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * Displays the config options for given module.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param string $module
 	 * @param array $addDefaultOptions - if you want to add some additionsl options - specify it here
@@ -498,7 +498,7 @@ class WooBeWoo_CS_Field {
 	/**
 	 * displayConfig.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function displayConfig( $module ) {
 		WooBeWoo_CS_Html::echo_escaped_html( $this->drawConfig( $module ) );

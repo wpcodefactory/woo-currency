@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Promo Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -15,7 +15,7 @@ class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 	/**
 	 * __construct.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function __construct($d) {
 		parent::__construct($d);
@@ -26,7 +26,7 @@ class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 	/**
 	 * init.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function init() {
 		parent::init();
@@ -40,7 +40,7 @@ class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 	/**
 	 * checkAdminPromoNotices.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function checkAdminPromoNotices() {
 		if(!WooBeWoo_CS_Frame::_()->isAdminPlugOptsPage())	// Our notices - only for our plugin pages for now
@@ -181,7 +181,7 @@ class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 	/**
 	 * displayAdminFooter.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function displayAdminFooter() {
 		if(WooBeWoo_CS_Frame::_()->isAdminPlugPage()) {
@@ -243,7 +243,7 @@ class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 	/**
 	 * isPro.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function isPro() {
 		static $isPro;
@@ -270,7 +270,7 @@ class WooBeWoo_CS_Promo extends WooBeWoo_CS_Module {
 	/**
 	 * getProOptions.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getProOptions($returnBool = false) {
 		$proModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');

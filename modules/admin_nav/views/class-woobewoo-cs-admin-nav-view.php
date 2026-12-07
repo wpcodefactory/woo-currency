@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Admin_Nav_View Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -22,7 +22,7 @@ class WooBeWoo_CS_Admin_Nav_View extends WooBeWoo_CS_View {
 	/**
 	 * getBreadcrumbs.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getBreadcrumbs() {
 		$this->assign('breadcrumbsList', WooBeWoo_CS_Dispatcher::applyFilters('mainBreadcrumbs', $this->getModule()->getBreadcrumbsList()));

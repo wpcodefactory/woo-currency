@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Switcher Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 	/**
 	 * init.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function init() {
 		parent::init();
@@ -40,7 +40,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 	/**
 	 * showModule.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function showModule() {
 		if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
@@ -52,7 +52,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 	/**
 	 * Display main module functionality.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param array $previewOptions
 	 * @param bool  $isShortcode
@@ -177,7 +177,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 	/**
 	 * getOptionsParams.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getOptionsParams() {
 		$fontFamilyList = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getFontFamilyList();
@@ -1459,7 +1459,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 	/**
 	 * getCurrencyModule.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrencyModule() {
 		return WooBeWoo_CS_Frame::_()->getModule( 'currency' );

@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Lang Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -25,7 +25,7 @@ class WooBeWoo_CS_Lang {
 	/**
 	 * extract.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function extract($d = array('dir' => '', 'langWcu' => '')) {
 		$data = array();

@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Model Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 	/**
 	 * saveCurrencies.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param $data
 	 *
@@ -54,7 +54,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 	/**
 	 * getCurrencies.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrencies() {
 		if (!is_null(self::$savedCurrencies)) {
@@ -126,7 +126,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 	/**
 	 * getCurrencyPrice.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrencyPrice($price, $product = null) {
 		$module           = $this->getModule();
@@ -211,7 +211,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 	/**
 	 * getCurrencyRate.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @todo Is `ratesapi` the same as `ecb`?
 	 */
@@ -280,7 +280,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 	/**
 	 * saveOptions.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function saveOptions($options) {
 		return update_option($this->getModule()->optionsDbOpt, woobewoo_cs_esc_html_recursively($options));
@@ -319,7 +319,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 	/**
 	 * _fileGetContentsCurl.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function _fileGetContentsCurl( $url ) {
 		$response = wp_remote_get(

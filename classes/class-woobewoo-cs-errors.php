@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Errors Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -33,7 +33,7 @@ class WooBeWoo_CS_Errors {
     /**
      * setSession.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function setSession($error) {
         $sesErrors = self::getSession();
@@ -48,7 +48,7 @@ class WooBeWoo_CS_Errors {
     /**
      * init.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function init() {
         $wcuErrors = WooBeWoo_CS_Req::getVar('wcuErrors');
@@ -92,7 +92,7 @@ class WooBeWoo_CS_Errors {
     /**
      * getSession.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function getSession() {
         return WooBeWoo_CS_Req::getVar('sesErrors', 'session');
@@ -100,7 +100,7 @@ class WooBeWoo_CS_Errors {
     /**
      * clearSession.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function clearSession() {
         WooBeWoo_CS_Req::clearVar('sesErrors', 'session');

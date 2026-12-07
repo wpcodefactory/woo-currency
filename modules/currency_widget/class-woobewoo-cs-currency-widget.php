@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Widget Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 	/**
 	 * init.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function init() {
         parent::init();
@@ -33,7 +33,7 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 	/**
 	 * registerWidget.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function registerWidget() {
 		register_widget('WooBeWoo_CS_Currency_Switcher_Widget');
@@ -43,7 +43,7 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 	/**
 	 * drawSwitcherWidget.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function drawSwitcherWidget($atts) {
 		if (
@@ -69,7 +69,7 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 	/**
 	 * drawConverterWidget.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function drawConverterWidget($atts) {
 		if (
@@ -98,7 +98,7 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 	/**
 	 * drawRatesWidget.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function drawRatesWidget($atts) {
 		if (

@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_User Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -20,7 +20,7 @@ class WooBeWoo_CS_User extends WooBeWoo_CS_Module {
     /**
      * isAdmin.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     public function isAdmin() {
 		if(!function_exists('wp_get_current_user')) {
@@ -32,7 +32,7 @@ class WooBeWoo_CS_User extends WooBeWoo_CS_Module {
 	/**
 	 * getCurrentUserPosition.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrentUserPosition() {
 		if($this->isAdmin())
@@ -53,7 +53,7 @@ class WooBeWoo_CS_User extends WooBeWoo_CS_Module {
 	/**
 	 * _loadUserData.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _loadUserData() {
 		if(!$this->_dataLoaded) {
@@ -67,7 +67,7 @@ class WooBeWoo_CS_User extends WooBeWoo_CS_Module {
 	/**
 	 * getAdminsList.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getAdminsList() {
 		global $wpdb;

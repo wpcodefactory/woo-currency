@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Admin Nav Breadcrumbs
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */

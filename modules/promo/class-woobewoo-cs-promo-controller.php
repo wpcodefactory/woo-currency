@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce -  WooBeWoo_CS_Promo_Controller Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Promo_Controller extends WooBeWoo_CS_Controller {
 	/**
 	 * sendContact.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function sendContact() {
 		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
@@ -88,7 +88,7 @@ class WooBeWoo_CS_Promo_Controller extends WooBeWoo_CS_Controller {
 	/**
 	 * addNoticeAction.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function addNoticeAction() {
 		check_ajax_referer( 'woobewoo_cs_ajax_nonce', '_wpnonce' );
@@ -123,7 +123,7 @@ class WooBeWoo_CS_Promo_Controller extends WooBeWoo_CS_Controller {
 	/**
 	 * getPermissions.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 * @see controller::getPermissions();
 	 */
 	public function getPermissions() {

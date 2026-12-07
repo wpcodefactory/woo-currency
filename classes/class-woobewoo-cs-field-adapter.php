@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Field_Adapter Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -24,7 +24,7 @@ class WooBeWoo_CS_Field_Adapter {
     /**
      * Executes field Adaption process.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      *
      * @param object type field or value $fieldOrValue if DB adaption - this must be a value of field, elase if html - field object
      */
@@ -63,7 +63,7 @@ class WooBeWoo_CS_Field_Adapter {
     /**
      * userFieldDestToDB.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function userFieldDestToDB($value) {
         return WooBeWoo_CS_Utils::jsonEncode($value);
@@ -71,7 +71,7 @@ class WooBeWoo_CS_Field_Adapter {
     /**
      * userFieldDestFromDB.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function userFieldDestFromDB($value) {
         return WooBeWoo_CS_Utils::jsonDecode($value);
@@ -80,7 +80,7 @@ class WooBeWoo_CS_Field_Adapter {
 	/**
 	 * taxDataHtml.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function taxDataHtml($field) {
         $listOfDest = array();
@@ -203,7 +203,7 @@ class WooBeWoo_CS_Field_Adapter {
     /**
      * Function to get extra field options
      *
-     * @version 2.4.3
+     * @version 2.5.0
      *
      * @param object $field
      * @return string
@@ -222,7 +222,7 @@ class WooBeWoo_CS_Field_Adapter {
     /**
      * Function to get field params.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      * 
      * @param object $params 
      */
@@ -264,7 +264,7 @@ class WooBeWoo_CS_Field_Adapter {
 	 * Save this in static var - to futher usage
 	 * @return array with countries
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function getCachedCountries($clearCache = false) {
 		if(empty(self::$countries) || $clearCache)
@@ -275,7 +275,7 @@ class WooBeWoo_CS_Field_Adapter {
 	 * Save this in static var - to futher usage
 	 * @return array with states
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function getCachedStates($clearCache = false) {
 		if(empty(self::$states) || $clearCache)

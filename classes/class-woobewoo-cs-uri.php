@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Uri Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -18,7 +18,7 @@ class WooBeWoo_CS_Uri {
 	/**
 	 * fileToPageParam.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function fileToPageParam($file) {
         $file = str_replace(WOOBEWOO_CS_DS, '/', $file);
@@ -28,7 +28,7 @@ class WooBeWoo_CS_Uri {
 	/**
 	 * _.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function _( $params ) {
 		global $wp_rewrite;
@@ -101,7 +101,7 @@ class WooBeWoo_CS_Uri {
 	/**
 	 * mod.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function mod($name, $action = '', $data = NULL) {
         $params = array('mod' => $name);

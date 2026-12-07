@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Response Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -24,7 +24,7 @@ class WooBeWoo_CS_Response {
 	/**
 	 * getReqType.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getReqType() {
 		return WooBeWoo_CS_Req::getVar( 'reqType' );
@@ -54,7 +54,7 @@ class WooBeWoo_CS_Response {
 	/**
 	 * mainRedirect.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function mainRedirect( $redirectUrl = '' ) {
 		$redirectUrl  = empty( $redirectUrl ) ? WOOBEWOO_CS_SITE_URL : $redirectUrl;
@@ -92,7 +92,7 @@ class WooBeWoo_CS_Response {
 	/**
 	 * Alias for WooBeWoo_CS_Response::addError, @see addError method
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function pushError( $error, $key = '' ) {
 		return $this->addError( $error, $key );

@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -46,7 +46,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * Init method.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function init() {
 		parent::init();
@@ -222,7 +222,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getFormatLocalizedPrice.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getFormatLocalizedPrice( $formated, $price ) {
 		global $theorder, $post;
@@ -242,7 +242,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * setOrderRate.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function setOrderRate( $currencies ) {
 		global $theorder;
@@ -523,7 +523,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * convertCustomCurrencies.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param int|WC_Order $id Order or order ID.
 	 *
@@ -552,7 +552,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * controlPayPalSupportedCurrencies.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param int|WC_Order $id Order or order ID.
 	 *
@@ -592,7 +592,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * controlPrintfulCurrencies.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function controlPrintfulCurrencies( $id ) {
 		WooBeWoo_CS_Utils::updateOrderMeta($id, array('wcu_order_currency' => $this->getCurrentCurrency(), 'wcu_order_total' => $this->getCurrencyPrice(WC()->cart->get_total('edit'))));
@@ -723,7 +723,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * initCurrency.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function initCurrency() {
 		$currencies = $this->getCurrencies();
@@ -882,8 +882,8 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * get_gravity_forms_currency.
 	 *
-	 * @version 2.4.3
-	 * @since   2.4.3
+	 * @version 2.5.0
+	 * @since   2.5.0
 	 */
 	public function get_gravity_forms_currency( $currency ) {
 		return ! empty( $this->currentCurrency ) ? $this->currentCurrency : $currency;
@@ -930,7 +930,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getTotalCurrencyPrice.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getTotalCurrencyPrice($price, $order) {
 		if ( is_object( $order ) ) {
@@ -952,7 +952,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getCurrencyPrice.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrencyPrice($price, $product = null) {
 		if (is_checkout_pay_page()) {
@@ -1035,7 +1035,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * checkWoocommerceEmailActions.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function checkWoocommerceEmailActions($email_actions) {
 		global $post;
@@ -1062,8 +1062,8 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	 *
 	 * Supports both legacy post-based orders and HPOS order edit requests.
 	 *
-	 * @version 2.4.3
-	 * @since   2.4.3
+	 * @version 2.5.0
+	 * @since   2.5.0
 	 */
 	private function get_verified_order_update_post_id() {
 		if ( ! isset( $_POST['order_status'], $_POST['post_ID'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -1147,7 +1147,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * checkThePostOrder.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function checkThePostOrder($post) {
 		if (is_object($post) AND WooBeWoo_CS_Utils::isOrderType($post->ID)) {
@@ -1164,7 +1164,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * checkAdminActionPostOrder.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function checkAdminActionPostOrder() {
 		if ( ! isset( $_GET['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin screen load.
@@ -1224,7 +1224,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getCurrencyTabContent.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrencyTabContent() {
 		// Just make little notices here
@@ -1280,7 +1280,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getAllPagesListForSelect.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getAllPagesListForSelect() {
 		global $wpdb;
@@ -1299,7 +1299,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getAllPagesListForSelectByType.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getAllPagesListForSelectByType($type) {
 		global $wpdb;
@@ -1399,7 +1399,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getShowModule.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getShowModule($moduleName, $moduleIsPro = false) {
 		if ( !empty($moduleIsPro) && $moduleIsPro && WooBeWoo_CS_Frame::_()->getModule('options_pro') ) {
@@ -1438,7 +1438,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * drawModuleAjax.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function drawModuleAjax( $moduleName, $data, $isPro = false ) {
 		$moduleName = isset( $moduleName ) ? $moduleName : '';
@@ -1504,7 +1504,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getWcuOrderCurrency.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getWcuOrderCurrency( $orderId ) {
 		$currency = WooBeWoo_CS_Utils::getOrderMeta($orderId, 'wcu_order_currency');
@@ -1518,7 +1518,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getDefaultOptions.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getDefaultOptions() {
 
@@ -1554,7 +1554,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getOptionsParams.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getOptionsParams() {
 		// row_classes - specific classes for option row.
@@ -1745,7 +1745,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * getCurrencySymbolsList.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrencySymbolsList($isMerge = true) {
 		$currencySymbols = array(
@@ -1952,7 +1952,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * overrideWcWidgetLayeredNavFilters.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function overrideWcWidgetLayeredNavFilters() {
 		if (class_exists('WC_Widget_Layered_Nav_Filters')) {

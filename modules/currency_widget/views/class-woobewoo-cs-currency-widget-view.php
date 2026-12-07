@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Widget_View Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -19,7 +19,7 @@ class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 	/**
 	 * displayWidget.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function displayWidget($instance, $template) {
 		if(class_exists('WooCommerce')) {
@@ -95,7 +95,7 @@ class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 	/**
 	 * addCommonAdminAssets.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function addCommonAdminAssets() {
 		WooBeWoo_CS_Frame::_()->addStyle('wcu.widgets', $this->getModule()->getModPath(). 'css/wcu.widgets.css');
@@ -114,7 +114,7 @@ class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 	/**
 	 * getCurrenciesOpts.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCurrenciesOpts($template, $labelType, $showFlags) {
 		$currencies = WooBeWoo_CS_Frame::_()->getModule('currency')->getModel()->getCurrencies();

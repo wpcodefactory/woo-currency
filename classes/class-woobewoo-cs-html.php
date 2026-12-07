@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Html Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -439,7 +439,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * datepicker.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function datepicker($name, $params = array('attrs' => '', 'value' => '')) {
         if(isset($params['id']) && !empty($params['id']))
@@ -471,7 +471,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * img.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function img($src, $usePlugPath = 1, $params = array('width' => '', 'height' => '', 'attrs' => '')) {
         if($usePlugPath) $src = WOOBEWOO_CS_IMG_PATH. $src;
@@ -574,7 +574,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * ajaxfile.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function ajaxfile($name, $params = array('url' => '', 'value' => '', 'fid' => '', 'buttonName' => '', 'class' => '')) {
 		WooBeWoo_CS_Frame::_()->addScript('ajaxupload', WOOBEWOO_CS_JS_PATH. 'ajaxupload.js');
@@ -705,7 +705,7 @@ class WooBeWoo_CS_Html {
     /**
      * statesInput.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function statesInput($name, $params = array('value' => '', 'attrs' => '', 'notSelected' => true, 'id' => '', 'selectHtml' => '')) {
         if(empty($params['selectHtml']) || !method_exists(html, $params['selectHtml']))
@@ -761,7 +761,7 @@ class WooBeWoo_CS_Html {
     /**
      * countryList.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function countryList($name, $params = array('value' => '', 'attrs' => '', 'notSelected' => true)) {
         $params['notSelected'] = isset($params['notSelected']) ? $params['notSelected'] : true;
@@ -772,7 +772,7 @@ class WooBeWoo_CS_Html {
     /**
      * countryListMultiple.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function countryListMultiple($name, $params = array('value' => '', 'attrs' => '', 'notSelected' => true)) {
         if(!empty($params['value'])) {
@@ -792,7 +792,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * textFieldsDynamicTable.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function textFieldsDynamicTable($name, $params = array('value' => '', 'attrs' => '', 'options' => array())) {
         $res = '';
@@ -878,7 +878,7 @@ class WooBeWoo_CS_Html {
     /**
      * _loadCategoriesOptions.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static protected function _loadCategoriesOptions() {
         if(empty(self::$categoriesOptions)) {
@@ -893,7 +893,7 @@ class WooBeWoo_CS_Html {
     /**
      * _loadProductsOptions.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static protected function _loadProductsOptions() {
         if(empty(self::$productsOptions)) {
@@ -937,7 +937,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * capcha.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function capcha() {
 		return WooBeWoo_CS_Recapcha::_()->getHtml();
@@ -1001,7 +1001,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * fontsList.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function fontsList($name, $params = array('value' => '')) {
 		static $options = array();
@@ -1053,7 +1053,7 @@ class WooBeWoo_CS_Html {
 	/**
 	 * galleryBtn.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function galleryBtn($name, $params = array()) {
 		$galleryType = isset($params['galleryType']) ? $params['galleryType'] : 'all';

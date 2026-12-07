@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Pages_View Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -13,7 +13,7 @@ class WooBeWoo_CS_Pages_View extends WooBeWoo_CS_View {
     /**
      * displayDeactivatePage.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     public function displayDeactivatePage() {
         $this->assign('GET', WooBeWoo_CS_Req::get('get'));

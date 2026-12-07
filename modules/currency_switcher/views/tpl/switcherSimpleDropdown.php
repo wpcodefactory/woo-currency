@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - switcher Simple Dropdown
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 
 defined( 'ABSPATH' ) || exit;

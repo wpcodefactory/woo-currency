@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Filegenerator Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -26,7 +26,7 @@ class WooBeWoo_CS_Filegenerator {
     /**
      * getInstance.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function getInstance($filename, $data, $type) {
         $name = md5($filename. $data. $type);

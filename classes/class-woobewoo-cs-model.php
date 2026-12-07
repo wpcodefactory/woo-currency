@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Model Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -51,7 +51,7 @@ abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getModule.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getModule() {
 		return WooBeWoo_CS_Frame::_()->getModule( $this->_code );
@@ -110,7 +110,7 @@ abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getFromTbl.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getFromTbl($params = array()) {
 		$this->_lastGetCount = 0;
@@ -159,7 +159,7 @@ abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getCount.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getCount($params = array()) {
 		$tbl = isset($params['tbl']) ? $params['tbl'] : $this->_tbl;
@@ -176,7 +176,7 @@ abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
 	/**
 	 * _buildQuery.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _buildQuery($table = null) {
 		if(!$table)
@@ -198,7 +198,7 @@ abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
 	/**
 	 * removeGroup.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function removeGroup($ids) {
 		if(!is_array($ids))
@@ -220,7 +220,7 @@ abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
 	/**
 	 * delete.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function delete($params = array()) {
 		if(WooBeWoo_CS_Frame::_()->getTable( $this->_tbl )->delete( $params )) {
@@ -236,7 +236,7 @@ abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
 	/**
 	 * insert.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function insert($data) {
 		$data = $this->_dataSave($data, false);
@@ -265,7 +265,7 @@ abstract class WooBeWoo_CS_Model extends WooBeWoo_CS_Base_Object {
 	/**
 	 * update.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function update($data, $where) {
 		$data = $this->_dataSave($data, true);

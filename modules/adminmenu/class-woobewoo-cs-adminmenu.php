@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Adminmenu Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -16,7 +16,7 @@ class WooBeWoo_CS_Adminmenu extends WooBeWoo_CS_Module {
 	/**
 	 * init.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     public function init() {
         parent::init();
@@ -28,7 +28,7 @@ class WooBeWoo_CS_Adminmenu extends WooBeWoo_CS_Module {
 	/**
 	 * addSettingsLinkForPlug.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function addSettingsLinkForPlug($links) {
 		$mainLink = 'http://woobewoo.com/';
@@ -47,7 +47,7 @@ class WooBeWoo_CS_Adminmenu extends WooBeWoo_CS_Module {
 	/**
 	 * initMenu.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function initMenu() {
 		$mainCap = $this->getMainCap();
@@ -81,7 +81,7 @@ class WooBeWoo_CS_Adminmenu extends WooBeWoo_CS_Module {
 	/**
 	 * getMainLink.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getMainLink() {
 		return WooBeWoo_CS_Uri::_(array('baseUrl' => admin_url('admin.php'), 'page' => $this->getMainSlug()));
@@ -92,7 +92,7 @@ class WooBeWoo_CS_Adminmenu extends WooBeWoo_CS_Module {
 	/**
 	 * getMainCap.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getMainCap() {
 		return WooBeWoo_CS_Dispatcher::applyFilters('adminMenuAccessCap', $this->_mainCap);

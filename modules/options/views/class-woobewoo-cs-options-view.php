@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Options_View Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -75,7 +75,7 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View {
 	/**
 	 * getNewFeatures.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getNewFeatures() {
 		$res = array();
@@ -101,7 +101,7 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View {
 	/**
 	 * getAdminPage.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getAdminPage() {
 		$tabs = $this->getModule()->getTabs();
@@ -142,7 +142,7 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View {
 	/**
 	 * getTabContent.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getTabContent() {
 		WooBeWoo_CS_Frame::_()->addScript('admin.mainoptions', $this->getModule()->getModPath(). 'js/admin.mainoptions.js');
@@ -181,7 +181,7 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View {
 	/**
 	 * getSettingsTabContent.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getSettingsTabContent() {
 		WooBeWoo_CS_Frame::_()->addScript('admin.settings', $this->getModule()->getModPath(). 'js/admin.settings.js');

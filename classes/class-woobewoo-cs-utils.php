@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Utils Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Utils {
 	/**
 	 * jsonEncode.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function jsonEncode($arr) {
         return (is_array($arr) || is_object($arr)) ? woobewoo_cs_json_encode_utf_normal($arr) : woobewoo_cs_json_encode_utf_normal(array());
@@ -62,7 +62,7 @@ class WooBeWoo_CS_Utils {
 	/**
 	 * httpProtectDir.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function httpProtectDir($path) {
         $content = 'DENY FROM ALL';
@@ -76,7 +76,7 @@ class WooBeWoo_CS_Utils {
     /**
      * Copy all files from one directory ($source) to another ($destination)
      *
-     * @version 2.4.3
+     * @version 2.5.0
      *
      * @param string $source path to source directory
      * @params string $destination path to destination directory
@@ -151,7 +151,7 @@ class WooBeWoo_CS_Utils {
     /**
      * xmlNodeAttrsToArr.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function xmlNodeAttrsToArr($node) {
         $arr = array();
@@ -204,7 +204,7 @@ class WooBeWoo_CS_Utils {
     /**
      * Retrives list of directories ()
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function getDirList($path) {
         $res = array();
@@ -221,7 +221,7 @@ class WooBeWoo_CS_Utils {
     /**
      * Retrives list of files
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function getFilesList($path) {
         $files = array();
@@ -266,7 +266,7 @@ class WooBeWoo_CS_Utils {
      * @param string $name - plugin name
      * @return string full path in file system to plugin directory
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function getPluginDir($name = '') {
         return WP_PLUGIN_DIR. WOOBEWOO_CS_DS. $name. WOOBEWOO_CS_DS;
@@ -275,7 +275,7 @@ class WooBeWoo_CS_Utils {
     /**
      * getPluginPath.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function getPluginPath($name = '') {
         return plugins_url( $name . '/' );
@@ -292,7 +292,7 @@ class WooBeWoo_CS_Utils {
     /**
      * isThisCommercialEdition.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function isThisCommercialEdition() {
         /*$commercialModules = array('rating');
@@ -389,7 +389,7 @@ class WooBeWoo_CS_Utils {
     /**
      * Activate all CSP Plugins.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      *
      * @return NULL Check if it's site or multisite and activate.
      */
@@ -415,7 +415,7 @@ class WooBeWoo_CS_Utils {
     /**
      * Delete All CSP Plugins.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      *
      * @return NULL Check if it's site or multisite and decativate it.
      */
@@ -438,7 +438,7 @@ class WooBeWoo_CS_Utils {
 	/**
 	 * deactivatePlugin.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function deactivatePlugin() {
 		global $wpdb;
@@ -475,7 +475,7 @@ class WooBeWoo_CS_Utils {
 	/**
 	 * isPluginsPage.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function isPluginsPage() {
 		return (basename(WooBeWoo_CS_Req::getVar('SCRIPT_NAME', 'server')) === 'plugins.php');
@@ -723,7 +723,7 @@ class WooBeWoo_CS_Utils {
 	/**
 	 * getReferalUrl.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function getReferalUrl() {
 		// Simple for now
@@ -825,7 +825,7 @@ class WooBeWoo_CS_Utils {
 	/**
 	 * updateOrderMeta.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function updateOrderMeta( $orderId, $metas ) {
 		if (!self::isHPOS()) {
@@ -845,7 +845,7 @@ class WooBeWoo_CS_Utils {
 	/**
 	 * getOrderMeta.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function getOrderMeta( $orderId, $key, $flag = true ) {
 		if (!self::isHPOS()) {

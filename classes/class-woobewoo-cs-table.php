@@ -4,7 +4,7 @@
  *
  * @author woobewoo
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -67,7 +67,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * getInstance.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function getInstance($table = '') {
 		static $instances = array();
@@ -119,7 +119,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * fillFromDB.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function fillFromDB($id = 0, $where = '') {
 		$res = $this;
@@ -168,7 +168,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * Return table name.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param bool $transform need to transform to standard WP tables view or not
 	 * @return string table name
@@ -276,7 +276,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * get.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function get($fields = '*', $where = '', $tables = '', $return = 'all') {
 		if(!$tables) $tables = $this->_table. ' '. $this->_alias;
@@ -319,7 +319,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * store.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function store($data, $method = 'INSERT', $where = '') {
 		$this->_clearErrors();
@@ -382,7 +382,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * Delete record(s)
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param mixed $where condition to use in query, if numeric givven - use delete by ID column
 	 * @return query result
@@ -399,7 +399,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * Convert to database query.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param mixed $data if array given - convert it into string where key - is column name, value - database value to set;
 	 * if key == "additionalCondition" then we will just add value to string
@@ -458,7 +458,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * Add new WooBeWoo_CS_Field for children table (@see class field).
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param string $name name of a field
 	 * @param string $html html type of field (text, textarea, etc. @see html class)
@@ -490,7 +490,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * exists.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function exists($value, $field = '') {
 		if(!$field)
@@ -516,7 +516,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * Prepare data before send it to database
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function prepareInput($d = array()) {
 		$ignore = isset($d['ignore']) ? $d['ignore'] : array();
@@ -543,7 +543,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * Prepare data after extracting it from database.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function prepareOutput($d = array()) {
 		$ignore = isset($d['ignore']) ? $d['ignore'] : array();
@@ -586,7 +586,7 @@ abstract class WooBeWoo_CS_Table {
 	/**
 	 * getLastInsertID.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getLastInsertID() {
 		return WooBeWoo_CS_Db::get('SELECT MAX('. $this->_id. ') FROM '. $this->_table, 'one');

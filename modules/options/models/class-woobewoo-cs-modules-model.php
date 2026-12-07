@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Modules_Model class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -16,7 +16,7 @@ class WooBeWoo_CS_Modules_Model extends WooBeWoo_CS_Model {
     /**
      * get.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     public function get($d = array()) {
         if(isset($d['id']) && $d['id'] && is_numeric($d['id'])) {
@@ -40,7 +40,7 @@ class WooBeWoo_CS_Modules_Model extends WooBeWoo_CS_Model {
 	/**
 	 * put.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     public function put($d = array()) {
         $res = new WooBeWoo_CS_Response();

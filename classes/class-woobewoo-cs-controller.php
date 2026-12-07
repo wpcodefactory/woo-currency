@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Controller Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -59,7 +59,7 @@ abstract class WooBeWoo_CS_Controller {
 	/**
 	 * _createModel.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _createModel($name = '') {
 		if(empty($name)) $name = $this->getCode();
@@ -81,7 +81,7 @@ abstract class WooBeWoo_CS_Controller {
 	/**
 	 * _createView.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _createView($name = '') {
 		if(empty($name)) $name = $this->getCode();
@@ -147,7 +147,7 @@ abstract class WooBeWoo_CS_Controller {
 	/**
 	 * getModule.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getModule() {
 		return WooBeWoo_CS_Frame::_()->getModule( $this->getCode() );
@@ -161,7 +161,7 @@ abstract class WooBeWoo_CS_Controller {
 	/**
 	 * Common method for list table data.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getListForTbl() {
 		$res = new WooBeWoo_CS_Response();
@@ -235,7 +235,7 @@ abstract class WooBeWoo_CS_Controller {
 	/**
 	 * removeGroup.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function removeGroup() {
 		$res = new WooBeWoo_CS_Response();
@@ -248,7 +248,7 @@ abstract class WooBeWoo_CS_Controller {
 	/**
 	 * clear.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function clear() {
 		$res = new WooBeWoo_CS_Response();

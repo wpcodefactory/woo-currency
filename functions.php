@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Functions
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * @param string $str string to modify
  * @return string string with first Uppercase letter
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_str_first_up' ) ) {
 	function woobewoo_cs_str_first_up( $str ) {
@@ -26,7 +26,7 @@ if ( ! function_exists( 'woobewoo_cs_str_first_up' ) ) {
 /**
  * Deprecated - class must be created.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_date_to_timestamp' ) ) {
 	function woobewoo_cs_date_to_timestamp( $date ) {
@@ -41,7 +41,7 @@ if ( ! function_exists( 'woobewoo_cs_date_to_timestamp' ) ) {
 /**
  * Generate random string name.
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @param int $lenFrom min len
  * @param int $lenTo max len
@@ -63,7 +63,7 @@ if ( ! function_exists( 'woobewoo_cs_get_rand_name' ) ) {
 /**
  * woobewoo_cs_import.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_import' ) ) {
 	function woobewoo_cs_import( $path ) {
@@ -78,7 +78,7 @@ if ( ! function_exists( 'woobewoo_cs_import' ) ) {
 /**
  * woobewoo_cs_set_default_params.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_set_default_params' ) ) {
 	function woobewoo_cs_set_default_params( $params, $default ) {
@@ -92,8 +92,8 @@ if ( ! function_exists( 'woobewoo_cs_set_default_params' ) ) {
 /**
  * Get class file name by class name.
  *
- * @version 2.4.3
- * @since   2.4.3
+ * @version 2.5.0
+ * @since   2.5.0
  *
  * @param string $class Class name.
  * @return string
@@ -111,7 +111,7 @@ if ( ! function_exists( 'woobewoo_cs_get_class_file_name' ) ) {
 /**
  * woobewoo_cs_import_class.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_import_class' ) ) {
 	function woobewoo_cs_import_class( $class, $path = '' ) {
@@ -137,7 +137,7 @@ if ( ! function_exists( 'woobewoo_cs_import_class' ) ) {
 /**
  * Check if class name exist with prefix or not.
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @param string $class preferred class name
  * @return string existing class name
@@ -168,7 +168,7 @@ if ( ! function_exists( 'woobewoo_cs_toe_get_class_name' ) ) {
 /**
  * Create object of specified class.
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @param string $class class that you want to create
  * @param array $params array of arguments for class __construct function
@@ -196,7 +196,7 @@ if ( ! function_exists( 'woobewoo_cs_toe_create_obj' ) ) {
 /**
  * Redirect user to specified location. Be advised that it should redirect even if headers already sent.
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @param string $url where page must be redirected
  */
@@ -214,7 +214,7 @@ if ( ! function_exists( 'woobewoo_cs_redirect' ) ) {
 /**
  * woobewoo_cs_in_array_array.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_in_array_array' ) ) {
 	function woobewoo_cs_in_array_array( $needle, $haystack ) {
@@ -234,7 +234,7 @@ if ( ! function_exists( 'woobewoo_cs_in_array_array' ) ) {
 /**
  * woobewoo_cs_json_encode_utf_normal.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_json_encode_utf_normal' ) ) {
 	function woobewoo_cs_json_encode_utf_normal( $value ) {
@@ -291,7 +291,7 @@ if ( ! function_exists( 'woobewoo_cs_json_encode_utf_normal' ) ) {
 /**
  * Prepares the params values to store into db.
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @param array $d $_POST array
  * @return array
@@ -332,7 +332,7 @@ if ( ! function_exists( 'woobewoo_cs_prepare_params' ) ) {
 /**
  * woobewoo_cs_prepare_field_code.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_prepare_field_code' ) ) {
 	function woobewoo_cs_prepare_field_code( $string ) {
@@ -352,7 +352,7 @@ if ( ! function_exists( 'woobewoo_cs_prepare_field_code' ) ) {
 /**
  * Recursive implode of array.
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @param string $glue imploder
  * @param array $array array to implode
@@ -383,7 +383,7 @@ if ( ! function_exists( 'woobewoo_cs_rec_implode' ) ) {
 /**
  * woobewoo_cs_toe_object_to_array.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_toe_object_to_array' ) ) {
 	function woobewoo_cs_toe_object_to_array( $data ) {
@@ -409,7 +409,7 @@ if ( ! function_exists( 'woobewoo_cs_toe_object_to_array' ) ) {
 /**
  * Correct apply array_map even if array contains sub-arrays.
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @param array $array - input array
  * @return array - result array with array_map applied
@@ -434,7 +434,7 @@ if ( ! function_exists( 'woobewoo_cs_toe_mult_array_map' ) ) {
 /**
  * Twig require this function, but it is present not on all servers.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_hash' ) ) {
 	function woobewoo_cs_hash( $method, $data ) {
@@ -445,7 +445,7 @@ if ( ! function_exists( 'woobewoo_cs_hash' ) ) {
 /**
  * woobewoo_cs_ctype_alpha.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_ctype_alpha' ) ) {
 	function woobewoo_cs_ctype_alpha( $text ) {
@@ -456,7 +456,7 @@ if ( ! function_exists( 'woobewoo_cs_ctype_alpha' ) ) {
 /**
  * woobewoo_cs_esc_html_recursively.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 if ( ! function_exists( 'woobewoo_cs_esc_html_recursively' ) ) {
 	function woobewoo_cs_esc_html_recursively( $options ) {

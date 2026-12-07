@@ -1,7 +1,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Frontend Switcher JS
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */

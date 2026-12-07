@@ -1,7 +1,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Admin Options JS
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -390,7 +390,7 @@ function prepareToPlotDate(data) {
 /**
  * wcuInitPlugNotices.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 function wcuInitPlugNotices() {
 	var $notices = jQuery(".woobewoo-admin-notice");

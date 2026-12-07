@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Options_Model Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -64,7 +64,7 @@ class WooBeWoo_CS_Options_Model extends WooBeWoo_CS_Model {
 	/**
 	 * saveGroup.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     public function saveGroup($d = array()) {
 		if(isset($d['opt_values']) && is_array($d['opt_values']) && !empty($d['opt_values'])) {
@@ -82,7 +82,7 @@ class WooBeWoo_CS_Options_Model extends WooBeWoo_CS_Model {
 	/**
 	 * _updateOptsInDb.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	private function _updateOptsInDb() {
 		update_option(WOOBEWOO_CS_CODE. '_opts_data', $this->_values);
@@ -91,7 +91,7 @@ class WooBeWoo_CS_Options_Model extends WooBeWoo_CS_Model {
 	/**
 	 * _loadOptValues.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	private function _loadOptValues() {
 		if(!$this->_valuesLoaded) {

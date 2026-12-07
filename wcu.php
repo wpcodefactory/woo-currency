@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Currency Switcher for WooCommerce by WBW
  * Description: Currency Switcher for WooCommerce by WBW allows the customers switch products prices to any currencies. Get rates converted in the real time with dynamic currency switcher.
- * Version: 2.4.3-dev
+ * Version: 2.5.0-dev
  * Author: woobewoo
  * Author URI: https://woobewoo.com
  * WC tested up to: 11.3
@@ -40,7 +40,7 @@ add_action(
 /**
  * Connect all required core classes.
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 woobewoo_cs_import_class( 'WooBeWoo_CS_Db' );
 woobewoo_cs_import_class( 'WooBeWoo_CS_Installer' );
@@ -58,7 +58,7 @@ woobewoo_cs_import_class( 'WooBeWoo_CS_Frame' );
 /**
  * Deprecated.
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @deprecated since version 1.0.1.
  */

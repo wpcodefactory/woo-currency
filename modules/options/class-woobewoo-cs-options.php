@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Options Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -17,7 +17,7 @@ class WooBeWoo_CS_Options extends WooBeWoo_CS_Module {
 	/**
 	 * init.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function init() {
 		add_action('init', array($this, 'initAllOptValues'), 99); // It should be init after all languages was inited (frame::connectLang)
@@ -53,7 +53,7 @@ class WooBeWoo_CS_Options extends WooBeWoo_CS_Module {
 	/**
 	 * getAdminPage.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getAdminPage() {
 		if(!WooBeWoo_CS_Installer::isUsed()) {
@@ -78,7 +78,7 @@ class WooBeWoo_CS_Options extends WooBeWoo_CS_Module {
 	/**
 	 * getTabs.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getTabs() {
 		if(empty($this->_tabs)) {
@@ -111,7 +111,7 @@ class WooBeWoo_CS_Options extends WooBeWoo_CS_Module {
 	/**
 	 * getActiveTab.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getActiveTab() {
 		$reqTab = sanitize_text_field(WooBeWoo_CS_Req::getVar('tab'));
@@ -120,7 +120,7 @@ class WooBeWoo_CS_Options extends WooBeWoo_CS_Module {
 	/**
 	 * getTabUrl.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getTabUrl($tab = '') {
 		static $mainUrl;
@@ -146,7 +146,7 @@ class WooBeWoo_CS_Options extends WooBeWoo_CS_Module {
 	/**
 	 * getAll.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getAll() {
 		if(empty($this->_options)) {

@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Mod_Installer Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * Install new WooBeWoo_CS_Module into plugin.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      *
      * @param string $module new WooBeWoo_CS_Module data (@see classes/tables/class-woobewoo-cs-table-modules.php)
      * @param string $path path to the main plugin file from what module is installed
@@ -68,7 +68,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * _runModuleInstall.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static protected function _runModuleInstall($module, $action = 'install') {
         $moduleLocationDir = WOOBEWOO_CS_MODULES_DIR;
@@ -96,7 +96,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * Move files to plugin modules directory.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      *
      * @param string $code code for module
      * @param string $path path from what module will be moved
@@ -126,7 +126,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * _getPluginLocations.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static private function _getPluginLocations() {
         $locations = array();
@@ -145,7 +145,7 @@ class WooBeWoo_CS_Mod_Installer {
 	/**
 	 * _getModulesFromXml.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static private function _getModulesFromXml($xmlPath) {
         if($xml = WooBeWoo_CS_Utils::getXml($xmlPath)) {
@@ -173,7 +173,7 @@ class WooBeWoo_CS_Mod_Installer {
 	 * @param string $path path to plugin file where modules is stored (__FILE__ for example)
 	 *
 	 * @return bool true if check ok, else - false
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	static public function check( $extPlugName = '' ) {
 		if ( WOOBEWOO_CS_TEST_MODE ) {
@@ -225,7 +225,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * Deactivate module after deactivating external plugin.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function deactivate() {
         $locations = self::_getPluginLocations();
@@ -251,7 +251,7 @@ class WooBeWoo_CS_Mod_Installer {
 	/**
 	 * activate.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function activate($modDataArr) {
         $locations = self::_getPluginLocations();
@@ -278,7 +278,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * Display all errors for module installer, must be used ONLY if You realy need it.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
 	static public function displayErrors( $exit = true ) {
 		$errors = WooBeWoo_CS_Errors::get( WooBeWoo_CS_Errors::MOD_INSTALL );
@@ -292,7 +292,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * uninstall.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function uninstall() {
         $locations = self::_getPluginLocations();
@@ -308,7 +308,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * _uninstallTables.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static protected  function _uninstallTables($module) {
         if(is_dir(WOOBEWOO_CS_MODULES_DIR. $module['code']. WOOBEWOO_CS_DS. 'tables')) {
@@ -325,7 +325,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * _installTables.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     static public function _installTables($module, $action = 'install') {
 		$modDir = empty($module['ex_plug_dir']) ? 

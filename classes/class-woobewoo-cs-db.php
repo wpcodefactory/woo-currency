@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Db Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -92,7 +92,7 @@ class WooBeWoo_CS_Db {
      * ^__  Store plugin tables prefix (@see WOOBEWOO_CS_DB_PREF if config.php)
      * @__  Compared of WP table prefix + Store plugin prefix (@example wp_s_)
      *
-     * @version 2.4.3
+     * @version 2.5.0
      *
      * @param string $query query to be executed
      */
@@ -115,7 +115,7 @@ class WooBeWoo_CS_Db {
 	/**
 	 * timeToDate.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function timeToDate($timestamp = 0) {
         if($timestamp) {
@@ -130,7 +130,7 @@ class WooBeWoo_CS_Db {
 	/**
 	 * dateToTime.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
     static public function dateToTime($date) {
         if(empty($date)) return '';

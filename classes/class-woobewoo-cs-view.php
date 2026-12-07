@@ -4,7 +4,7 @@
  *
  * @author woobewoo
  *
- * @version 2.4.3
+ * @version 2.5.0
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -41,7 +41,7 @@ abstract class WooBeWoo_CS_View extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getPath.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getPath($tpl) {
 		$path = '';
@@ -55,7 +55,7 @@ abstract class WooBeWoo_CS_View extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getModule.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getModule() {
 		return WooBeWoo_CS_Frame::_()->getModule( $this->_code );
@@ -64,7 +64,7 @@ abstract class WooBeWoo_CS_View extends WooBeWoo_CS_Base_Object {
 	/**
 	 * getModel.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getModel($code = '') {
 		return WooBeWoo_CS_Frame::_()->getModule( $this->_code )->getController()->getModel($code);
@@ -148,7 +148,7 @@ abstract class WooBeWoo_CS_View extends WooBeWoo_CS_Base_Object {
 	 *
 	 * This will display form for our widgets.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function displayWidgetForm($data = array(), $widget = array(), $formTpl = 'form') {
 		$this->assign('data', $data);

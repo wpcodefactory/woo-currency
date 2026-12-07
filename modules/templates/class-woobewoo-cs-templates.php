@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Templates Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -16,7 +16,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * Init.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function init() {
 		if ( is_admin() ) {
@@ -39,7 +39,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * connectAdditionalAdminAssets.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function connectAdditionalAdminAssets() {
 		if ( is_rtl() ) {
@@ -56,7 +56,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadAdminCoreJs.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadAdminCoreJs() {
 		WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-dialog' );
@@ -69,7 +69,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadCoreJs.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadCoreJs() {
 		static $loaded = false;
@@ -106,7 +106,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadTooltipster.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadTooltipster() {
 		WooBeWoo_CS_Frame::_()->addScript( 'tooltipster', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'lib/tooltipster/jquery.tooltipster.min.js' );
@@ -116,7 +116,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadSlimscroll.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadSlimscroll() {
 		WooBeWoo_CS_Frame::_()->addScript( 'jquery.slimscroll', WOOBEWOO_CS_JS_PATH . 'slimscroll.min.js' );
@@ -125,7 +125,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadCoreCss.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadCoreCss() {
 		$this->_styles = array(
@@ -161,7 +161,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadJqueryUi.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadJqueryUi() {
 		static $loaded = false;
@@ -177,7 +177,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadJqGrid.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadJqGrid() {
 		static $loaded = false;
@@ -198,7 +198,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadFontAwesome.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadFontAwesome() {
 		WooBeWoo_CS_Frame::_()->addStyle( 'font-awesomeWcu', WooBeWoo_CS_Frame::_()->getModule( 'templates' )->getModPath() . 'css/font-awesome.min.css' );
@@ -222,7 +222,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadDatePicker.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadDatePicker() {
 		WooBeWoo_CS_Frame::_()->addScript( 'jquery-ui-datepicker' );
@@ -231,7 +231,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadJqplot.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadJqplot() {
 		static $loaded = false;
@@ -258,7 +258,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadSortable.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadSortable() {
 		static $loaded = false;
@@ -276,7 +276,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadMagicAnims.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadMagicAnims() {
 		static $loaded = false;
@@ -289,7 +289,7 @@ class WooBeWoo_CS_Templates extends WooBeWoo_CS_Module {
 	/**
 	 * loadBootstrapSimple.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function loadBootstrapSimple() {
 		static $loaded = false;

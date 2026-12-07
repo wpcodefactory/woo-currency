@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Csvgenerator Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -24,7 +24,7 @@ class WooBeWoo_CS_Csvgenerator {
     /**
      * generate.
      *
-     * @version 2.4.3
+     * @version 2.5.0
      */
     public function generate() {
         $strData = '';

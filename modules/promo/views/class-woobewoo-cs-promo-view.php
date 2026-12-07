@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Promo_View Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -62,7 +62,7 @@ class WooBeWoo_CS_Promo_View extends WooBeWoo_CS_View {
 	/**
 	 * displayAdminFooter.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function displayAdminFooter() {
 		$this->assign('pluginSlug', WooBeWoo_CS_Frame::_()->getModule('adminmenu')->getMainSlug());
@@ -72,7 +72,7 @@ class WooBeWoo_CS_Promo_View extends WooBeWoo_CS_View {
 	/**
 	 * getOverviewTabContent.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function getOverviewTabContent() {
 		WooBeWoo_CS_Frame::_()->getModule('templates')->loadJqueryUi();
@@ -138,7 +138,7 @@ class WooBeWoo_CS_Promo_View extends WooBeWoo_CS_View {
 	/**
 	 * _makeWelcomeLink.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	private function _makeWelcomeLink($link) {
 		return WooBeWoo_CS_Uri::_(array('baseUrl' => $link, 'from' => 'welcome-page', 'pl' => WOOBEWOO_CS_CODE));

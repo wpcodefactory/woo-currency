@@ -234,7 +234,7 @@ The plugin only sends the currency codes and configured API key required to perf
 
 == Changelog ==
 
-= 2.4.3 - 07/12/2026 =
+= 2.5.0 - 07/12/2026 =
 * Fix - Fixed Multisite activation leaving the wrong site context active.
 * Fix - Created database tables with the WordPress charset and dbDelta-compatible schema.
 * Dev - Prefixes updated (from `wcu` to `woobewoo_cs`).

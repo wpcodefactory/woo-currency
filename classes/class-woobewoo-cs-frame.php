@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Frame Class
  *
- * @version 2.4.3
+ * @version 2.5.0
  *
  * @author woobewoo
  */
@@ -44,7 +44,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * __construct.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function __construct() {
 		$this->_res = woobewoo_cs_toe_create_obj( 'response', array() );
@@ -53,7 +53,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * getInstance.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public static function getInstance() {
 		static $instance;
@@ -70,7 +70,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * parseRoute.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function parseRoute() {
 		// Check plugin.
@@ -106,7 +106,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * _extractModules.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _extractModules() {
 		$activeModules = $this->getTable( 'modules' )
@@ -151,7 +151,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * Init.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function init() {
 		WooBeWoo_CS_Req::init();
@@ -193,7 +193,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * Check permissions for action in controller by $code.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param string $code   Code of controller that need to be checked.
 	 * @param string $action Action that need to be checked.
@@ -278,7 +278,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * Check if method for module require some special permission. We can detect users permissions only after wp init action was done.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _execOnlyAfterWpInit() {
 		$res    = false;
@@ -324,7 +324,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * _doExec.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _doExec() {
 		$mod = $this->getModule( $this->_mod );
@@ -344,7 +344,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * _extractTables.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _extractTables( $tablesDir = WOOBEWOO_CS_TABLES_DIR ) {
 		$mDirHandle = opendir( $tablesDir );
@@ -360,7 +360,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * _extractTable.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	protected function _extractTable( $tableName, $tablesDir = WOOBEWOO_CS_TABLES_DIR ) {
 		$tableFile = 'class-woobewoo-cs-table-' . str_replace( '_', '-', $tableName ) . '.php';
@@ -392,7 +392,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * Return table by name.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @param string $tableName table name in database.
 	 *
@@ -443,7 +443,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * Push data to script array to use it all in addScripts method.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 *
 	 * @see wp_enqueue_script definition
 	 */
@@ -509,7 +509,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * addStyle.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function addStyle( $handle, $src = false, $deps = array(), $ver = false, $media = 'all' ) {
 		$src = empty( $src ) ? $src : WooBeWoo_CS_Uri::_( $src );
@@ -556,7 +556,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * isTplEditor.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function isTplEditor() {
 		$tplEditor = WooBeWoo_CS_Req::getVar( 'tplEditor' );
@@ -566,7 +566,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * This is custom method for each plugin and should be modified if you create copy from this instance.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function isAdminPlugOptsPage() {
 		$page = WooBeWoo_CS_Req::getVar( 'page' );
@@ -603,7 +603,7 @@ class WooBeWoo_CS_Frame {
 	/**
 	 * savePluginActivationErrors.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.0
 	 */
 	public function savePluginActivationErrors() {
 		$output = ob_get_contents();
