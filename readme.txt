@@ -9,7 +9,7 @@ License URI: http://www.gnu.org/licenses/gpl-3.0.html
 WBW Currency Switcher allows customers to switch product prices to any currency. Get rates converted in real-time with the dynamic currency switcher.
 
 == Description ==
-[WBW Currency Switcher for WooCommerce Plugin](https://woobewoo.com/plugins/woo-currency?utm_source=wordpress&utm_medium=description&utm_campaign=currency "WBW Currency Switcher for WooCommerce WordPress plugin") allows you to display prices in multiple currencies, use the unlimited number of currencies and set the exchange rate for each currency manually or automatically. The plugin makes full use of Cryptocompare and Free Converter platforms, providing the latest exchange rates, and converting displayed prices in real-time. Currency switcher can be changed automatically according to the customer’s IP.
+[WBW Currency Switcher for WooCommerce Plugin](https://woobewoo.com/plugins/woo-currency?utm_source=wordpress&utm_medium=description&utm_campaign=currency "WBW Currency Switcher for WooCommerce WordPress plugin") allows you to display prices in multiple currencies, use the unlimited number of currencies and set the exchange rate for each currency manually or automatically. The plugin can retrieve the latest exchange rates from several third-party providers (see the External services section below) and convert displayed prices in real-time. Currency switcher can be changed automatically according to the customer’s IP.
 
 You can use Currency Switcher with additional modules - [Currency Rates, Converter and Tooltip modes](https://woobewoo.com/feature/rates-converter-tooltip-modes/ "Rates, converter, tooltip modes"). This will give your customers the opportunity to pay with their preferred currency, thus increasing shop sales. The best currency switcher to make an online store working with different currencies!
 
@@ -19,7 +19,7 @@ You can use Currency Switcher with additional modules - [Currency Rates, Convert
 You can convert any currency you want and add as many currencies as you need. Select the currency from a list and with simple settings add it to the Currency switcher straight away to your online store.
 
 * [Manual/ automatic exchange rate for each currency](https://woobewoo.com/feature/manual-automatic-exchange-rate?utm_source=wordpress&utm_medium=exchangerate&utm_campaign=currency "Manual/ automatic exchange rate for each currency")
-Currency switcher uses CryptoCompare and Free Converter aggregators. The plugin allows setting exchange rates manually and automatically. Besides, the Pro version has a feature of an automatic exchange rate updates available for a certain period: every minute, hourly, twice a day, daily, weekly. You can set the option “Notify admin by email” about the last exchange rate values every time when it updates..
+Currency switcher can retrieve exchange rates from several third-party providers (see the External services section). The plugin allows setting exchange rates manually and automatically. Besides, the Pro version has a feature of an automatic exchange rate updates available for a certain period: every minute, hourly, twice a day, daily, weekly. You can set the option “Notify admin by email” about the last exchange rate values every time when it updates..
 
 * [Checkout in selected currency](https://woobewoo.com/documentation/change-currency-at-checkout/ "Checkout in selected currency")
 Plugin provides an opportunity to change the currency at checkout and allow customers to pay with their selected (preferred) currency.
@@ -127,11 +127,94 @@ Large or small, desktop or handheld, WBW Currency Switcher for WooCommerce is fu
 
 = How to update the currency by the latest exchange rate? =
 
-The plugin uses the Cryptocompare and Free Converter platforms which are providing the latest exchange rates, and substitute displayed prices in real-time. You can update the currency Manually or Automatically (Pro). Automatic update option comes with a selection of period for currency updates: every minute, hourly, twice a day, daily, weekly or manually.
+The plugin can retrieve the latest exchange rates from several third-party providers (see the External services section) and substitute displayed prices in real-time. You can update the currency Manually or Automatically (Pro). Automatic update option comes with a selection of period for currency updates: every minute, hourly, twice a day, daily, weekly or manually.
 
 = Where do I report security bugs found in this plugin? =
 
 Please report security bugs found in the source code of the plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/c8dfeb67-06cd-46fc-9ff7-49f82d1badf1).
+
+== External services ==
+
+This plugin connects to external services to retrieve currency exchange rates. Rate requests are only made when a rate is needed, for example when an administrator clicks "Get Rate" in the plugin settings, or when the currency converter or currency rates widget needs a rate that is not stored yet.
+
+**Free Currency Converter API**
+
+This service is used to retrieve currency exchange rates.
+
+API domain and endpoint used by the plugin:
+
+* `free.currencyconverterapi.com`Q
+* API endpoint: `http://free.currencyconverterapi.com/api/v6/convert?apiKey={api_key}&q={from}_{to}&compact=y`
+
+Data sent to Free Currency Converter API:
+
+* The site administrator configured API key, or the plugin's built-in key when no key is configured;
+* The source currency code;
+* The target currency code.
+
+When data is sent:
+
+* When an administrator requests a rate from the plugin settings;
+* When the currency converter or currency rates widget needs a rate that is not stored yet.
+
+Service provider: CurrencyConverterAPI
+
+* Documentation: https://www.currencyconverterapi.com/docs
+* Terms of service: https://www.currencyconverterapi.com/terms-of-service
+* Privacy policy: https://www.currencyconverterapi.com/privacy-policy
+
+**CurrencyAPI**
+
+This service is used to retrieve currency exchange rates.
+
+API domain and endpoint used by the plugin:
+
+* `api.currencyapi.com`
+* API endpoint: `https://api.currencyapi.com/v3/latest?apikey={api_key}&base_currency={from}&currencies={to}`
+
+Data sent to CurrencyAPI:
+
+* The site administrator configured API key, or the plugin's built-in key when no key is configured;
+* The base (source) currency code;
+* The target currency code.
+
+When data is sent:
+
+* When an administrator requests a rate from the plugin settings;
+* When the currency converter or currency rates widget needs a rate that is not stored yet.
+
+Service provider: Everapi GmbH (CurrencyAPI)
+
+* Documentation: https://currencyapi.com/docs
+* Terms of service: https://currencyapi.com/terms-of-service/
+* Privacy policy: https://currencyapi.com/privacy-policy/
+
+**CryptoCompare**
+
+This service is used to retrieve cryptocurrency and fiat exchange rates.
+
+API domain and endpoint used by the plugin:
+
+* `min-api.cryptocompare.com`
+* API endpoint: `https://min-api.cryptocompare.com/data/price?fsym={from}&tsyms={to}`
+
+Data sent to CryptoCompare:
+
+* The source currency code;
+* The target currency code.
+
+When data is sent:
+
+* When an administrator requests a rate from the plugin settings;
+* When the currency converter or currency rates widget needs a rate that is not stored yet.
+
+Service provider: Crypto Coin Comparison Limited (CryptoCompare)
+
+* Documentation: https://developers.cryptocompare.com/documentation
+* Terms of service: https://www.cryptocompare.com/terms-conditions/
+* Privacy policy: https://www.cryptocompare.com/privacy-policy
+
+The plugin only sends the currency codes and configured API key required to perform rate requests. It does not send customer names, email addresses, postal addresses, order details, or other customer personal data to these services.
 
 == Screenshots ==
 
@@ -151,9 +234,10 @@ Please report security bugs found in the source code of the plugin through the [
 
 == Changelog ==
 
-= 2.4.3 - 01/12/2026 =
-* Fix - Fixed multisite activation leaving the wrong site context active.
+= 2.4.3 - 07/12/2026 =
+* Fix - Fixed Multisite activation leaving the wrong site context active.
 * Fix - Created database tables with the WordPress charset and dbDelta-compatible schema.
+* Dev - Prefixes updated (from `wcu` to `woobewoo_cs`).
 * Dev - Removed Mixpanel analytics and all automatic usage tracking.
 * Dev - Removed the unused admin tutorial and tour assets.
 * Dev - Removed unused deprecated date formatting helpers.

@@ -211,7 +211,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 	/**
 	 * getCurrencyRate.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 *
 	 * @todo Is `ratesapi` the same as `ecb`?
 	 */
@@ -220,9 +220,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 		$options                      = $this->getOptions();
 		$mode                         = !empty($options['options']['converter_type']) ? $options['options']['converter_type'] : 'cryptocompare';
 		$freeConverterApiKey          = !empty($options['options']['free_converter_apikey']) ? $options['options']['free_converter_apikey'] : 'a4472cb452c8fb230db0';
-		$fixerConverterApiKey         = !empty($options['options']['fixer_converter_apikey']) ? $options['options']['fixer_converter_apikey'] : 'a2697855aaf0f03e3bf46d2215106ef0';
-		$currencylayerConverterApiKey = !empty($options['options']['currencylayer_converter_apikey']) ? $options['options']['currencylayer_converter_apikey'] : '905875ebd37315ce29619a9663b071aa';
-		$oerConverterApiKey           = !empty($options['options']['oer_converter_apikey']) ? $options['options']['oer_converter_apikey'] : 'e9f616eaa0fb49448d9fe3bd3b9bcd47';
+
 		$fromCurrency                 = urlencode($fromCurrency);
 		$toCurrency                   = urlencode($toCurrency);
 		if (!$fromCurrency) {
@@ -234,9 +232,8 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 				$toCurrency
 			);
 		}
-		$rate = '';
 
-		switch ($mode) {
+		switch ( $mode ) {
 			case 'free_converter':
 				//http://free.currencyconverterapi.com/api/v6/convert?apiKey=sample-api-key&q=EUR_USD&compact=y
 				$queryStr = sprintf("%s_%s", $fromCurrency, $toCurrency);
@@ -254,20 +251,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 				$currencyData = json_decode($res, true);
 				$rate = !empty($currencyData['data']) && !empty($currencyData['data'][$toCurrency]) && !empty($currencyData['data'][$toCurrency]['value']) ? $currencyData['data'][$toCurrency]['value'] : $errorMsg;
 				break;
-			case 'ratesapi':
-			case 'ecb':
-				if ( $fromCurrency === $toCurrency ) {
-					$rate = 1;
-				} else {
-					$accessKey = ! empty( $options['options']['ecb_converter_apikey'] ) ? $options['options']['ecb_converter_apikey'] : '1d47d4f973a69d43edb9f8b4bb7cd4c8';
-					$queryStr  = sprintf( '?apikey=%s&symbols=%s&base=%s', $accessKey, $toCurrency, $fromCurrency );
-					$url       = 'https://api.apilayer.com/exchangerates_data/latest' . $queryStr;
-					$url_get   = function_exists( 'curl_init' ) ? $this->_fileGetContentsCurl( $url ) : file_get_contents( $url );
-					$url_json  = json_decode( $url_get, true );
-					$rate      = $url_json['rates'][ $toCurrency ];
-					$rate      = ! empty( $rate ) ? $rate : ( ( isset( $url_json['error']['info'] ) ) ? $url_json['error']['info'] : $errorMsg );
-				}
-			   break;
+
 			case 'cryptocompare':
 				//https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=BTC
 				$queryStr = sprintf("?fsym=%s&tsyms=%s", $fromCurrency, $toCurrency);
@@ -276,234 +260,21 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 				$currencyData = json_decode($res, true);
 				$rate = !empty($currencyData[$toCurrency]) ? $currencyData[$toCurrency] : $errorMsg;
 				break;
-			case 'xe':
-				//http://www.xe.com/currencyconverter/convert/?Amount=1&From=ZWD&To=CUP
-				//https://www.xe.com/currencyconverter/convert/?Amount=4&From=USD&To=EUR
-				$queryStr = sprintf("?Amount=1&From=%s&To=%s", $fromCurrency, $toCurrency);
-				$url = "https://www.xe.com/currencyconverter/convert/" . $queryStr;
-				$html = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-				preg_match_all('/<span class=\'converterresult-toAmount\'>(.*?)<\/span>/s', $html, $matches);
-				$rate = isset($matches[1][0]) ? floatval(str_replace(",", "", $matches[1][0])) : $errorMsg;
-				break;
-			case 'finance_yahoo':
-				$queryStr = sprintf("%s%s=X", $fromCurrency, $toCurrency);
-				$rate = '';
-				$url = "https://query1.finance.yahoo.com/v8/finance/chart/" . $queryStr;
-				$response = wp_remote_request($url, array('headers' => array('Content-Type' => 'application/json')));
-				$data = is_wp_error($response) ? '' : json_decode(wp_remote_retrieve_body($response), true);
-				if (isset($data['chart']) && isset($data['chart']['result']) && isset($data['chart']['result'][0])) {
-					$meta = isset($data['chart']['result'][0]['meta']) ? $data['chart']['result'][0]['meta'] : array();
-					$rate = isset($meta['regularMarketPrice']) ? $meta['regularMarketPrice'] : '';
-				}
-				if (empty($rate)) {
-					//https://finance.yahoo.com/quote/USDBTC=X
-					$queryStr = sprintf("%s%s=X", $fromCurrency, $toCurrency);
-					$url = "https://finance.yahoo.com/quote/" . $queryStr;
-					$response = wp_remote_request($url, array('headers' => array('Content-Type' => 'application/json')));
-					$html = is_wp_error($response) ? '' : wp_remote_retrieve_body($response);
-					preg_match_all('/quote-header-info.*?fin-streamer.*?>(.*?)<\/fin-streamer>/s', $html, $matches);
-					$rate = isset($matches[1][0]) ? floatval(str_replace(",", "", $matches[1][0])) : $errorMsg;
-				}
-				break;
-			case 'poloniex':
-				if ($fromCurrency == $toCurrency) {
-					$rate = 1;
-				} else {
-					$fromCurrency = $fromCurrency == 'USD' ? 'USDT' : $fromCurrency;
-					$isUsd = false;
-					if ($toCurrency == 'USD') {
-						$isUsd = true;
-						$toCurrency = $fromCurrency;
-						$fromCurrency = 'USDT';
-					}
-					$queryStr = sprintf("%s_%s", $fromCurrency, $toCurrency);
-					$url = "https://poloniex.com/public?command=returnTicker";
-					$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-					$currencyData = json_decode($res, true);
-					$rate = isset($currencyData[$queryStr]) && !empty($currencyData[$queryStr]) ?
-						($isUsd ? $currencyData[$queryStr]['last'] : 1 / $currencyData[$queryStr]['last']) : $errorMsg;
-				}
-				break;
-			case 'cbr':
-				if ($fromCurrency != 'RUB') {
-					$rate = sprintf(
-						/* Translators: %s: Currency code. */
-						__( "set %s as main", 'woo-currency' ),
-						'RUB'
-					);
-				} elseif ($fromCurrency == $toCurrency) {
-					$rate = 1;
-				} else {
-					$url = "https://www.cbr-xml-daily.ru/daily_json.js";
-					$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-					$currencyData = json_decode($res, true);
-					$currencyData = !empty($currencyData) && isset($currencyData['Valute']) ? $currencyData['Valute']
-						: $currencyData;
-					$rate = isset($currencyData[$toCurrency]) ? intval($currencyData[$toCurrency]['Nominal'])
-						/ $currencyData[$toCurrency]['Value'] : $errorMsg;
-				}
-				break;
-			case 'nbp':
-				if ($fromCurrency != 'PLN') {
-					$rate = sprintf(
-						/* Translators: %s: Currency code. */
-						__( "set %s as main", 'woo-currency' ),
-						'PLN'
-					);
-				} elseif ($fromCurrency == $toCurrency) {
-					$rate = 1;
-				} else {
-					$url = "https://api.nbp.pl/api/exchangerates/tables/A/last/?format=json";
-					$url_get = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-					$url_json = json_decode($url_get, true);
-					$rates = $url_json[0]['rates'];
-					$rate = '';
-					foreach ($rates as $item) {
-						if ($item['code'] == $toCurrency) {
-							$rate = number_format(1 / $item['mid'], 4, '.', '');
-							break;
-						}
-					}
-					if (empty($rate)) {
-						$url = "https://api.nbp.pl/api/exchangerates/tables/B/today/?format=json";
-						$url_get = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-						$url_json = json_decode($url_get, true);
-						$rates = $url_json[0]['rates'];
-						foreach ($rates as $item) {
-							if ($item['code'] == $toCurrency) {
-								$rate = number_format(1 / $item['mid'], 4, '.', '');
-								break;
-							}
-						}
-					}
-					$rate = !empty($rate) ? $rate : $errorMsg;
-				}
-				break;
-			case 'pb':
-				if ($fromCurrency != 'UAH') {
-					$rate = sprintf(
-						/* Translators: %s: Currency code. */
-						__( "set %s as main", 'woo-currency' ),
-						'UAH'
-					);
-				} elseif ($fromCurrency == $toCurrency) {
-					$rate = 1;
-				} else {
-					$url = "https://api.privatbank.ua/p24api/exchange_rates?json&date=".gmdate('d.m.Y');
-					$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-					$currencyData = json_decode($res, true);
-					$rate = $errorMsg;
-					if (!empty($currencyData) && isset($currencyData['exchangeRate'])) {
-						foreach ($currencyData['exchangeRate'] as $item) {
-							if (isset($item['currency']) && $item['currency'] == $toCurrency) {
-								$rate = number_format(isset($item['saleRate']) ? 1 / $item['saleRate']
-									: 1 / $item['saleRateNB'], 4, '.', '');
-								break;
-							}
-						}
-					}
-				}
-				break;
-			case 'bnr':
-				if ( $fromCurrency != 'RON' ) {
-					$rate = sprintf(
-						/* Translators: %s: Currency code. */
-						__( "set %s as main", 'woo-currency' ),
-						'RON'
-					);
-				} elseif ($fromCurrency == $toCurrency) {
-					$rate = 1;
-				} else {
-					$dom = new DOMDocument();
-					$dom->load("https://www.bnr.ro/nbrfxrates.xml");
-					$rates = $dom->getElementsByTagName('Rate');
-					$rate = '';
-					if ($rates->length) {
-						foreach ($rates as $item) {
-							if ($item->getAttribute('currency') == $toCurrency) {
-								$multiplier = $item->hasAttribute('multiplier') ? $item->getAttribute('multiplier') : 1;
-								$rate = number_format($multiplier / $item->nodeValue, 4, '.', '');
-								break;
-							}
-						}
-					}
-					$rate = !empty($rate) ? $rate : $errorMsg;
-				}
-				break;
-			case 'fixer':
-				$queryStr = sprintf("?access_key=%s&from=%s&to=%s&amount=1", $fixerConverterApiKey, $fromCurrency, $toCurrency);
-				$url = "https://data.fixer.io/api/convert" . $queryStr;
-				$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-				$currencyData = json_decode($res, true);
-				if ($currencyData['success']) {
-					$rate = !empty($currencyData['result']) ? $currencyData['result'] : $errorMsg;
-				} elseif ($currencyData['error']['code'] == 105 && $fromCurrency != 'EUR') {
-					$rate = sprintf(
-						/* Translators: %s: Currency code. */
-						__( "set %s as main", 'woo-currency' ),
-						'EUR'
-					);
-				} elseif ($currencyData['error']['code'] == 105) {
-					$queryStr = sprintf("?access_key=%s", $fixerConverterApiKey);
-					$url = "http://data.fixer.io/api/latest" . $queryStr;
-					$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-					$currencyData = json_decode($res, true);
-					$rate = !empty($currencyData['rates'][$toCurrency]) ? $currencyData['rates'][$toCurrency] : $errorMsg;
-				} else {
-					$rate = wp_trim_words($currencyData['error']['info'], 2, '');
-				}
-				break;
-			case 'currencylayer':
-				$queryStr = sprintf("?access_key=%s&from=%s&to=%s&amount=1", $currencylayerConverterApiKey, $fromCurrency, $toCurrency);
-				$url = "https://api.currencylayer.com/convert" . $queryStr;
-				$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-				$currencyData = json_decode($res, true);
-				if ($currencyData['success']) {
-					$rate = !empty($currencyData['result']) ? $currencyData['result'] : $errorMsg;
-				} elseif ($currencyData['error']['code'] == 105 && $fromCurrency != 'USD') {
-					$rate = sprintf(
-						/* Translators: %s: Currency code. */
-						__( "set %s as main", 'woo-currency' ),
-						'USD'
-					);
-				} elseif ($currencyData['error']['code'] == 105) {
-					$queryStr = sprintf("?access_key=%s&amp;currencies=%s,%s&amp;date=%s", $currencylayerConverterApiKey, $fromCurrency, $toCurrency, gmdate('Y-m-d'));
-					$url = "http://api.currencylayer.com/live" . $queryStr;
-					$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-					$currencyData = json_decode($res, true);
-					$rate = !empty($currencyData['quotes'][$fromCurrency.$toCurrency]) ? $currencyData['quotes'][$fromCurrency.$toCurrency] : $errorMsg;
-				} else {
-					$rate = wp_trim_words($currencyData['error']['info'], 2, '');
-				}
-				break;
-			case 'oer':
-				$queryStr = sprintf("?app_id=%s&base=%s&symbols=%s", $oerConverterApiKey, $fromCurrency, $toCurrency);
-				$url = "https://openexchangerates.org/api/latest.json" . $queryStr;
-				$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-				$currencyData = json_decode($res, true);
-				if (!empty($currencyData) && isset($currencyData['rates'])) {
-					$rate = !empty($currencyData['rates'][$toCurrency]) ? $currencyData['rates'][$toCurrency] : $errorMsg;
-				} elseif ((empty($currencyData) || in_array($currencyData['status'], [403, 429])) && $fromCurrency != 'USD') {
-					$rate = sprintf(
-						/* Translators: %s: Currency code. */
-						__( "set %s as main", 'woo-currency' ),
-						'USD'
-					);
-				} elseif (empty($currencyData) || in_array($currencyData['status'], [403, 429])) {
-					$queryStr = sprintf("?app_id=%s&symbols=%s,%s", $oerConverterApiKey, $fromCurrency, $toCurrency);
-					$url = "https://openexchangerates.org/api/latest.json" . $queryStr;
-					$res = function_exists('curl_init') ? $this->_fileGetContentsCurl($url) : file_get_contents($url);
-					$currencyData = json_decode($res, true);
-					$rate = isset($currencyData['rates']) && !empty($currencyData['rates'][$toCurrency])
-						? $currencyData['rates'][$toCurrency] : $errorMsg;
-				} else {
-					$rate = wp_trim_words($currencyData['description'], 3, '');
-				}
-				break;
+
 			default:
+				$rate = WooBeWoo_CS_Dispatcher::applyFilters(
+					'woobewoo_cs_get_pro_currency_rate',
+					false,
+					$mode,
+					$fromCurrency,
+					$toCurrency,
+					$options,
+					$errorMsg,
+				);
 				break;
 		}
-		return $rate;
+
+		return false !== $rate ? $rate : $errorMsg;
 	}
 
 	/**
@@ -548,9 +319,9 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 	/**
 	 * _fileGetContentsCurl.
 	 *
-	 * @version 2.4.0
+	 * @version 2.4.3
 	 */
-	private function _fileGetContentsCurl( $url ) {
+	public function _fileGetContentsCurl( $url ) {
 		$response = wp_remote_get(
 			$url,
 			array(

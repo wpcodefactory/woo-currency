@@ -1580,13 +1580,25 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 		// row_hide - the value of parent option, when child option will be hidden
 		// row_hide_with_all - hide sub-option when currency switcher is disabled (it is useful for sub options of base switcher's options)
 
-		$optionsProModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
-		if ($optionsProModule) {
-			$optionsPro = $optionsProModule->getProModuleOptionsParams();
-			if (method_exists($optionsProModule, 'getProCurrencyAgregator')) {
-				$currencyAgregator = $optionsProModule->getProCurrencyAgregator();
-			}
-		}
+		$currency_agregator = WooBeWoo_CS_Dispatcher::applyFilters(
+			'woobewoo_cs_currency_agregator_options',
+			array(
+				'free_converter'   => 'Free Converter',
+				'cryptocompare'    => 'Cryptocompare',
+				'currencyapi'      => 'Currency Conversion API',
+				'ratesapipro'      => 'RatesAPI (PRO)',
+				'ecbpro'           => 'European Central Bank (PRO)',
+				'poloniexpro'      => 'Poloniex (PRO)',
+				'finance_yahoopro' => 'Finance Yahoo (PRO)',
+				'fixerpro'         => 'Fixer (PRO)',
+				'currencylayerpro' => 'Currencylayer (PRO)',
+				'oerpro'           => 'Open Exchange Rates (PRO)',
+				'cbrpro'           => 'Russian Centrobank (PRO)',
+				'nbppro'           => 'Narodowy Bank Polski (PRO)',
+				'pbpro'            => 'Ukrainian Privatbank (PRO)',
+				'bnrpro'           => 'National Bank of Romania (PRO)'
+			)
+		);
 
 		$updateRates = WooBeWoo_CS_Frame::_()->getModule('update_rates');
 
@@ -1600,13 +1612,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 					'tooltip' => __('Select your preferred currency aggregator to get the exchange rate. If you use cryptocurrency for trading, it is recommended to use the "Cryptocompare" aggregator.', 'woo-currency'),
 					'label' => __('Currency Aggregator', 'woo-currency'),
 					'params' => array(
-						'options' => !empty($currencyAgregator) ? $currencyAgregator : array(
-							'free_converter' => 'Free Converter',
-							'cryptocompare' => 'Cryptocompare',
-							'currencyapi' => 'Currency Conversion API',
-							'ratesapipro' => 'RatesAPI (PRO)',
-							'ecbpro' => 'European Central Bank (PRO)',
-						),
+						'options' => $currency_agregator,
 						'attrs' => '',
 						'data-target-toggle' => '.wcuSwEnableDesign',
 					),
@@ -1796,11 +1802,11 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 			'currency_switcher' => WooBeWoo_CS_Frame::_()->getModule('currency_switcher')->getOptionsParams(),
 		);
 
-		if (!empty($optionsPro) && $optionsPro) {
-			$options = array_merge($options, $optionsPro);
-		}
-
-		return $options;
+		// Allow Pro plugin to add its settings.
+		return WooBeWoo_CS_Dispatcher::applyFilters(
+			'woobewoo_cs_currency_converter_options',
+			$options
+		);
 
 	}
 

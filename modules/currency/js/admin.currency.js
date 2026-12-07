@@ -10,17 +10,10 @@ jQuery(document).ready(function ($) {
 	var currenciesShell = jQuery(".wcuCurrenciesShell"),
 		targetToggle = jQuery("[data-target-toggle]");
 
-	jQuery("body")
-		.find(
-			"[name='wcu_options[options][converter_type]'] option[value=ratesapipro]",
-		)
-		.prop("disabled", true)
-		.attr("disabled", true);
-	jQuery("body")
-		.find("[name='wcu_options[options][converter_type]'] option[value=ecbpro]")
-		.prop("disabled", true)
-		.prop("disabled", true)
-		.attr("disabled", true);
+	// Currency Aggregator Hide Pro Options for Free Version
+	$( "select[name='wcu_options[options][converter_type]'] option" ).filter( function () {
+		return this.value.endsWith( 'pro' );
+	} ).prop( 'disabled', true );
 
 	if (currenciesShell.length && typeof jQuery.fn.wpTabs == "function") {
 		currenciesShell.wpTabs({
