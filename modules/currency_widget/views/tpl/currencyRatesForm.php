@@ -9,14 +9,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-
-$showFlags = false;
-if ( ! empty( WooBeWoo_CS_Frame::_()->getModule( 'flags' ) ) ) {
-	$showFlags = true;
-}
-$proFlagsDisabled = ! $showFlags ? 'disabled' : '';
-$proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
+$woobewoo_cs_show_flags     = (bool) WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_has_flags', false );
+$woobewoo_cs_flags_Disabled = ! $woobewoo_cs_show_flags ? 'disabled' : '';
+$woobewoo_cs_pro_sup        = ! $woobewoo_cs_show_flags ? '<sup>PRO</sup>' : '';
 
 ?>
 <div class="wcuWidgetRow">
@@ -75,14 +70,14 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 		WooBeWoo_CS_Html::checkbox(
 			$this->widget->get_field_name( 'show_flag_dropdown' ),
 			array(
-				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ) . "' " . $proFlagsDisabled . ' ',
+				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ) . "' " . $woobewoo_cs_flags_Disabled . ' ',
 				'value'   => '1',
-				'checked' => ( $showFlags && isset( $this->data['show_flag_dropdown'] ) ) ? 'checked' : '',
+				'checked' => ( $woobewoo_cs_flags_Disabled && isset( $this->data['show_flag_dropdown'] ) ) ? 'checked' : '',
 			)
 		)
 	);
 	?>
-	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ); ?>"><?php esc_html_e( 'show flag in dropdown', 'woo-currency' ); ?> <?php echo wp_kses_post( $proFlagsSup ); ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ); ?>"><?php esc_html_e( 'show flag in dropdown', 'woo-currency' ); ?> <?php echo wp_kses_post( $woobewoo_cs_pro_sup ); ?></label>
 </div>
 <div class="wcuWidgetRow">
 	<?php
@@ -90,14 +85,14 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 		WooBeWoo_CS_Html::checkbox(
 			$this->widget->get_field_name( 'show_flag_currency_list' ),
 			array(
-				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_currency_list' ) ) . "' " . $proFlagsDisabled . ' ',
+				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_currency_list' ) ) . "' " . $woobewoo_cs_flags_Disabled . ' ',
 				'value'   => '1',
-				'checked' => ( $showFlags && isset( $this->data['show_flag_currency_list'] ) ) ? 'checked' : '',
+				'checked' => ( $woobewoo_cs_show_flags && isset( $this->data['show_flag_currency_list'] ) ) ? 'checked' : '',
 			)
 		)
 	);
 	?>
-	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_flag_currency_list' ) ); ?>"><?php esc_html_e( 'show flags in currency list', 'woo-currency' ); ?> <?php echo wp_kses_post( $proFlagsSup ); ?></label>
+	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'show_flag_currency_list' ) ); ?>"><?php esc_html_e( 'show flags in currency list', 'woo-currency' ); ?> <?php echo wp_kses_post( $woobewoo_cs_pro_sup ); ?></label>
 </div>
 <div class="wcwuWidgetRow">
 	<label for="<?php echo esc_attr( $this->widget->get_field_id( 'exclude' ) ); ?>"><?php esc_html_e( 'Excluded currencies', 'woo-currency' ); ?></label><br>
@@ -181,4 +176,3 @@ $proFlagsSup      = ! $showFlags ? '<sup>PRO</sup>' : '';
 	<span style="margin-left:3px; margin-top:6px; float:left"><?php esc_html_e( 'px', 'woo-currency' ); ?></span>
 </div>
 <?php
-// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound

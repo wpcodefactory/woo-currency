@@ -152,19 +152,16 @@ class WooBeWoo_CS_Currency_View extends WooBeWoo_CS_View {
 		$defOptions = $module->getDefaultOptions();
 		$currencies = $model->getCurrencies();
 
-		$customSymbolsModule = WooBeWoo_CS_Frame::_()->getModule('custom_symbols');
-		if($customSymbolsModule){
-			$currenciesSymbols = $customSymbolsModule->getModel()->getCurrencyUserSymbols();
+		$customSymbolsModule = WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_has_custom_symbols', false );
+
+		$flagsModule = WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_has_flags', false );
+		if ( $flagsModule ) {
+			$this->assign( 'flagsModule', true );
 		}
 
-		$flagsModule = WooBeWoo_CS_Frame::_()->getModule('flags');
-		if($flagsModule){
-			$this->assign('flagsModule', $flagsModule);
-		}
-
-		$optionsProModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
-		if($optionsProModule){
-			$this->assign('optionsProModule', $optionsProModule);
+		$optionsProModule = ! empty( $module->optionsPro );
+		if ( $optionsProModule ) {
+			$this->assign( 'optionsProModule', true );
 		}
 
 		$currencies = array_merge(array(array()), $currencies);
@@ -201,12 +198,8 @@ class WooBeWoo_CS_Currency_View extends WooBeWoo_CS_View {
 		$module      = $this->getModule();
 		$model       = $this->getModel();
 		$moduleIsPro = !empty($array[1]) ? $array[1] : false;
-		if (
-			!empty($moduleIsPro) &&
-			$moduleIsPro &&
-			WooBeWoo_CS_Frame::_()->getModule('options_pro')
-		) {
-			$options = WooBeWoo_CS_Frame::_()->getModule('options_pro')->getModel()->getOptionsPro();
+		if ( $moduleIsPro && ! empty( $module->optionsPro ) ) {
+			$options = $module->optionsPro;
 		} else {
 			$options = $model->getOptions();
 		}
@@ -227,14 +220,13 @@ class WooBeWoo_CS_Currency_View extends WooBeWoo_CS_View {
 		$model           = $this->getModel();
 		$moduleIsPro     = !empty($array[2]) ? $array[2] : false;
 		$showPreviewAjax = !empty($array[3]) ? $array[3] : false;
-		if (
-			$moduleIsPro &&
-			WooBeWoo_CS_Frame::_()->getModule('options_pro')
-		) {
-			$options = WooBeWoo_CS_Frame::_()->getModule('options_pro')->getModel()->getOptionsPro();
+
+		if ( $moduleIsPro && ! empty( $module->optionsPro ) ) {
+			$options = $module->optionsPro;
 		} else {
 			$options = $model->getOptions();
 		}
+
 		$defOptions = $module->getDefaultOptions();
 		$this->assign('moduleName', $array[0]);
 		$this->assign('moduleTab', $array[1]);

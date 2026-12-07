@@ -65,18 +65,15 @@ class WooBeWoo_CS_Currency_Widget_Controller extends WooBeWoo_CS_Controller {
 		$cryptoCurrencyList = WooBeWoo_CS_Frame::_()->getModule('currency')->getCryptoCurrencyList();
 		$rates = array();
 
-		$proModule = WooBeWoo_CS_Frame::_()->getModule('options_pro');
-		$rounding = false;
-		if($proModule){
-			$options = $proModule->getModel()->getOptionsPro();
-			if (isset($options['currency_rates']) && isset($options['currency_rates']['design_tab'])) {
-				$ratesSettings = $options['currency_rates']['design_tab'];
-        		if (isset($ratesSettings['cr_rounding']) && $ratesSettings['cr_rounding'] == '1') {
-        			$decimal = isset($ratesSettings['cr_decimal']) ? (int) $ratesSettings['cr_decimal'] : 0;
-       				$rounding = true;
-       			}
-       		}
-		}
+		$rounding_data = WooBeWoo_CS_Dispatcher::applyFilters(
+			'woobewoo_cs_currency_rates_rounding',
+			array(
+				'rounding' => false,
+				'decimal'  => 0,
+			)
+		);
+		$rounding = ! empty( $rounding_data['rounding'] );
+		$decimal  = isset( $rounding_data['decimal'] ) ? (int) $rounding_data['decimal'] : 0;
 
 		if(!empty($currencies) && isset($currencies[$current])) {
 			foreach($currencies as $c) {

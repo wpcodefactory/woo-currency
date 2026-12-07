@@ -110,9 +110,10 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
     {
         $currencies = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getModel()->getCurrencies();
         $currencySymbols = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getCurrencySymbols();
-        if ( !empty( WooBeWoo_CS_Frame::_()->getModule( 'flags' ) ) ) {
-            $flagsList = WooBeWoo_CS_Frame::_()->getModule( 'flags' )->getFlagsList();
-        }
+
+	    $hasFlags  = (bool) WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_has_flags', false );
+	    $flagsList = $hasFlags ? WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_get_flags_list', array() ) : array();
+
         $currenciesOpts = array();
         foreach ( $currencies as $c ) {
             switch ( $template ) {

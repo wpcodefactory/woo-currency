@@ -161,12 +161,6 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 
 		add_action('widgets_init', array($this, 'overrideWcWidgetLayeredNavFilters'), 11);
 
-		if ( ! is_admin() && $this->optionsPro ) {
-			add_filter( 'woocommerce_shortcode_products_query', array( $this, 'loadProductsFilter' ) );
-			add_action( 'woocommerce_product_query', array( $this, 'loadProductsFilter' ) );
-			add_filter( 'pre_handle_404', array( $this, 'checkAvailabilityForCountry' ), 10, 2 );
-		}
-
 		// woo-payment-gateway plugin doesn't use raw_woocommerce_price filter when getting total price
 		if ( !function_exists( 'is_plugin_active' ) ) {
 			include_once (ABSPATH . 'wp-admin/includes/plugin.php');
@@ -1600,8 +1594,6 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 			)
 		);
 
-		$updateRates = WooBeWoo_CS_Frame::_()->getModule('update_rates');
-
 		$options = array(
 			'currencies' => array(),
 			'options' => array(
@@ -1656,83 +1648,6 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 						'attrs' => 'style="margin:0px; width:400px;"',
 					),
 				),
-				'ecb_converter_apikey' => array(
-					'html' => 'input',
-					'row_classes' => 'wcuOptionsEcbApiKey wcuOptionsConverterRow wcuSwEnableDesign',
-					'row_parent' => 'converter_type',
-					'row_show' => 'ecb',
-					'row_hide' => '',
-					'tooltip' => sprintf(
-						/* Translators: %s: URL. */
-						__(
-							'Insert the European Central Bank API key of the converter in this field. Read <a target="blank" href="%s"> instructions </a> on how to get a European Central Bank API key for the converter. If the field is empty, European Central Bank will use the default API key - this may create an error when getting the exchange rate.',
-							'woo-currency'
-						),
-						'https://exchangeratesapi.io/faq/'
-					),
-					'label' => __('European Central Bank API key', 'woo-currency'),
-					'params' => array(
-						'label_attrs' => 'class="wcuSwitcherInputLabel" ',
-						'attrs' => 'class="wcuSwitcherInput" style="margin:0px; width:400px;"',
-					),
-				),
-				'fixer_converter_apikey' => array(
-					'html' => 'input',
-					'row_classes' => 'wcuOptionsFixerApiKey wcuOptionsConverterRow wcuSwEnableDesign',
-					'row_parent' => 'converter_type',
-					'row_show' => 'fixer',
-					'row_hide' => '',
-					'tooltip' => sprintf(
-						/* Translators: %s: URL. */
-						__(
-							'Insert the Fixer API key of the converter in this field. Get <a target="blank" href="%s"> API key </a> for the Fixer converter. If the field is empty, Fixer will use the default API key - this may create an error when getting the exchange rate.',
-							'woo-currency'
-						),
-						'https://fixer.io/product'
-					),
-					'label' => __('Fixer API key', 'woo-currency'),
-					'params' => array(
-						'label_attrs' => 'class="wcuSwitcherInputLabel" ',
-						'attrs' => 'class="wcuSwitcherInput" style="margin:0px; width:400px;"',
-					),
-				),
-				'currencylayer_converter_apikey' => array(
-					'html' => 'input',
-					'row_classes' => 'wcuOptionsCurrencylayerApiKey wcuOptionsConverterRow wcuSwEnableDesign',
-					'row_parent' => 'converter_type',
-					'row_show' => 'currencylayer',
-					'row_hide' => '',
-					'tooltip' => sprintf(
-						/* Translators: %s: URL. */
-						__( 'Insert the currencylayer API key of the converter in this field. Get <a target="blank" href="%s"> API key </a> for the currencylayer converter. If the field is empty, currencylayer will use the default API key - this may create an error when getting the exchange rate.', 'woo-currency' ),
-						'https://currencylayer.com/product'
-					),
-					'label' => __('Currencylayer API key', 'woo-currency'),
-					'params' => array(
-						'label_attrs' => 'class="wcuSwitcherInputLabel" ',
-						'attrs' => 'class="wcuSwitcherInput" style="margin:0px; width:400px;"',
-					),
-				),
-				'oer_converter_apikey' => array(
-					'html' => 'input',
-					'row_classes' => 'wcuOptionsOerApiKey wcuOptionsConverterRow wcuSwEnableDesign',
-					'row_parent' => 'converter_type',
-					'row_show' => 'oer',
-					'row_hide' => '',
-					'tooltip' => sprintf(
-						/* Translators: %s: URL. */
-						__(
-							'Insert the Open Exchange Rates API key of the converter in this field. Get <a target="blank" href="%s"> API key </a> for the Open Exchange Rates converter. If the field is empty, Open Exchange Rates will use the default API key - this may create an error when getting the exchange rate.',
-							'woo-currency'
-						),
-						'https://openexchangerates.org/signup'
-					),
-					'label' => __('Open Exchange Rates API key', 'woo-currency'),
-					'params' => array(
-						'label_attrs' => 'class="wcuSwitcherInputLabel" ',
-						'attrs' => 'class="wcuSwitcherInput" style="margin:0px; width:400px;"',
-					),
-				),
 				'convert_checkout' => array(
 					'html' => 'checkboxHiddenVal',
 					'row_classes' => '',
@@ -1762,7 +1677,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 					'row_classes' => '',
 					'row_show' => 'all',
 					'tooltip' => __('Automatic update of exchange rates for the selected schedule.', 'woo-currency'),
-					'label' => ($updateRates) ? __('Automatic exchange rates updates', 'woo-currency') : __('Automatic exchange rates updates <sup class="pro-label">PRO</sup>', 'woo-currency'),
+					'label' => __('Automatic exchange rates updates <sup class="pro-label">PRO</sup>', 'woo-currency'),
 					'params' => array(
 						'options' => array(
 							'disabled' => __('Enter Rates Manually', 'woo-currency'),
@@ -1772,7 +1687,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 							'daily' => __('Update Daily', 'woo-currency'),
 							'weekly' => __('Update Weekly', 'woo-currency'),
 						),
-						'attrs' => ($updateRates) ? '' : 'disabled',
+						'attrs' => 'disabled',
 					),
 				),
 				'aur_email_notice' => array(
@@ -1780,13 +1695,13 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 					'row_classes' => '',
 					'row_show' => 'all',
 					'tooltip' => __('Sends to admin email notice with result values of automatic exchange rates update.', 'woo-currency'),
-					'label' => ($updateRates) ? __('Automatic exchange rates updates (notice admin by email)', 'woo-currency') : __('Automatic exchange rates updates (notice admin by email) <sup class="pro-label">PRO</sup>', 'woo-currency'),
+					'label' => __('Automatic exchange rates updates (notice admin by email) <sup class="pro-label">PRO</sup>', 'woo-currency'),
 					'params' => array(
 						'options' => array(
 							'disabled' => __('Disabled', 'woo-currency'),
 							'enabled' => __('Enabled', 'woo-currency'),
 						),
-						'attrs' => ($updateRates) ? '' : 'disabled',
+						'attrs' => 'disabled',
 					),
 				),
 				'disable_uris' => array(
@@ -1987,18 +1902,12 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 		);
 		$cryptoCurrencyList = $this->getCryptoCurrencyList();
 		$currencySymbols = array_merge( $currencySymbols, $cryptoCurrencyList);
-		$customSymbols = WooBeWoo_CS_Frame::_()->getModule('custom_symbols');
-		if ( $customSymbols && $isMerge && $currencyUserSymbols = $customSymbols->getModel()->getCurrencyUserSymbols() ) {
-					if (!empty($currencyUserSymbols) && $currencyUserSymbols) {
-						$currencySymbols = array_merge($currencyUserSymbols, $currencySymbols);
-					}
-		}
-		$customCurrenciesList = isset($this->optionsPro['custom_currency']) ? $this->optionsPro['custom_currency'] : array();
-		if ( $customCurrenciesList ) {
-			$currencySymbols = array_merge($customCurrenciesList, $currencySymbols);
-		}
 
-		return $currencySymbols;
+		return WooBeWoo_CS_Dispatcher::applyFilters(
+			'woobewoo_cs_currency_symbols_list',
+			$currencySymbols,
+			$isMerge
+		);
 	}
 
 	public function getCurrencyDecimalsList() {
@@ -2051,48 +1960,5 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 			include(WOOBEWOO_CS_MODULES_DIR . 'currency/includes/class-woobewoo-cs-widget-layered-nav-filters.php');
 			register_widget( 'WooBeWoo_CS_Widget_Layered_Nav_Filters' );
 		}
-	}
-
-	/**
-	 * loadProductsFilter.
-	 *
-	 * @version 2.4.3
-	 */
-	public function loadProductsFilter( $q ) {
-		$countryCode  = WooBeWoo_CS_Frame::_()->getModule( 'geoip_rules' )->getUserCountryCode();
-		$currencyCode = WooBeWoo_CS_Frame::_()->getModule( 'geoip_rules' )->getCurrencyCodeByCountry( $countryCode );
-		if ( '' !== $currencyCode ) {
-			$metaQuery[] = array( 'key' => 'wcu_currency_unavailable_' . $currencyCode, 'compare' => 'NOT EXISTS' );
-			if ( $q instanceof WP_Query ) {
-				$metaQuery = array_merge( $q->get( 'meta_query' ), $metaQuery );
-				$q->set( 'meta_query', $metaQuery );
-			} else {
-				$q['meta_query'] = ( isset( $q['meta_query'] ) ) ? array_merge( $q['meta_query'], $metaQuery ) : $metaQuery; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-			}
-		}
-
-		return $q;
-	}
-
-	/**
-	 * checkAvailabilityForCountry.
-	 *
-	 * @version 2.4.3
-	 */
-	public function checkAvailabilityForCountry( $preempt, $wp_query ) {
-		if (is_single()) {
-			$countryCode  = WooBeWoo_CS_Frame::_()->getModule( 'geoip_rules' )->getUserCountryCode();
-			$currencyCode = WooBeWoo_CS_Frame::_()->getModule( 'geoip_rules' )->getCurrencyCodeByCountry( $countryCode );
-			if ( '' !== $currencyCode ) {
-				$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-				$isUnavailable = get_post_meta( url_to_postid( $request_uri ), 'wcu_currency_unavailable_' . $currencyCode );
-				if ( $isUnavailable ) {
-					$wp_query->set_404();
-					status_header( 404 );
-					nocache_headers();
-				}
-			}
-		}
-		return false;
 	}
 }

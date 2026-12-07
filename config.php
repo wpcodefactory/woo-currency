@@ -73,7 +73,7 @@ define( 'WOOBEWOO_CS_CURRENT', 'current' );
 define( 'WOOBEWOO_CS_EOL', "\n" );
 
 define( 'WOOBEWOO_CS_PLUGIN_INSTALLED', true );
-define( 'WOOBEWOO_CS_VERSION', '2.4.3-dev-20261207-0740' );
+define( 'WOOBEWOO_CS_VERSION', '2.4.3-dev-20261207-2055' );
 define( 'WOOBEWOO_CS_DEV_VER', 1 );
 define( 'WOOBEWOO_CS_USER', 'user' );
 

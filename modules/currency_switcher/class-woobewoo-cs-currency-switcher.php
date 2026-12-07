@@ -181,18 +181,10 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 	 */
 	public function getOptionsParams() {
 		$fontFamilyList = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getFontFamilyList();
-		$optionsPro     = WooBeWoo_CS_Frame::_()->getModule( 'options_pro' );
-		$optionsProFlag = WooBeWoo_CS_Frame::_()->getModule( 'flags' );
-		$proModule      = false;
-		$flagModule     = false;
-		if ( ! empty( $optionsPro ) ) {
-			$proModule = true;
-		}
-		if ( ! empty( $optionsProFlag ) ) {
-			$flagModule = true;
-		}
+		$flagModule     = WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_has_flags', false );
+
 		// to find params description and hooks @see WooBeWoo_CS_Currency::getOptionsParams
-		return array(
+		$options = array(
 			'design_tab'        => array(
 				'enable'                              => array(
 					'html'        => 'checkboxHiddenVal',
@@ -221,7 +213,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 						'data-target-toggle' => '.wcuSwEnableDesign, .wcuSwEnablePosition, .wcuSwEnableShow, .wcuSwEnableLayout, .wcuSwEnableCurCurrency, .wcuSwEnableHorizOffset, .wcuSwEnableOpacity, .wcuSwEnableHeader',
 					),
 				),
-				'design'                              => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsDesign() : array(
+				'design'                              => array(
 					'html'        => 'selectbox',
 					'row_classes' => 'wcuSwOptionsDesign wcuSwEnableDesign',
 					'row_parent'  => 'type',
@@ -362,7 +354,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 					'html'        => 'checkboxHiddenVal',
 					'row_classes' => 'wcuSwEnableShow',
 					'row_parent'  => 'type',
-					'row_show'    => $proModule ? 'hidden' : 'floating',
+					'row_show'    => 'floating',
 					'tooltip'     => __( 'Show currency rates in order list for Currency Switcher Floating.', 'woo-currency' ),
 					'label'       => __( 'Show rates in order', 'woo-currency' ) . ' <sup>PRO</sup>',
 					'params'      => array(
@@ -380,14 +372,14 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 					'params'      => array(
 						'id'      => 'wcuShowFloatingOrder',
 						'attrs'   => 'style="height:130px;"',
-						'options' => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsFloatingOrder() : array(
+						'options' => array(
 							'name'   => __( 'Currency codes', 'woo-currency' ),
 							'title'  => __( 'Titles', 'woo-currency' ),
 							'symbol' => __( 'Currency symbols', 'woo-currency' ),
 						),
 					),
 				),
-				'icon_size'                           => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsIconSize() : array(
+				'icon_size'                           => array(
 					'html'        => 'radiobuttons',
 					'row_classes' => 'wcuSwEnableDesign',
 					'row_parent'  => 'type',
@@ -503,7 +495,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 					'html'        => 'checkboxHiddenVal',
 					'row_classes' => 'wcuSwEnableShow',
 					'row_parent'  => 'type',
-					'row_show'    => $proModule ? 'hidden' : 'floating',
+					'row_show'    => 'floating',
 					'tooltip'     => __( 'Show currency flag in opening button.', 'woo-currency' ),
 					'label'       => __( 'Show flags in button', 'woo-currency' ) . ' <sup>PRO</sup>',
 					'params'      => array(
@@ -519,7 +511,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 					'inrow'       => 'open',
 					'tooltip'     => __( 'Choose your preferred currency display.', 'woo-currency' ),
 					'label'       => __( 'Switcher opening button', 'woo-currency' ),
-					'params'      => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsFloatingOpeningButton() : array(
+					'params'      => array(
 						'attrs'   => 'class="wcuSwitcherRadioLabel"',
 						'no_br'   => true,
 						'options' => array(
@@ -775,7 +767,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 						),
 					),
 				),
-				'icon_type'                           => $proModule ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProCsIconType() : array(
+				'icon_type'                           => array(
 					'html'        => 'radiobuttons',
 					'row_classes' => 'wcuSwEnableDesign wcuHidden',
 					'row_parent'  => 'type',
@@ -1374,29 +1366,13 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 						'options' => WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getAllPostTypes(),
 					),
 				),
-				'show_popup_message'                       => $proModule && method_exists( WooBeWoo_CS_Frame::_()->getModule( 'options_pro' ), 'getProShowPopupSwitcherMessage' ) ? WooBeWoo_CS_Frame::_()->getModule( 'options_pro' )->getProShowPopupSwitcherMessage() : array(
+				'show_popup_message'                       => array(
 					'html'        => 'checkboxHiddenVal',
 					'row_classes' => '',
 					'row_show'    => '',
 					'row_hide'    => '',
 					'tooltip'     => __( 'Show popup message "Do you want change currency?". Read more in the <a href="https://woobewoo.com/documentation/currency-switcher-mode/">documentation</a>.', 'woo-currency' ),
-					'label'       => sprintf(
-						/* Translators: %s: Option. */
-						__(
-							'Show popup message for switcher <sup>PRO</sup> %s',
-							'woo-currency'
-						),
-						$proModule ?
-							(
-								method_exists(
-									WooBeWoo_CS_Frame::_()->getModule( 'options_pro' ),
-									'getProShowPopupSwitcherMessage'
-								) ?
-								'' :
-								__( '(since version 1.4.0)', 'woo-currency' )
-							) :
-							''
-					),
+					'label'       =>__( 'Show popup message for switcher <sup>PRO</sup>', 'woo-currency' ),
 					'params'      => array(
 						'value' => '1',
 						'attrs' => 'disabled',
@@ -1471,6 +1447,12 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 					'label'       => __( 'PHP Shortcode (widget version)', 'woo-currency' ),
 				),
 			),
+		);
+
+		// Allow Pro plugin to extend the currency switcher options.
+		return WooBeWoo_CS_Dispatcher::applyFilters(
+			'woobewoo_cs_currency_switcher_options_params',
+			$options
 		);
 	}
 

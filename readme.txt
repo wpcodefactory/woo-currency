@@ -143,7 +143,7 @@ This service is used to retrieve currency exchange rates.
 
 API domain and endpoint used by the plugin:
 
-* `free.currencyconverterapi.com`Q
+* `free.currencyconverterapi.com`
 * API endpoint: `http://free.currencyconverterapi.com/api/v6/convert?apiKey={api_key}&q={from}_{to}&compact=y`
 
 Data sent to Free Currency Converter API:

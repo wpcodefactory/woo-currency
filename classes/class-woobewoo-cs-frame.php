@@ -210,8 +210,8 @@ class WooBeWoo_CS_Frame {
 				if ( isset( $permissions[ WOOBEWOO_CS_METHODS ] )
 					&& ! empty( $permissions[ WOOBEWOO_CS_METHODS ] )
 				) {
-					foreach ( $permissions[ WOOBEWOO_CS_METHODS ] as $method => $permissions ) { // Make case-insensitive.
-						$permissions[ WOOBEWOO_CS_METHODS ][ strtolower( $method ) ] = $permissions;
+					foreach ( $permissions[ WOOBEWOO_CS_METHODS ] as $method => $permission ) { // Make case-insensitive.
+						$permissions[ WOOBEWOO_CS_METHODS ][ strtolower( $method ) ] = $permission;
 					}
 					if ( array_key_exists( $action, $permissions[ WOOBEWOO_CS_METHODS ] ) ) { // Permission for this method exists.
 						$currentUserPosition = self::_()->getModule( 'user' )->getCurrentUserPosition();
@@ -236,16 +236,16 @@ class WooBeWoo_CS_Frame {
 							if ( in_array( $action, $lowerMethods ) ) { // Permission for this method exists.
 								if ( $currentUserPosition === $userlevel ) {
 									$res = true;
+									break;
 								}
-								break;
 							}
 						} else {
 							$lowerMethod = strtolower( $methods ); // Make case-insensitive.
 							if ( $lowerMethod == $action ) { // Permission for this method exists.
 								if ( $currentUserPosition === $userlevel ) {
 									$res = true;
+									break;
 								}
-								break;
 							}
 						}
 					}

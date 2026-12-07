@@ -58,7 +58,7 @@ class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 				$showFlags = false;
 				$moduleFlags = false;
 
-				if (!empty(WooBeWoo_CS_Frame::_()->getModule('flags'))) {
+				if ( WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_has_flags', false ) ) {
 					if ( ($showAs === 'flags') || $showFlagDropdown || $showFlagCurrencyList ) {
 						$showFlags = true;
 					}
@@ -119,9 +119,9 @@ class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 	public function getCurrenciesOpts($template, $labelType, $showFlags) {
 		$currencies = WooBeWoo_CS_Frame::_()->getModule('currency')->getModel()->getCurrencies();
 		$currencySymbols = WooBeWoo_CS_Frame::_()->getModule('currency')->getCurrencySymbols();
-		$options = WooBeWoo_CS_Frame::_()->getModule('currency')->getModel()->getOptions();
+
 		if ( $showFlags ) {
-			$flagsList = WooBeWoo_CS_Frame::_()->getModule('flags')->getFlagsList();
+			$flagsList = WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_get_flags_list', array() );
 		}
 		$currenciesOpts = array();
 		foreach($currencies as $c) {
