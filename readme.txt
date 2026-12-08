@@ -1,7 +1,7 @@
 === Currency Switcher for WooCommerce by WBW ===
 Contributors: woobewoo
 Tags: currency switcher, multi currency, currency converter, currency, woocommerce
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.4.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -234,13 +234,14 @@ The plugin only sends the currency codes and configured API key required to perf
 
 == Changelog ==
 
-= 2.5.0 - 07/12/2026 =
+= 2.5.0 - 08/12/2026 =
 * Fix - Fixed Multisite activation leaving the wrong site context active.
 * Fix - Created database tables with the WordPress charset and dbDelta-compatible schema.
 * Dev - Prefixes updated (from `wcu` to `woobewoo_cs`).
 * Dev - Removed Mixpanel analytics and all automatic usage tracking.
 * Dev - Removed the unused admin tutorial and tour assets.
 * Dev - Removed unused deprecated date formatting helpers.
+* Tested up to: 7.2.
 
 = 2.4.2 - 30/11/2026 =
 * Fix - Fixed the default widget layouts for the Currency Switcher and Currency Converter.
