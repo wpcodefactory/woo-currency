@@ -2,7 +2,7 @@
 Contributors: woobewoo
 Tags: currency switcher, multi currency, currency converter, currency, woocommerce
 Tested up to: 7.2
-Stable tag: 2.4.2
+Stable tag: 2.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -234,7 +234,7 @@ The plugin only sends the currency codes and configured API key required to perf
 
 == Changelog ==
 
-= 2.5.0 - 08/12/2026 =
+= 2.5.0 - 09/12/2026 =
 * Fix - Fixed Multisite activation leaving the wrong site context active.
 * Fix - Created database tables with the WordPress charset and dbDelta-compatible schema.
 * Dev - Prefixes updated (from `wcu` to `woobewoo_cs`).
