@@ -470,3 +470,42 @@ if ( ! function_exists( 'woobewoo_cs_esc_html_recursively' ) ) {
 		return $options;
 	}
 }
+
+if ( ! function_exists( 'woobewoo_cs_sanitize_css_color' ) ) {
+	/**
+	 * Sanitize a CSS color value.
+	 *
+	 * Only well-formed hex, functional (rgb/rgba/hsl/hsla) and named colors are
+	 * allowed. Anything else falls back to $fallback. This prevents CSS
+	 * injection when a stored color is printed inside an inline <style> block.
+	 *
+	 * @version 2.5.0
+	 * @since   2.5.0
+	 *
+	 * @param mixed  $value    Value to sanitize.
+	 * @param string $fallback Value returned when $value is not a valid color.
+	 * @return string
+	 */
+	function woobewoo_cs_sanitize_css_color( $value, $fallback = '' ) {
+		if ( ! is_string( $value ) ) {
+			return $fallback;
+		}
+		$value = trim( $value );
+		if ( '' === $value ) {
+			return $fallback;
+		}
+		// Hex: #rgb, #rgba, #rrggbb, #rrggbbaa.
+		if ( preg_match( '/^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $value ) ) {
+			return $value;
+		}
+		// Functional notations: rgb, rgba, hsl, hsla.
+		if ( preg_match( '/^(?:rgb|rgba|hsl|hsla)\(\s*[0-9a-zA-Z.,%\s\/\+\-]+\)$/', $value ) ) {
+			return $value;
+		}
+		// CSS named colors and global keywords.
+		if ( preg_match( '/^[a-zA-Z]+$/', $value ) ) {
+			return $value;
+		}
+		return $fallback;
+	}
+}

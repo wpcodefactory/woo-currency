@@ -10,10 +10,10 @@
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-$btn_bg_color   = isset( $this->instance['btn_bg_color'] ) ? $this->instance['btn_bg_color'] : '#fafafa';
-$btn_bg_color_h = isset( $this->instance['btn_bg_color_h'] ) ? $this->instance['btn_bg_color_h'] : '#fafafa';
-$btn_txt_color  = isset( $this->instance['btn_txt_color'] ) ? $this->instance['btn_txt_color'] : 'black';
-$layout         = isset( $this->instance['layout'] ) ? $this->instance['layout'] : 'horizontal';
+$btn_bg_color   = isset( $this->instance['btn_bg_color'] ) ? woobewoo_cs_sanitize_css_color( $this->instance['btn_bg_color'], '#fafafa' ) : '#fafafa';
+$btn_bg_color_h = isset( $this->instance['btn_bg_color_h'] ) ? woobewoo_cs_sanitize_css_color( $this->instance['btn_bg_color_h'], '#fafafa' ) : '#fafafa';
+$btn_txt_color  = isset( $this->instance['btn_txt_color'] ) ? woobewoo_cs_sanitize_css_color( $this->instance['btn_txt_color'], '#000000' ) : '#000000';
+$layout         = $this->instance['layout'] ?? 'horizontal';
 ?>
 	<style>
 		#wcuCurrencyConverterWidget_<?php echo absint( $this->randId ); ?>.wcuCurrencyConverterWidget .wcuExchangeIcon {
@@ -45,12 +45,10 @@ $layout         = isset( $this->instance['layout'] ) ? $this->instance['layout']
 			line-height: 21px;
 		}
 
-
-
 		<?php
-			$show_on_widths = isset($this->instance['show_on_widths']) ? $this->instance['show_on_widths'] : false;
-			$show_on_screen_compare = isset($this->instance['show_on_screen_compare']) ? $this->instance['show_on_screen_compare'] : false;
-			$show_on_screen_value = isset($this->instance['show_on_widths_value']) ? $this->instance['show_on_widths_value'] : false;
+			$show_on_widths         = ! empty( $this->instance['show_on_widths'] );
+			$show_on_screen_compare = $this->instance['show_on_screen_compare'] ?? '';
+			$show_on_screen_value   = absint( $this->instance['show_on_widths_value'] ?? 0 );
 		?>
 
 		<?php if ( $show_on_widths && $show_on_screen_value && in_array( $show_on_screen_compare, array( 'less', 'more' ), true ) ) { ?>

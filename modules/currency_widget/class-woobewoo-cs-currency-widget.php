@@ -24,11 +24,19 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 		add_shortcode(WOOBEWOO_CS_SHORTCODE_RATES, array($this, 'drawRatesWidget'));
 
 		add_action('widgets_init', array($this, 'registerWidget'));
-		add_action('admin_enqueue_scripts', array($this, 'addColorPickerScripts'));
+		add_action('admin_enqueue_scripts', array($this, 'enqueue_scripts'));
     }
-	function addColorPickerScripts($hook){
+
+	/**
+	 * enqueue_scripts
+	 *
+	 * @version 2.5.0
+	 */
+	function enqueue_scripts($hook){
 		wp_enqueue_script('wp-color-picker');
 		wp_enqueue_style('wp-color-picker');
+
+		wp_enqueue_script('adminOptionsWcu', WOOBEWOO_CS_JS_PATH . 'admin.options.js', array('jquery', 'wp-color-picker'), false, true);
 	}
 	/**
 	 * registerWidget.

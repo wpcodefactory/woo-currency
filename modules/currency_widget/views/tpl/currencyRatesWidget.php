@@ -13,9 +13,9 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <style>
 	<?php
-		$show_on_widths = isset($this->instance['show_on_widths']) ? $this->instance['show_on_widths'] : false;
-		$show_on_screen_compare = isset($this->instance['show_on_screen_compare']) ? $this->instance['show_on_screen_compare'] : false;
-		$show_on_screen_value = isset($this->instance['show_on_widths_value']) ? $this->instance['show_on_widths_value'] : false;
+	$show_on_widths         = ! empty( $this->instance['show_on_widths'] );
+	$show_on_screen_compare = $this->instance['show_on_screen_compare'] ?? '';
+	$show_on_screen_value   = absint( $this->instance['show_on_widths_value'] ?? 0 );
 	?>
 	<?php if ($show_on_widths && $show_on_screen_compare && $show_on_screen_value) { ?>
 		<?php if ($show_on_screen_compare === 'less') {

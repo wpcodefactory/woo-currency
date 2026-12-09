@@ -938,9 +938,21 @@ jQuery(function ($) {
 	"use strict";
 
 	// WordPress color picker.
-	$(".woobewoo-cs-color-picker").each(function () {
-		$(this).wpColorPicker();
-	});
+	// Initialize WordPress color picker.
+	function initColorPicker( context ) {
+		$( context ).find( ".woobewoo-cs-color-picker" ).each( function () {
+			if ( !$( this ).hasClass( "wp-color-picker" ) ) {
+				$( this ).wpColorPicker();
+			}
+		} );
+	}
+
+	// Initialize existing fields.
+	initColorPicker( document );
+	// Initialize dynamically added or updated widgets.
+	$( document ).on( "widget-added widget-updated", function ( event, widget ) {
+		initColorPicker( widget );
+	} );
 
 	// Sync checkbox value with its hidden input.
 	$(document).on("change", ".woobewoo-cs-checkbox-hidden-val", function () {
