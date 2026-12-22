@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -300,20 +300,31 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 		return strpos( $uri, 'wp-json/wc/store/') !== false || strpos( $uri, '/checkout?__experimental_calc_totals=true') !== false;
 	}
 
-	public function getCurrencyPriceCart($price) {
-		if (!empty($_GET['wc-ajax']) && ($_GET['wc-ajax'] == 'ppc-create-order')) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$payload = file_get_contents( 'php://input' );
-			if ($payload) {
-				$payloadJson   = json_decode( $payload, true );
-				if ($payloadJson && !empty($payloadJson['context']) && ($payloadJson['context'] == 'cart' || $payloadJson['context'] == 'checkout')) {
-					return $this->getModel()->getCurrencyPrice($price, null);
+	/**
+	 * getCurrencyPriceCart.
+	 *
+	 * @version 2.5.1
+	 */
+	public function getCurrencyPriceCart( $price ) {
+		$wcAjax = isset( $_GET['wc-ajax'] ) ? sanitize_key( wp_unslash( $_GET['wc-ajax'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( 'ppc-create-order' === $wcAjax ) {
+			$payload = file_get_contents( 'php://input' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the raw request body.
+			if ( is_string( $payload ) && '' !== $payload && strlen( $payload ) <= 1048576 ) {
+				$payloadJson = json_decode( $payload, true, 64 );
+				if ( JSON_ERROR_NONE === json_last_error() && is_array( $payloadJson ) ) {
+					$payloadJson = map_deep( $payloadJson, 'sanitize_text_field' );
+					$context     = isset( $payloadJson['context'] ) ? sanitize_key( $payloadJson['context'] ) : '';
+					if ( in_array( $context, array( 'cart', 'checkout' ), true ) ) {
+						return $this->getModel()->getCurrencyPrice($price, null);
+					}
 				}
 			}
 		}
-		if (!has_block('woocommerce/cart') && !has_block('woocommerce/checkout') && !$this->isBlocksAPI()) {
+		if ( ! has_block( 'woocommerce/cart' ) && ! has_block( 'woocommerce/checkout' ) && ! $this->isBlocksAPI() ) {
 			return $price;
 		}
-		return $this->getModel()->getCurrencyPrice($price, null);
+
+		return $this->getModel()->getCurrencyPrice( $price, null );
 	}
 
 	function removeConvertTotalPrice() {

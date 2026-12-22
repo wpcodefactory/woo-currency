@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Widget Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -30,13 +30,13 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 	/**
 	 * enqueue_scripts
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	function enqueue_scripts($hook){
 		wp_enqueue_script('wp-color-picker');
 		wp_enqueue_style('wp-color-picker');
 
-		wp_enqueue_script('adminOptionsWcu', WOOBEWOO_CS_JS_PATH . 'admin.options.js', array('jquery', 'wp-color-picker'), WOOBEWOO_CS_VERSION, true);
+		WooBeWoo_CS_Frame::_()->addScript( 'adminOptionsWcu', WOOBEWOO_CS_JS_PATH . 'admin.options.js', array(), false, true );
 	}
 	/**
 	 * registerWidget.

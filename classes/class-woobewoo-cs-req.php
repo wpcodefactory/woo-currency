@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Req Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -225,7 +225,7 @@ class WooBeWoo_CS_Req {
 	 * Sanitizes a $_FILES array: file names and MIME types are cleaned;
 	 * tmp_name is server-generated and left as-is.
 	 *
-	 * @version 2.4.0
+	 * @version 2.5.1
 	 * @since   2.4.0
 	 *
 	 * @param array $files Raw $_FILES array.
@@ -233,26 +233,39 @@ class WooBeWoo_CS_Req {
 	 * @return array
 	 */
 	private static function sanitizeFiles( $files ) {
-		// Single file.
-		if ( isset( $files['name'] ) && ! is_array( $files['name'] ) ) {
-			return array(
-				'name'     => isset( $files['name'] ) ? sanitize_file_name( $files['name'] ) : '',
-				'type'     => isset( $files['type'] ) ? sanitize_mime_type( $files['type'] ) : '',
-				'tmp_name' => isset( $files['tmp_name'] ) ? $files['tmp_name'] : '',
-				'size'     => isset( $files['size'] ) ? absint( $files['size'] ) : 0,
-				'error'    => isset( $files['error'] ) ? absint( $files['error'] ) : UPLOAD_ERR_NO_FILE,
-			);
+		if ( ! is_array( $files ) ) {
+			return array();
 		}
 
-		// Multi-file input.
-		if ( isset( $files['name'] ) && is_array( $files['name'] ) ) {
+		// Check for a PHP upload structure.
+		if (
+			isset( $files['name'], $files['tmp_name'], $files['error'] ) &&
+			isset( $files['type'], $files['size'] ) &&
+			(
+				is_string( $files['tmp_name'] ) ||
+				is_array( $files['tmp_name'] )
+			)
+		) {
+			// Single file.
+			if ( ! is_array( $files['name'] ) ) {
+				return array(
+					'name'     => sanitize_file_name( $files['name'] ),
+					'type'     => sanitize_mime_type( $files['type'] ),
+					'tmp_name' => self::sanitizeTmpName( $files['tmp_name'] ),
+					'size'     => absint( $files['size'] ),
+					'error'    => absint( $files['error'] ),
+				);
+			}
+
+			// Multi-file input.
 			$sanitized = array();
+
 			foreach ( array_keys( $files['name'] ) as $i ) {
 				$sanitized['name'][ $i ]     = sanitize_file_name( $files['name'][ $i ] );
-				$sanitized['type'][ $i ]     = sanitize_mime_type( $files['type'][ $i ] );
-				$sanitized['tmp_name'][ $i ] = $files['tmp_name'][ $i ];
-				$sanitized['size'][ $i ]     = absint( $files['size'][ $i ] );
-				$sanitized['error'][ $i ]    = absint( $files['error'][ $i ] );
+				$sanitized['type'][ $i ]     = sanitize_mime_type( $files['type'][ $i ] ?? '' );
+				$sanitized['tmp_name'][ $i ] = self::sanitizeTmpName( $files['tmp_name'][ $i ] ?? '' );
+				$sanitized['size'][ $i ]     = absint( $files['size'][ $i ] ?? 0 );
+				$sanitized['error'][ $i ]    = absint( $files['error'][ $i ] ?? UPLOAD_ERR_NO_FILE );
 			}
 
 			return $sanitized;
@@ -260,11 +273,27 @@ class WooBeWoo_CS_Req {
 
 		// Nested field groups.
 		$sanitized = array();
+
 		foreach ( $files as $key => $value ) {
 			$sanitized[ $key ] = is_array( $value ) ? self::sanitizeFiles( $value ) : $value;
 		}
 
 		return $sanitized;
+	}
+
+	/**
+	 * Only accept a temporary path for a file uploaded in this request.
+	 *
+	 * @since 2.5.1
+	 *
+	 * @param mixed $tmp Temporary file path.
+	 * @return string
+	 */
+	private static function sanitizeTmpName( $tmp ) {
+		if ( ! is_string( $tmp ) || '' === $tmp ) {
+			return '';
+		}
+		return is_uploaded_file( $tmp ) ? $tmp : '';
 	}
 
 	/**
