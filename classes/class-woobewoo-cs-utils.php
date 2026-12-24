@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Utils Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -73,35 +73,6 @@ class WooBeWoo_CS_Utils {
         }
         return false;
     }
-    /**
-     * Copy all files from one directory ($source) to another ($destination)
-     *
-     * @version 2.5.0
-     *
-     * @param string $source path to source directory
-     * @params string $destination path to destination directory
-     */
-    static public function copyDirectories($source, $destination) {
-        if(is_dir($source)) {
-	        wp_mkdir_p($destination);
-            $directory = dir($source);
-            while ( FALSE !== ( $readdirectory = $directory->read() ) ) {
-                if ( $readdirectory == '.' || $readdirectory == '..' ) {
-                    continue;
-                }
-                $PathDir = $source . '/' . $readdirectory; 
-                if (is_dir($PathDir)) {
-                    WooBeWoo_CS_Utils::copyDirectories( $PathDir, $destination . '/' . $readdirectory );
-                    continue;
-                }
-                copy( $PathDir, $destination . '/' . $readdirectory );
-            }
-            $directory->close();
-        } else {
-            copy( $source, $destination );
-        }
-    }
-
 	/**
 	 * getIP.
 	 *
@@ -124,7 +95,7 @@ class WooBeWoo_CS_Utils {
 
 		return '';
 	}
-    
+
     /**
      * Parse xml file into simpleXML object
      * @param string $path path to xml file
@@ -138,7 +109,7 @@ class WooBeWoo_CS_Utils {
     }
     /**
      * Check if the element exists in array
-     * @param array $param 
+     * @param array $param
      */
     static public function xmlAttrToStr($param, $element) {
         if (isset($param[$element])) {
@@ -464,11 +435,11 @@ class WooBeWoo_CS_Utils {
 	static public function isWritable($filename) {
 		return wp_is_writable($filename);
 	}
-	
+
 	static public function isReadable($filename) {
 		return is_readable($filename);
 	}
-	
+
 	static public function fileExists($filename) {
 		return file_exists($filename);
 	}
@@ -570,7 +541,7 @@ class WooBeWoo_CS_Utils {
 		$platform = 'Unknown';
 		$version = '';
 		$pattern = '';
-		
+
 		if($u_agent) {
 			//First get the platform?
 			if (preg_match('/linux/i', $u_agent)) {
@@ -652,7 +623,7 @@ class WooBeWoo_CS_Utils {
 	}
 	static public function getBrowsersList() {
 		return array(
-			'Unknown', 'Internet Explorer', 'Mozilla Firefox', 'Google Chrome', 'Apple Safari', 
+			'Unknown', 'Internet Explorer', 'Mozilla Firefox', 'Google Chrome', 'Apple Safari',
 			'Opera', 'Netscape',
 		);
 	}
@@ -878,6 +849,6 @@ class WooBeWoo_CS_Utils {
 		$post = get_post($id);
 		return 'shop_order' == $post->post_type;
 	}
-	
-	
+
+
 }

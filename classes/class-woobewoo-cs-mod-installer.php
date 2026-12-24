@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Mod_Installer Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Mod_Installer {
     /**
      * Install new WooBeWoo_CS_Module into plugin.
      *
-     * @version 2.5.0
+     * @version 2.5.1
      *
      * @param string $module new WooBeWoo_CS_Module data (@see classes/tables/class-woobewoo-cs-table-modules.php)
      * @param string $path path to the main plugin file from what module is installed
@@ -28,17 +28,15 @@ class WooBeWoo_CS_Mod_Installer {
         $path = $path. WOOBEWOO_CS_DS. $module['code'];
         if(!empty($module) && !empty($path) && is_dir($path)) {
             if(self::isModule($path)) {
-                $filesMoved = false;
-                if(empty($module['ex_plug_dir']))
-                    $filesMoved = self::moveFiles($module['code'], $path);
-                else
-                    $filesMoved = true;     //Those modules doesn't need to move their files
-                if($filesMoved) {
+                $moduleFilesAvailable = ! empty( $module['ex_plug_dir'] ) ||
+                    is_dir( WOOBEWOO_CS_MODULES_DIR . $module['code'] );
+                if($moduleFilesAvailable) {
                     if(WooBeWoo_CS_Frame::_()->getTable('modules')->exists($module['code'], 'code')) {
                         WooBeWoo_CS_Frame::_()->getTable('modules')->delete(array('code' => $module['code']));
                     }
-					if($module['code'] != 'license')
+					if ( ! isset( $module['active'] ) ) {
 						$module['active'] = 0;
+					}
                     WooBeWoo_CS_Frame::_()->getTable('modules')->insert($module);
                     self::_runModuleInstall($module);
                     self::_installTables($module);
@@ -46,8 +44,8 @@ class WooBeWoo_CS_Mod_Installer {
                 } else {
 	                WooBeWoo_CS_Errors::push(
 						sprintf(
-							/* Translators: %s: Code. */
-							__( 'Move files for %s failed', 'woo-currency' ),
+							/* Translators: %s: Module code. */
+							__( 'Module files for %s are not available in the plugin module directory.', 'woo-currency' ),
 							$module['code']
 						),
 						WooBeWoo_CS_Errors::MOD_INSTALL
@@ -93,36 +91,6 @@ class WooBeWoo_CS_Mod_Installer {
     static public function isModule($path) {
         return true;
     }
-    /**
-     * Move files to plugin modules directory.
-     *
-     * @version 2.5.0
-     *
-     * @param string $code code for module
-     * @param string $path path from what module will be moved
-     * @return bool is success - true, else - false
-     */
-	static public function moveFiles( $code, $path ) {
-		if ( ! is_dir( WOOBEWOO_CS_MODULES_DIR . $code ) ) {
-			if ( wp_mkdir_p( WOOBEWOO_CS_MODULES_DIR . $code ) ) {
-				WooBeWoo_CS_Utils::copyDirectories( $path, WOOBEWOO_CS_MODULES_DIR . $code );
-
-				return true;
-			} else {
-				WooBeWoo_CS_Errors::push(
-					sprintf(
-						/* Translators: %s: Directory path. */
-						__( 'Cannot create module directory. Try to set permission to %s directory 755 or 777', 'woo-currency' ),
-						WOOBEWOO_CS_MODULES_DIR
-					)
-				);
-			}
-		} else {
-			return true;
-		}
-
-		return false;
-	}
     /**
      * _getPluginLocations.
      *
@@ -274,7 +242,7 @@ class WooBeWoo_CS_Mod_Installer {
                 }
             }
         }
-    } 
+    }
     /**
      * Display all errors for module installer, must be used ONLY if You realy need it.
      *
@@ -328,7 +296,7 @@ class WooBeWoo_CS_Mod_Installer {
      * @version 2.5.0
      */
     static public function _installTables($module, $action = 'install') {
-		$modDir = empty($module['ex_plug_dir']) ? 
+		$modDir = empty($module['ex_plug_dir']) ?
             WOOBEWOO_CS_MODULES_DIR. $module['code']. WOOBEWOO_CS_DS :
             WooBeWoo_CS_Utils::getPluginDir($module['ex_plug_dir']). $module['code']. WOOBEWOO_CS_DS;
         if(is_dir($modDir. 'tables')) {
