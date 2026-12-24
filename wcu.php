@@ -5,7 +5,9 @@
  * Version: 2.5.1-dev
  * Author: woobewoo
  * Author URI: https://woobewoo.com
- * WC tested up to: 11.3
+ * Requires at least: 6.1
+ * Requires PHP: 7.4
+ * WC tested up to: 11.4
  * Requires Plugins: woocommerce
  * Text Domain: woo-currency
  * Domain Path: /languages

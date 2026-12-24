@@ -1,7 +1,9 @@
 === Currency Switcher for WooCommerce by WBW ===
 Contributors: woobewoo
 Tags: currency switcher, multi currency, currency converter, currency, woocommerce
+Requires at least: 6.1
 Tested up to: 7.2
+Requires PHP: 7.4
 Stable tag: 2.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -233,6 +235,11 @@ The plugin only sends the currency codes and configured API key required to perf
 13. Admin panel. Custom Currencies
 
 == Changelog ==
+
+= 2.5.1 - 24/12/2026 =
+* Fix - Fixed missing decimal precision for the base currency. It now uses the WooCommerce price decimals setting (default: 2).
+* Dev - Set minimum requirements to WordPress 6.1 and PHP 7.4.
+* WC tested up to: 11.4.
 
 = 2.5.0 - 09/12/2026 =
 * Fix - Fixed Multisite activation leaving the wrong site context active.

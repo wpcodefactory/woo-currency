@@ -83,6 +83,7 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 			'title' => $wcCurrency,
 			'symbol' => $this->getCurrencySymbol($wcCurrency),
 			'show_cents' => $wcCurrency,
+			'decimals' => absint( get_option( 'woocommerce_price_num_decimals', 2 ) ),
 			'position' => $wcCurrencyPos,
 			'etalon' => 1,
 			'rate' => 1,
