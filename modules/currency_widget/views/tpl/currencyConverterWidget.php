@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 $btn_bg_color   = isset( $this->instance['btn_bg_color'] ) ? sanitize_hex_color( $this->instance['btn_bg_color'] ) : '#fafafa';
 $btn_bg_color_h = isset( $this->instance['btn_bg_color_h'] ) ? sanitize_hex_color( $this->instance['btn_bg_color_h'] ) : '#fafafa';
 $btn_txt_color  = isset( $this->instance['btn_txt_color'] ) ? sanitize_hex_color( $this->instance['btn_txt_color'] ) : '#000000';
-$layout         = $this->instance['layout'] ?? 'horizontal';
+$layout         = ! empty( $this->instance['layout'] ) ? $this->instance['layout'] : 'vertical';
 ?>
 	<style>
 		#wcuCurrencyConverterWidget_<?php echo absint( $this->randId ); ?>.wcuCurrencyConverterWidget .wcuExchangeIcon {
@@ -68,11 +68,6 @@ $layout         = $this->instance['layout'] ?? 'horizontal';
 <?php
 $width = woobewoo_cs_sanitize_css_width( $this->instance['width'] ?? '' );
 $styles['width'] = 'width: ' . $width . ';';
-
-if ( ! $this->moduleFlags ) {
-	$this->instance['layout']             = 'vertical';
-	$this->instance['show_flag_dropdown'] = false;
-}
 ?>
 
 	<div
@@ -89,8 +84,8 @@ if ( ! $this->moduleFlags ) {
 
 			<?php
 			if (
-				! empty( $this->instance['layout'] ) &&
-				( $this->instance['layout'] === 'vertical' )
+				! empty( $layout ) &&
+				$layout === 'vertical'
 			) { ?>
 				<div class="wcuCol-md-12 wcuCol-xs-12 wcuMargin">
 					<?php
@@ -200,114 +195,9 @@ if ( ! $this->moduleFlags ) {
 					?>
 				</div>
 
-			<?php } elseif (
-			$this->moduleFlags &&
-			! empty( $this->instance['layout'] ) &&
-			( $this->instance['layout'] === 'horizontal' )
-			) { ?>
-				<div class="wcuCol-md-5 wcuCol-xs-12 wcuMargin">
-					<?php
-					WooBeWoo_CS_Html::echo_escaped_html(
-						WooBeWoo_CS_Html::input(
-							"amount",
-							array(
-								'type'  => 'text',
-								'value' => 1,
-								'attrs' => 'style="width:100%;"',
-							)
-						)
-					);
-					?>
-					<?php
-					WooBeWoo_CS_Html::echo_escaped_html(
-						WooBeWoo_CS_Html::hidden(
-							"precision",
-							array(
-								'value' => 4,
-							)
-						)
-					);
-					?>
-					<?php
-					if (
-						$this->showFlags &&
-						isset( $this->instance['show_flag_dropdown'] ) &&
-						$this->instance['show_flag_dropdown'] !== 'false'
-					) {
-						?>
-						<select
-							name="currency_from"
-							class="wcuFlagsSelectBoxDropdown"
-						>
-							<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-								<option
-									<?php selected( $this->currentCurrency, $key ); ?>
-									value="<?php echo esc_attr( $key ); ?>"
-									title="<?php echo esc_html( $currency['flag'] ); ?>"
-								>
-									<?php echo esc_html( $currency['name'] ); ?>
-								</option>
-							<?php } ?>
-						</select>
-					<?php } else { ?>
-						<select name="currency_from">
-							<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-								<option
-									<?php selected( $this->currentCurrency, $key ); ?>
-									value="<?php echo esc_attr( $key ); ?>"
-								>
-									<?php echo esc_html( $currency['name'] ); ?>
-								</option>
-							<?php } ?>
-						</select>
-					<?php } ?>
-				</div>
-
-				<div class="wcuCol-md-2 wcuCol-xs-12 wcuMargin">
-					<div class="wcuExchangeIcon wcuExchangeIconHorizontal" style="text-align: center;"><i
-							class="fa fa-long-arrow-right" aria-hidden="true"></i></div>
-				</div>
-
-				<div class="wcuCol-md-5 wcuCol-xs-12 wcuMargin">
-					<?php
-					WooBeWoo_CS_Html::echo_escaped_html(
-						WooBeWoo_CS_Html::input(
-							'result',
-							array(
-								'type'  => 'text',
-								'value' => 1,
-								'attrs' => 'style="width:100%;"',
-							)
-						)
-					);
-					?>
-
-					<?php if ( $this->showFlags && isset( $this->instance['show_flag_dropdown'] ) && $this->instance['show_flag_dropdown'] !== 'false' ) { ?>
-						<select name="currency_to" class="wcuFlagsSelectBoxDropdown">
-							<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-								<option
-									<?php selected( $this->currentCurrency, $key ); ?>
-									value="<?php echo esc_attr( $key ); ?>"
-									title="<?php echo esc_html( $currency['flag'] ); ?>"
-								>
-									<?php echo esc_html( $currency['name'] ); ?>
-								</option>
-							<?php } ?>
-						</select>
-					<?php } else { ?>
-						<select name="currency_to">
-							<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-								<option
-									<?php selected( $this->currentCurrency, $key ); ?>
-									value="<?php echo esc_attr( $key ); ?>"
-								>
-									<?php echo esc_html( $currency['name'] ); ?>
-								</option>
-							<?php } ?>
-						</select>
-					<?php } ?>
-				</div>
-			<?php } ?>
+			<?php } else {
+				WooBeWoo_CS_Dispatcher::doAction( 'currencyConverterWidgetHorizontal', $this );
+			} ?>
 
 			<div class="wcuCol-md-12 wcuCol-xs-12 wcuMargin">
 				<?php

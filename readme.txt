@@ -240,6 +240,7 @@ The plugin only sends the currency codes and configured API key required to perf
 * Fix - Fixed missing decimal precision for the base currency. It now uses the WooCommerce price decimals setting (default: 2).
 * Dev - Set minimum requirements to WordPress 6.1 and PHP 7.4.
 * Dev - Security - Added CSS value sanitization and validation.
+* Dev - Moved the horizontal Currency Converter widget layout.
 * WC tested up to: 11.4.
 
 = 2.5.0 - 09/12/2026 =
