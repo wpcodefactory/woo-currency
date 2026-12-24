@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Switcher_View Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -14,7 +14,7 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
     /**
      * Retrieve main module functionality to display.
      *
-     * @version 2.5.0
+     * @version 2.5.1
      *
      * @param array $previewOptions
      * @param bool $isShortcode
@@ -76,15 +76,16 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
         $prepareParams = $currencyModule->getView()->_prepareOptionsParams( $options, $defOptions );
         WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadCoreJs();
 	    WooBeWoo_CS_Frame::_()->addStyle( 'frontend.switcher', $this->getModule()->getModPath() . 'css/frontend.switcher.css' );
-        $proModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions();
         $isProModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions( true );
         if ( ( $templateType === 'simple' ) && ( $templateTypeDesign === 'Dropdown' ) ) {
-            if ( !empty( $proModule ) ) {
-                return $proModule->getSimpleDropdown( $currencies, $currentCurrency, $designTab, $displayRulesTab, $prepareParams, $isShortcode, $mode );
-            } else {
-                $templateTypeDesign = 'Classic';
-                $templateTypeStyle  = '.classic';
-            }
+	        ob_start();
+	        WooBeWoo_CS_Dispatcher::doAction( 'currencySwitcherSimpleDropdown', array( $currencies, $currentCurrency, $designTab, $displayRulesTab, $prepareParams, $isShortcode, $mode ) );
+	        $simpleDropdown = ob_get_clean();
+	        if ( '' !== trim( (string) $simpleDropdown ) ) {
+		        return $simpleDropdown;
+	        }
+	        $templateTypeDesign = 'Classic';
+	        $templateTypeStyle  = '.classic';
         } elseif ($templateType == 'floating'){
             WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadSlimscroll();
         }
