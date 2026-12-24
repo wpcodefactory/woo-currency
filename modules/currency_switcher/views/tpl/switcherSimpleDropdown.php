@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - switcher Simple Dropdown
  *
- * @version 2.5.0
+ * @version 2.5.1
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -30,7 +30,7 @@ foreach($this->displayRulesTab as $p) {
 	.wcuCurrencySwitcher {
 		display:none !important;
 	}
-	@media ( <?php echo esc_attr( $show_on_screen_compare ) ?>:<?php echo esc_attr( $show_on_screen_value ) ?>px ) {
+	@media ( <?php echo esc_attr( $show_on_screen_compare ) ?>:<?php echo woobewoo_cs_sanitize_css_number( $show_on_screen_value ) . 'px'; ?> ) {
 		.wcuCurrencySwitcher {
 			display:inline-block !important;
 		}
@@ -38,28 +38,28 @@ foreach($this->displayRulesTab as $p) {
 
 	<?php if (!wp_is_mobile()) { ?>
 		.wcuCurrencySwitcher.left, .wcuCurrencySwitcher.right {
-			top: <?php echo (float) $vertical_offset_desktop . esc_attr( $vertical_offset_desktop_dimension ); ?> !important;
+			top: <?php echo woobewoo_cs_sanitize_css_number( $vertical_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_desktop_dimension ); ?> !important;
 		}
 		.wcuCurrencySwitcher.left {
-			left: <?php echo (float) $horizontal_offset_desktop . esc_attr( $horizontal_offset_desktop_dimension ); ?> !important;
+			left: <?php echo woobewoo_cs_sanitize_css_number( $horizontal_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $horizontal_offset_desktop_dimension ); ?> !important;
 		}
 		.wcuCurrencySwitcher.right {
-			right: <?php echo (float) $horizontal_offset_desktop . esc_attr( $horizontal_offset_desktop_dimension ); ?> !important;
+			right: <?php echo woobewoo_cs_sanitize_css_number( $horizontal_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $horizontal_offset_desktop_dimension ); ?> !important;
 		}
 	<?php } else { ?>
 		.wcuCurrencySwitcher.left, .wcuCurrencySwitcher.right {
-			top: <?php echo (float) $vertical_offset_mobile . esc_attr( $vertical_offset_mobile_dimension ); ?> !important;
+			top: <?php echo woobewoo_cs_sanitize_css_number( $vertical_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_mobile_dimension ); ?> !important;
 		}
 		.wcuCurrencySwitcher.left {
-			left: <?php echo (float) $horizontal_offset_mobile . esc_attr( $horizontal_offset_mobile_dimension ); ?> !important;
+			left: <?php echo woobewoo_cs_sanitize_css_number( $horizontal_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $horizontal_offset_mobile_dimension ); ?> !important;
 		}
 		.wcuCurrencySwitcher.right {
-			right: <?php echo (float) $horizontal_offset_mobile . esc_attr( $horizontal_offset_mobile_dimension ); ?> !important;
+			right: <?php echo woobewoo_cs_sanitize_css_number( $horizontal_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $horizontal_offset_mobile_dimension ); ?> !important;
 		}
 	<?php } ?>
 
 	.wcuCurrencySwitcher {
-		opacity: <?php echo (float) $simple_opacity_panel * 0.01; ?> !important;
+		opacity: <?php echo woobewoo_cs_sanitize_css_number( $simple_opacity_panel ) * 0.01; ?> !important;
 		transition:.4s;
 	}
 	.wcuCurrencySwitcher:hover {
@@ -67,52 +67,52 @@ foreach($this->displayRulesTab as $p) {
 	}
 
 	.wcuCurrencySwitcher li {
-		background-color: <?php echo esc_attr( $bg_color ); ?>;
-		color: <?php echo esc_attr( $txt_color ); ?>;
-		margin: <?php echo esc_attr( $icon_spacing ); ?>px;
+		background-color: <?php echo sanitize_hex_color( $bg_color ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color ); ?>;
+		margin: <?php echo woobewoo_cs_sanitize_css_number( $icon_spacing ); ?>px;
 	}
 	.wcuCurrencySwitcher li:hover {
-		background-color: <?php echo esc_attr( $bg_color_h ); ?>;
-		color: <?php echo esc_attr( $txt_color_h ); ?>;
+		background-color: <?php echo sanitize_hex_color( $bg_color_h ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color_h ); ?>;
 	}
 	.wcuCurrencySwitcher .wcuCurrent {
-		background-color: <?php echo esc_attr( $bg_color_cur ); ?>;
-		color: <?php echo esc_attr( $txt_color_cur ); ?>;
+		background-color: <?php echo sanitize_hex_color( $bg_color_cur ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color_cur ); ?>;
 	}
 	.wcuCurrencySwitcher.wcuCsdShowBorder_1 li {
-		border:1px solid <?php echo esc_attr( $bor_color );  ?>;
+		border:1px solid <?php echo sanitize_hex_color( $bor_color );  ?>;
 	}
 	.wcuCurrencySwitcher.wcuCsdShowBorder_1 li:last-child {
-		border-right:1px solid <?php echo esc_attr( $bor_color );  ?>;
+		border-right:1px solid <?php echo sanitize_hex_color( $bor_color );  ?>;
 	}
 	.wcuCurrencySwitcher.wcuCsdIconType_rectangular li {
-		border-radius: <?php echo (float) $border_radius . esc_attr( $border_radius_dimension );  ?>;
-		-moz-border-radius:  <?php echo (float) $border_radius . esc_attr( $border_radius_dimension );  ?>;
-		-webkit-border-radius:  <?php echo (float) $border_radius . esc_attr( $border_radius_dimension );  ?>;
+		border-radius: <?php echo woobewoo_cs_sanitize_css_number( $border_radius ) . woobewoo_cs_sanitize_css_unit( $border_radius_dimension );  ?>;
+		-moz-border-radius:  <?php echo woobewoo_cs_sanitize_css_number( $border_radius ) . woobewoo_cs_sanitize_css_unit( $border_radius_dimension );  ?>;
+		-webkit-border-radius:  <?php echo woobewoo_cs_sanitize_css_number( $border_radius ) . woobewoo_cs_sanitize_css_unit( $border_radius_dimension );  ?>;
 	}
 	.wcuCurrencySwitcher.wcuCsdToggleSwitcher_on_hover ul:hover li {
-		color: <?php echo esc_attr( $txt_color ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color ); ?>;
 	}
 	.wcuCsdToggleSwitcherClick ul li{
-		color: <?php echo esc_attr( $txt_color ); ?> !important;
+		color: <?php echo sanitize_hex_color( $txt_color ); ?> !important;
 	}
 	.wcuCurrencySwitcher ul:hover li.wcuCurrent {
-		color: <?php echo esc_attr( $txt_color_cur ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color_cur ); ?>;
 	}
 	.wcuCsdToggleSwitcherClick ul li.wcuCurrent{
-		color: <?php echo esc_attr( $txt_color_cur ); ?> !important;
+		color: <?php echo sanitize_hex_color( $txt_color_cur ); ?> !important;
 	}
 	.wcuCurrencySwitcher ul:hover li:hover {
-		color: <?php echo esc_attr( $txt_color_h ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color_h ); ?>;
 	}
 	.wcuCsdToggleSwitcherClick ul li:hover{
-		color: <?php echo esc_attr( $txt_color_h ); ?> !important;
+		color: <?php echo sanitize_hex_color( $txt_color_h ); ?> !important;
 	}
 	.wcuCurrencySwitcher.wcuCsdIconType_circle.wcuCsdShowBorder_1 ul li {
-		border-bottom:1px solid <?php echo esc_attr( $bor_color );  ?> !important;
+		border-bottom:1px solid <?php echo sanitize_hex_color( $bor_color );  ?> !important;
 	}
 	.wcuCurrencySwitcher.horizontal.wcuCsdShowBorder_1 li {
-		border-bottom:1px solid <?php echo esc_attr( $bor_color );  ?> !important;
+		border-bottom:1px solid <?php echo sanitize_hex_color( $bor_color );  ?> !important;
 	}
 
 <?php if ($show_on_screen) { ?>

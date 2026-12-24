@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Switcher Rotating
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -32,7 +32,7 @@ foreach($this->displayRulesTab as $p) {
 		display: none !important;
 	}
 
-	@media ( <?php echo esc_attr( $show_on_screen_compare ) ?>:<?php echo esc_attr( $show_on_screen_value ) ?>px ) {
+	@media ( <?php echo esc_attr( $show_on_screen_compare ) ?>:<?php echo woobewoo_cs_sanitize_css_number( $show_on_screen_value ) . 'px'; ?> ) {
 	.wcuCurrencySwitcher {
 		display: inline-block !important;
 	}
@@ -40,52 +40,52 @@ foreach($this->displayRulesTab as $p) {
 	<?php } ?>
 	<?php if ( ! wp_is_mobile() ) { ?>
 	.wcuCurrencySwitcher.left, .wcuCurrencySwitcher.right {
-		top: <?php echo (float) $vertical_offset_desktop . esc_attr( $vertical_offset_desktop_dimension ); ?> !important;
+		top: <?php echo woobewoo_cs_sanitize_css_number( $vertical_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_desktop_dimension ); ?> !important;
 	}
 
 	<?php } else { ?>
 	.wcuCurrencySwitcher.left, .wcuCurrencySwitcher.right {
-		top: <?php echo (float) $vertical_offset_mobile . esc_attr( $vertical_offset_mobile_dimension ); ?> !important;
+		top: <?php echo woobewoo_cs_sanitize_css_number( $vertical_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_mobile_dimension ); ?> !important;
 	}
 
 	<?php } ?>
 	.wcuCurrencySwitcher li {
-		background-color: <?php echo esc_attr( $bg_color ); ?>;
-		color: <?php echo esc_attr( $txt_color ); ?>;
-		border: 1px solid<?php echo esc_attr( $bor_color ); ?>;
+		background-color: <?php echo sanitize_hex_color( $bg_color ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color ); ?>;
+		border: 1px solid <?php echo sanitize_hex_color( $bor_color ); ?>;
 	}
 
 	.wcuCurrencySwitcher li:hover {
-		background-color: <?php echo esc_attr( $bg_color_h ); ?>;
-		color: <?php echo esc_attr( $txt_color_h ); ?>;
+		background-color: <?php echo sanitize_hex_color( $bg_color_h ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color_h ); ?>;
 	}
 
 	.wcuCurrencySwitcher .wcuCurrent {
-		background-color: <?php echo esc_attr( $bg_color_cur ); ?>;
-		color: <?php echo esc_attr( $txt_color_cur ); ?>;
+		background-color: <?php echo sanitize_hex_color( $bg_color_cur ); ?>;
+		color: <?php echo sanitize_hex_color( $txt_color_cur ); ?>;
 	}
 
 	.wcuCurrencySwitcher.wcuRotShowBorder_1 ul li {
-		border: 1px solid<?php echo esc_attr( $bor_color ); ?>;
+		border: 1px solid <?php echo sanitize_hex_color( $bor_color ); ?>;
 	}
 
 	.wcuCurrencySwitcher ul li span {
-		background-color: <?php echo esc_attr( $rot_block_bg_color ); ?>;
-		color: <?php echo esc_attr( $rot_block_txt_color ); ?>;
+		background-color: <?php echo sanitize_hex_color( $rot_block_bg_color ); ?>;
+		color: <?php echo sanitize_hex_color( $rot_block_txt_color ); ?>;
 	}
 
 	.wcuCurrencySwitcher ul li.wcuCurrent span {
-		background-color: <?php echo esc_attr( $rot_block_bg_color_cur ); ?>;
-		color: <?php echo esc_attr( $rot_block_txt_color_cur ); ?>;
+		background-color: <?php echo sanitize_hex_color( $rot_block_bg_color_cur ); ?>;
+		color: <?php echo sanitize_hex_color( $rot_block_txt_color_cur ); ?>;
 	}
 
 	.wcuCurrencySwitcher ul li:hover span {
-		background-color: <?php echo esc_attr( $rot_block_bg_color_h ); ?>;
-		color: <?php echo esc_attr( $rot_block_txt_color_h ); ?>;
+		background-color: <?php echo sanitize_hex_color( $rot_block_bg_color_h ); ?>;
+		color: <?php echo sanitize_hex_color( $rot_block_txt_color_h ); ?>;
 	}
 
 	.wcuCurrencySwitcher {
-		opacity: <?php echo (float) $simple_opacity_panel * 0.01; ?>;
+		opacity: <?php echo woobewoo_cs_sanitize_css_number( $simple_opacity_panel ) * 0.01; ?>;
 		transition: .4s;
 	}
 

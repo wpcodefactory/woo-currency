@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Switcher Floating
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -21,120 +21,110 @@ foreach ($this->displayRulesTab as $p) {
 ?>
 
 	<style>
-		<?php if ( $show_on_screen && $show_on_screen_compare && $show_on_screen_value ) {
-			?>
-		<?php if ( $show_on_screen_compare === 'less' ) {
-			$show_on_screen_compare = 'max-width';
-		} else {
-			$show_on_screen_compare = 'min-width';
-		} ?>
+		<?php if ( $show_on_screen && $show_on_screen_compare && $show_on_screen_value ) { ?>
+		<?php $show_on_screen_compare = $show_on_screen_compare === 'less' ? 'max-width' : 'min-width'; ?>
 		.wcuCurrencySwitcher {
 			display: none !important;
 		}
 
-		@media ( <?php echo esc_attr( $show_on_screen_compare ) ?>:<?php echo esc_attr( $show_on_screen_value ) ?>px ) {
-		.wcuCurrencySwitcher {
-			display: inline-block !important;
-		}
-
-		<?php
-	} ?>
-		<?php if ( ! wp_is_mobile() ) {
-			?>
+		@media ( <?php echo esc_attr( $show_on_screen_compare ) ?>:<?php echo woobewoo_cs_sanitize_css_number( $show_on_screen_value ) . 'px'; ?> ) {
+			.wcuCurrencySwitcher {
+				display: inline-block !important;
+			}
+		<?php } ?>
+		<?php if ( ! wp_is_mobile() ) { ?>
 		.wcuCurrencySwitcher.left, .wcuCurrencySwitcher.right {
-			top: <?php echo (float) $vertical_offset_desktop . esc_attr( $vertical_offset_desktop_dimension ); ?> !important;
+			top: <?php echo woobewoo_cs_sanitize_css_number( $vertical_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_desktop_dimension ); ?> !important;
 		}
 
 		.wcuCurrencySwitcher.top {
 			top: 0;
-			left: <?php echo (float) $horizontal_offset_desktop . esc_attr( $horizontal_offset_desktop_dimension ); ?> !important;
+			left: <?php echo woobewoo_cs_sanitize_css_number( $horizontal_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $horizontal_offset_desktop_dimension ); ?> !important;
 		}
 
 		.wcuCurrencySwitcher.bottom {
 			bottom: 0;
-			left: <?php echo (float) $horizontal_offset_desktop . esc_attr( $horizontal_offset_desktop_dimension ); ?> !important;
+			left: <?php echo woobewoo_cs_sanitize_css_number( $horizontal_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $horizontal_offset_desktop_dimension ); ?> !important;
 		}
 
-		<?php
-	} else {
-		?>
+		<?php } else { ?>
 		.wcuCurrencySwitcher.left, .wcuCurrencySwitcher.right {
-			top: <?php echo (float) $vertical_offset_mobile . esc_attr( $vertical_offset_mobile_dimension ); ?> !important;
+			top: <?php echo woobewoo_cs_sanitize_css_number( $vertical_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_mobile_dimension ); ?> !important;
 		}
 
 		.wcuCurrencySwitcher.top {
 			top: 0;
-			left: <?php echo (float) $horizontal_offset_mobile . esc_attr( $horizontal_offset_mobile_dimension ); ?> !important;
+			left: <?php echo woobewoo_cs_sanitize_css_number( $horizontal_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $horizontal_offset_mobile_dimension ); ?> !important;
 		}
 
 		.wcuCurrencySwitcher.bottom {
 			bottom: 0;
-			left: <?php echo (float) $horizontal_offset_mobile . esc_attr( $horizontal_offset_mobile_dimension ); ?> !important;
+			left: <?php echo woobewoo_cs_sanitize_css_number( $horizontal_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $horizontal_offset_mobile_dimension ); ?> !important;
 		}
 
 		<?php
 	} ?>
 		.wcuCurrencySwitcher .wcuHeader {
-			background-color: <?php echo esc_attr( $bg_color ); ?>;
-			background: <?php echo esc_attr( $bg_color ); ?>;
-			color: <?php echo esc_attr( $txt_color ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color ); ?>;
+			color: <?php echo sanitize_hex_color( $txt_color ); ?>;
 		}
 
 		.wcuCurrencySwitcher tr, .wcuCurrencySwitcher tr.wcuHeader:hover {
-			background-color: <?php echo esc_attr( $bg_color ); ?>;
-			background: <?php echo esc_attr( $bg_color ); ?>;
-			color: <?php echo esc_attr( $txt_color ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color ); ?>;
+			color: <?php echo sanitize_hex_color( $txt_color ); ?>;
 			border: none;
 		}
 
 		.wcuCurrencySwitcher table.wcuCurrencySwitcherFloatingTableCurrencies tr:hover td {
-			background-color: <?php echo esc_attr( $bg_color_h ); ?>;
-			background: <?php echo esc_attr( $bg_color_h ); ?>;
-			color: <?php echo esc_attr( $txt_color_h ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color_h ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color_h ); ?>;
+			color: <?php echo sanitize_hex_color( $txt_color_h ); ?>;
 		}
 
 		.wcuCurrencySwitcher table.wcuCurrencySwitcherFloatingTableCurrencies tr.wcuCurrent td, .wcuCurrencySwitcher table.wcuCurrencySwitcherFloatingTableButton tr td.wcuCurrent {
 			border: none;
-			background-color: <?php echo esc_attr( $bg_color_cur ); ?>;
-			background: <?php echo esc_attr( $bg_color_cur ); ?>;
-			color: <?php echo esc_attr( $txt_color_cur ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color_cur ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color_cur ); ?>;
+			color: <?php echo sanitize_hex_color( $txt_color_cur ); ?>;
 		}
 
 		.wcuCurrencySwitcher.wcuFloatShowBorder_1 {
-			border: 1px solid<?php echo esc_attr( $bor_color ); ?>;
+			border: 1px solid <?php echo sanitize_hex_color( $bor_color ); ?>;
 		}
 
 		.wcuCurrencySwitcher.wcuFloatToggleSwitcher_on_click .wcuCurrencySwitcherButtonClose {
-			background-color: <?php echo esc_attr( $bg_color ); ?>;
-			background: <?php echo esc_attr( $bg_color ); ?>;
-			color: <?php echo esc_attr( $txt_color ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color ); ?>;
+			color: <?php echo sanitize_hex_color( $txt_color ); ?>;
 			border: none;
 		}
 
 		.wcuCurrencySwitcher.wcuFloatToggleSwitcher_on_click .wcuCurrencySwitcherButtonClose:hover {
-			background-color: <?php echo esc_attr( $bg_color_h ); ?>;
-			background: <?php echo esc_attr( $bg_color_h ); ?>;
-			color: <?php echo esc_attr( $txt_color_h ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color_h ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color_h ); ?>;
+			color: <?php echo sanitize_hex_color( $txt_color_h ); ?>;
 		}
 
 		.wcuCurrencySwitcher table, .wcuCurrencySwitcher table.wcuCurrencySwitcherFloatingTableCurrencies tbody tr td, .wcuCurrencySwitcher table.wcuCurrencySwitcherFloatingTableButton tr td {
-			background-color: <?php echo esc_attr( $bg_color ); ?>;
-			background: <?php echo esc_attr( $bg_color ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color ); ?>;
 		}
 
 		#wcuCurrencySwitcherFloating {
-			background-color: <?php echo esc_attr( $bg_color ); ?>;
-			background: <?php echo esc_attr( $bg_color ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color ); ?>;
 		}
 
 		.wcuCurrencySwitcher table.wcuCurrencySwitcherFloatingTableButton tr td:hover {
-			background-color: <?php echo esc_attr( $bg_color_h ); ?>;
-			background: <?php echo esc_attr( $bg_color_h ); ?>;
-			color: <?php echo esc_attr( $txt_color_h ); ?>;
+			background-color: <?php echo sanitize_hex_color( $bg_color_h ); ?>;
+			background: <?php echo sanitize_hex_color( $bg_color_h ); ?>;
+			color: <?php echo sanitize_hex_color( $txt_color_h ); ?>;
 		}
 
 		.wcuFloatToggleSwitcher_full_size {
-			opacity: <?php echo esc_attr( $floating_opacity_panel ) * 0.01; ?>;
+			opacity: <?php echo woobewoo_cs_sanitize_css_number( $floating_opacity_panel ) * 0.01; ?>;
 			transition: .4s;
 		}
 
@@ -143,7 +133,7 @@ foreach ($this->displayRulesTab as $p) {
 		}
 
 		.wcuCurrencySwitcherButton {
-			opacity: <?php echo esc_attr( $floating_opacity_button ) * 0.01; ?>;
+			opacity: <?php echo woobewoo_cs_sanitize_css_number( $floating_opacity_button ) * 0.01; ?>;
 			transition: .4s;
 		}
 
@@ -152,7 +142,7 @@ foreach ($this->displayRulesTab as $p) {
 		}
 
 		.wcuFloatToggleSwitcherClick {
-			opacity: <?php echo esc_attr( $floating_opacity_panel ) * 0.01; ?>;
+			opacity: <?php echo woobewoo_cs_sanitize_css_number( $floating_opacity_panel ) * 0.01; ?>;
 			transition: .4s;
 		}
 
@@ -162,28 +152,37 @@ foreach ($this->displayRulesTab as $p) {
 
 		.wcuCurrencySwitcher .wcuCurrencySwitcherButton,
 		.wcuCurrencySwitcherFloatingTableButton tr td {
-			font-family: '<?php echo esc_attr( $floating_opening_btn_font ); ?>', sans-serif !important;
-			font-size: <?php echo (float) $floating_opening_btn_size; ?>px !important;
-		<?php if ( ! empty( $floating_opening_btn_bold ) ) { ?> font-weight: bold !important;
-		<?php } ?><?php if ( ! empty( $floating_opening_btn_italic ) ) { ?> font-style: italic !important;
-		<?php } ?>
+			font-family: '<?php echo woobewoo_cs_sanitize_css_font( $floating_opening_btn_font ); ?>', sans-serif !important;
+			font-size: <?php echo absint( $floating_opening_btn_size ); ?>px !important;
+			<?php if ( ! empty( $floating_opening_btn_bold ) ) { ?>
+			font-weight: bold !important;
+			<?php } ?>
+			<?php if ( ! empty( $floating_opening_btn_italic ) ) { ?>
+			font-style: italic !important;
+			<?php } ?>
 		}
 
 		.wcuCurrencySwitcher .wcuCurrencySwitcherFloatingTableCurrencies {
-			font-family: '<?php echo esc_attr( $floating_panel_txt_font ); ?>', sans-serif !important;
-			font-size: <?php echo (float) $floating_panel_txt_size; ?>px !important;
-		<?php if ( ! empty( $floating_panel_txt_bold ) ) { ?> font-weight: bold !important;
-		<?php } ?><?php if ( ! empty( $floating_panel_txt_italic ) ) { ?> font-style: italic !important;
-		<?php } ?>
+			font-family: '<?php echo woobewoo_cs_sanitize_css_font( $floating_panel_txt_font ); ?>', sans-serif !important;
+			font-size: <?php echo absint( $floating_panel_txt_size ); ?>px !important;
+			<?php if ( ! empty( $floating_panel_txt_bold ) ) { ?>
+			font-weight: bold !important;
+			<?php } ?>
+			<?php if ( ! empty( $floating_panel_txt_italic ) ) { ?>
+			font-style: italic !important;
+			<?php } ?>
 		}
 
 		.wcuCurrencySwitcher .wcuHeader {
-			font-family: '<?php echo esc_attr( $floating_panel_header_font ); ?>', sans-serif !important;
-			font-size: <?php echo (float) $floating_panel_header_size; ?>px !important;
-		<?php if ( ! empty( $floating_panel_header_bold ) ) { ?> font-weight: bold !important;
-		<?php } ?><?php if ( ! empty( $floating_panel_header_italic ) ) { ?> font-style: italic !important;
-		<?php } ?> color: <?php echo esc_attr( $floating_panel_header_txt_color ) ?> !important;
-			background: <?php echo esc_attr( $floating_panel_header_bg_color ) ?> !important;
+			font-family: '<?php echo woobewoo_cs_sanitize_css_font( $floating_panel_header_font ); ?>', sans-serif !important;
+			font-size: <?php echo absint( $floating_panel_header_size ); ?>px !important;
+			<?php if ( ! empty( $floating_panel_header_bold ) ) { ?>
+			font-weight: bold !important;
+			<?php } ?><?php if ( ! empty( $floating_panel_header_italic ) ) { ?>
+			font-style: italic !important;
+			<?php } ?>
+			color: <?php echo sanitize_hex_color( $floating_panel_header_txt_color ) ?> !important;
+			background: <?php echo sanitize_hex_color( $floating_panel_header_bg_color ) ?> !important;
 		}
 
 		<?php if ( $show_on_screen ) { ?>

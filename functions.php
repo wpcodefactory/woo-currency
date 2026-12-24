@@ -471,41 +471,68 @@ if ( ! function_exists( 'woobewoo_cs_esc_html_recursively' ) ) {
 	}
 }
 
-if ( ! function_exists( 'woobewoo_cs_sanitize_css_color' ) ) {
+if ( ! function_exists( 'woobewoo_cs_sanitize_css_number' ) ) {
 	/**
-	 * Sanitize a CSS color value.
+	 * Sanitize a numeric CSS value.
 	 *
-	 * Only well-formed hex, functional (rgb/rgba/hsl/hsla) and named colors are
-	 * allowed. Anything else falls back to $fallback. This prevents CSS
-	 * injection when a stored color is printed inside an inline <style> block.
-	 *
-	 * @version 2.5.0
-	 * @since   2.5.0
-	 *
-	 * @param mixed  $value    Value to sanitize.
-	 * @param string $fallback Value returned when $value is not a valid color.
-	 * @return string
+	 * @version 2.5.1
+	 * @since   2.5.1
 	 */
-	function woobewoo_cs_sanitize_css_color( $value, $fallback = '' ) {
+	function woobewoo_cs_sanitize_css_number( $value, $default = 0 ) {
+		if ( ! is_numeric( $value ) ) {
+			return $default;
+		}
+
+		return (float) $value;
+	}
+}
+
+if ( ! function_exists( 'woobewoo_cs_sanitize_css_unit' ) ) {
+	/**
+	 * Sanitize a CSS unit.
+	 *
+	 * @version 2.5.1
+	 * @since   2.5.1
+	 */
+	function woobewoo_cs_sanitize_css_unit( $value, $allowed = array( 'px', '%' ), $default = 'px' ) {
+		return in_array( $value, $allowed, true ) ? $value : $default;
+	}
+}
+
+if ( ! function_exists( 'woobewoo_cs_sanitize_css_font' ) ) {
+	/**
+	 * Sanitize a CSS font family.
+	 *
+	 * @version 2.5.1
+	 * @since   2.5.1
+	 */
+	function woobewoo_cs_sanitize_css_font( $value, $default = 'inherit' ) {
+		$value = trim( (string) $value );
+		if ( '' === $value || ! preg_match( '/^[a-zA-Z0-9\s,\-]+$/', $value ) ) {
+			return $default;
+		}
+		return $value;
+	}
+}
+
+if ( ! function_exists( 'woobewoo_cs_sanitize_css_width' ) ) {
+	/**
+	 * Sanitize a CSS width value.
+	 *
+	 * Only `auto` or a number followed by `px`, `%`, `em` or `rem` is
+	 * allowed. Anything else falls back to $default.
+	 *
+	 * @version 2.5.1
+	 * @since   2.5.1
+	 */
+	function woobewoo_cs_sanitize_css_width( $value, $default = '100%' ) {
 		if ( ! is_string( $value ) ) {
-			return $fallback;
+			return $default;
 		}
 		$value = trim( $value );
-		if ( '' === $value ) {
-			return $fallback;
+		if ( '' === $value || ! preg_match( '/^(?:auto|(?:\d+|\d*\.\d+)(?:px|%|em|rem))$/i', $value ) ) {
+			return $default;
 		}
-		// Hex: #rgb, #rgba, #rrggbb, #rrggbbaa.
-		if ( preg_match( '/^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $value ) ) {
-			return $value;
-		}
-		// Functional notations: rgb, rgba, hsl, hsla.
-		if ( preg_match( '/^(?:rgb|rgba|hsl|hsla)\(\s*[0-9a-zA-Z.,%\s\/\+\-]+\)$/', $value ) ) {
-			return $value;
-		}
-		// CSS named colors and global keywords.
-		if ( preg_match( '/^[a-zA-Z]+$/', $value ) ) {
-			return $value;
-		}
-		return $fallback;
+		return $value;
 	}
 }

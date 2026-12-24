@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Currency Converter Widget
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -10,9 +10,9 @@
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-$btn_bg_color   = isset( $this->instance['btn_bg_color'] ) ? woobewoo_cs_sanitize_css_color( $this->instance['btn_bg_color'], '#fafafa' ) : '#fafafa';
-$btn_bg_color_h = isset( $this->instance['btn_bg_color_h'] ) ? woobewoo_cs_sanitize_css_color( $this->instance['btn_bg_color_h'], '#fafafa' ) : '#fafafa';
-$btn_txt_color  = isset( $this->instance['btn_txt_color'] ) ? woobewoo_cs_sanitize_css_color( $this->instance['btn_txt_color'], '#000000' ) : '#000000';
+$btn_bg_color   = isset( $this->instance['btn_bg_color'] ) ? sanitize_hex_color( $this->instance['btn_bg_color'] ) : '#fafafa';
+$btn_bg_color_h = isset( $this->instance['btn_bg_color_h'] ) ? sanitize_hex_color( $this->instance['btn_bg_color_h'] ) : '#fafafa';
+$btn_txt_color  = isset( $this->instance['btn_txt_color'] ) ? sanitize_hex_color( $this->instance['btn_txt_color'] ) : '#000000';
 $layout         = $this->instance['layout'] ?? 'horizontal';
 ?>
 	<style>
@@ -53,12 +53,12 @@ $layout         = $this->instance['layout'] ?? 'horizontal';
 
 		<?php if ( $show_on_widths && $show_on_screen_value && in_array( $show_on_screen_compare, array( 'less', 'more' ), true ) ) { ?>
 
-		#wcuCurrencyConverterWidget_<?php echo esc_attr( $widget_id ); ?> {
+		#wcuCurrencyConverterWidget_<?php echo absint( $this->randId ); ?> {
 			display: none !important;
 		}
 
 		@media (<?php echo 'less' === $show_on_screen_compare ? 'max-width' : 'min-width'; ?>: <?php echo esc_attr( $show_on_screen_value ); ?>px) {
-			#wcuCurrencyConverterWidget_<?php echo esc_attr( $widget_id ); ?> {
+			#wcuCurrencyConverterWidget_<?php echo absint( $this->randId ); ?> {
 				display: block !important;
 			}
 		}
@@ -66,7 +66,8 @@ $layout         = $this->instance['layout'] ?? 'horizontal';
 	</style>
 
 <?php
-$styles['width'] = ! empty( $this->instance['width'] ) ? 'width: ' . $this->instance['width'] . ';' : 'width: 100%;';
+$width = woobewoo_cs_sanitize_css_width( $this->instance['width'] ?? '' );
+$styles['width'] = 'width: ' . $width . ';';
 
 if ( ! $this->moduleFlags ) {
 	$this->instance['layout']             = 'vertical';

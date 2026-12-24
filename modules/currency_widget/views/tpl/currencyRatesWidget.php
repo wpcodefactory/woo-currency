@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Currency Rates Widget
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -36,7 +36,8 @@ defined( 'ABSPATH' ) || exit;
 
 <?php
 $excluded = !empty($this->instance['exclude']) ? $this->instance['exclude'] : '';
-$styles['width'] = !empty($this->instance['width']) ? 'width: ' . $this->instance['width'] . ';' : 'width: 100%;';
+$width = woobewoo_cs_sanitize_css_width( $this->instance['width'] ?? '' );
+$styles['width'] = 'width: ' . $width . ';';
 
 if (!$this->moduleFlags) {
 	$this->instance['show_flag_dropdown'] = false;
