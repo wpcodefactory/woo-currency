@@ -32,7 +32,7 @@ foreach($this->displayRulesTab as $p) {
 		display: none !important;
 	}
 
-	@media ( <?php echo esc_attr( $show_on_screen_compare ) ?>:<?php echo woobewoo_cs_sanitize_css_number( $show_on_screen_value ) . 'px'; ?> ) {
+	@media ( <?php echo esc_attr( $show_on_screen_compare ) ?>:<?php echo esc_attr( woobewoo_cs_sanitize_css_number( $show_on_screen_value ) . 'px' ); ?> ) {
 	.wcuCurrencySwitcher {
 		display: inline-block !important;
 	}
@@ -40,12 +40,12 @@ foreach($this->displayRulesTab as $p) {
 	<?php } ?>
 	<?php if ( ! wp_is_mobile() ) { ?>
 	.wcuCurrencySwitcher.left, .wcuCurrencySwitcher.right {
-		top: <?php echo woobewoo_cs_sanitize_css_number( $vertical_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_desktop_dimension ); ?> !important;
+		top: <?php echo esc_attr( woobewoo_cs_sanitize_css_number( $vertical_offset_desktop ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_desktop_dimension ) ); ?> !important;
 	}
 
 	<?php } else { ?>
 	.wcuCurrencySwitcher.left, .wcuCurrencySwitcher.right {
-		top: <?php echo woobewoo_cs_sanitize_css_number( $vertical_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_mobile_dimension ); ?> !important;
+		top: <?php echo esc_attr( woobewoo_cs_sanitize_css_number( $vertical_offset_mobile ) . woobewoo_cs_sanitize_css_unit( $vertical_offset_mobile_dimension ) ); ?> !important;
 	}
 
 	<?php } ?>
@@ -85,7 +85,7 @@ foreach($this->displayRulesTab as $p) {
 	}
 
 	.wcuCurrencySwitcher {
-		opacity: <?php echo woobewoo_cs_sanitize_css_number( $simple_opacity_panel ) * 0.01; ?>;
+		opacity: <?php echo esc_attr( woobewoo_cs_sanitize_css_number( $simple_opacity_panel ) * 0.01 ); ?>;
 		transition: .4s;
 	}
 
