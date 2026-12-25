@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Html Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -574,10 +574,10 @@ class WooBeWoo_CS_Html {
 	/**
 	 * ajaxfile.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
     static public function ajaxfile($name, $params = array('url' => '', 'value' => '', 'fid' => '', 'buttonName' => '', 'class' => '')) {
-		WooBeWoo_CS_Frame::_()->addScript('ajaxupload', WOOBEWOO_CS_JS_PATH. 'ajaxupload.js');
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-ajaxupload', WOOBEWOO_CS_JS_PATH. 'ajaxupload.js');
         $out = '';
 		$params['class'] = isset($params['class']) ? $params['class'] : '';
         if(strpos($params['url'], 'pl='. WOOBEWOO_CS_CODE) === false)

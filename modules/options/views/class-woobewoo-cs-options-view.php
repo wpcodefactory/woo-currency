@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Options_View Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -101,7 +101,7 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View {
 	/**
 	 * getAdminPage.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	public function getAdminPage() {
 		$tabs = $this->getModule()->getTabs();
@@ -116,7 +116,7 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View {
 				$activeTab = $tab['child_of'];
 			}
 		}
-		WooBeWoo_CS_Frame::_()->addJSVar('adminOptionsWcu', 'wcuActiveTab', $activeTab);
+		WooBeWoo_CS_Frame::_()->addJSVar('woobewoo-cs-admin-options', 'wcuActiveTab', $activeTab);
 		$this->assign('tabs', $tabs);
 		$this->assign('activeTab', $activeTab);
 		$this->assign('content', $content);
@@ -142,10 +142,10 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View {
 	/**
 	 * getTabContent.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	public function getTabContent() {
-		WooBeWoo_CS_Frame::_()->addScript('admin.mainoptions', $this->getModule()->getModPath(). 'js/admin.mainoptions.js');
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-admin-mainoptions', $this->getModule()->getModPath(). 'js/admin.mainoptions.js');
 		return parent::getContent('optionsAdminMain');
 	}
 
@@ -181,10 +181,10 @@ class WooBeWoo_CS_Options_View extends WooBeWoo_CS_View {
 	/**
 	 * getSettingsTabContent.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	public function getSettingsTabContent() {
-		WooBeWoo_CS_Frame::_()->addScript('admin.settings', $this->getModule()->getModPath(). 'js/admin.settings.js');
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-admin-settings', $this->getModule()->getModPath(). 'js/admin.settings.js');
 		WooBeWoo_CS_Frame::_()->getModule('templates')->loadJqueryUi();
 
 		$options = WooBeWoo_CS_Frame::_()->getModule('options')->getAll();

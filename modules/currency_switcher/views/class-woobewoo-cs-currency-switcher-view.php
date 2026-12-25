@@ -75,7 +75,7 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
         $displayRulesTab = array_keys( $defOptions[ $moduleName ][ 'display_rules_tab' ] );
         $prepareParams = $currencyModule->getView()->_prepareOptionsParams( $options, $defOptions );
         WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadCoreJs();
-	    WooBeWoo_CS_Frame::_()->addStyle( 'frontend.switcher', $this->getModule()->getModPath() . 'css/frontend.switcher.css' );
+	    WooBeWoo_CS_Frame::_()->addStyle( 'woobewoo-cs-frontend-switcher', $this->getModule()->getModPath() . 'css/frontend.switcher.css' );
         $isProModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions( true );
         if ( ( $templateType === 'simple' ) && ( $templateTypeDesign === 'Dropdown' ) ) {
 	        ob_start();
@@ -89,8 +89,8 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
         } elseif ($templateType == 'floating'){
             WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadSlimscroll();
         }
-        WooBeWoo_CS_Frame::_()->addStyle( 'switcher.' . $templateType . $templateTypeStyle, $this->getModule()->getModPath() . 'css/switcher.' . $templateType . $templateTypeStyle . '.css' );
-        WooBeWoo_CS_Frame::_()->addScript( 'frontend.switcher', $this->getModule()->getModPath() . 'js/frontend.switcher.js' );
+        WooBeWoo_CS_Frame::_()->addStyle( 'woobewoo-cs-switcher.' . $templateType . $templateTypeStyle, $this->getModule()->getModPath() . 'css/switcher.' . $templateType . $templateTypeStyle . '.css' );
+        WooBeWoo_CS_Frame::_()->addScript( 'woobewoo-cs-frontend-switcher', $this->getModule()->getModPath() . 'js/frontend.switcher.js' );
         WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadFontAwesome();
         $this->assign( 'currencies', $currencies );
         $this->assign( 'currentCurrency', $currentCurrency );

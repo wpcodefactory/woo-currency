@@ -36,7 +36,7 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 		wp_enqueue_script('wp-color-picker');
 		wp_enqueue_style('wp-color-picker');
 
-		WooBeWoo_CS_Frame::_()->addScript( 'adminOptionsWcu', WOOBEWOO_CS_JS_PATH . 'admin.options.js', array(), false, true );
+		WooBeWoo_CS_Frame::_()->addScript( 'woobewoo-cs-admin-options', WOOBEWOO_CS_JS_PATH . 'admin.options.js', array(), false, true );
 	}
 	/**
 	 * registerWidget.

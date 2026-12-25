@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Promo_View Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -72,13 +72,13 @@ class WooBeWoo_CS_Promo_View extends WooBeWoo_CS_View {
 	/**
 	 * getOverviewTabContent.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	public function getOverviewTabContent() {
 		WooBeWoo_CS_Frame::_()->getModule('templates')->loadJqueryUi();
 		WooBeWoo_CS_Frame::_()->getModule('templates')->loadSlimscroll();
-		WooBeWoo_CS_Frame::_()->addScript('admin.overview', $this->getModule()->getModPath(). 'js/admin.overview.js');
-		WooBeWoo_CS_Frame::_()->addStyle('admin.overview', $this->getModule()->getModPath(). 'css/admin.overview.css');
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-admin-overview', $this->getModule()->getModPath(). 'js/admin.overview.js');
+		WooBeWoo_CS_Frame::_()->addStyle('woobewoo-cs-admin-overview', $this->getModule()->getModPath(). 'css/admin.overview.css');
 		$this->assign('mainLink', $this->getModule()->getMainLink());
 		$this->assign('faqList', $this->getFaqList());
 		$this->assign('serverSettings', $this->getServerSettings());

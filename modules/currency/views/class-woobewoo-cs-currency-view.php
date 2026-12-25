@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_View Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -142,7 +142,7 @@ class WooBeWoo_CS_Currency_View extends WooBeWoo_CS_View {
 	/**
 	 * getCurrencyTabContent.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	public function getCurrencyTabContent() {
 
@@ -167,13 +167,13 @@ class WooBeWoo_CS_Currency_View extends WooBeWoo_CS_View {
 		$currencies = array_merge(array(array()), $currencies);
 		WooBeWoo_CS_Frame::_()->getModule('templates')->loadBootstrapSimple();
 		WooBeWoo_CS_Frame::_()->getModule('templates')->loadFontAwesome();
-		WooBeWoo_CS_Frame::_()->addStyle('admin.currency', $module->getModPath() . 'css/admin.currency.css');
-		WooBeWoo_CS_Frame::_()->addScript('wp.tabs', WOOBEWOO_CS_JS_PATH. 'wp.tabs.js');
-		WooBeWoo_CS_Frame::_()->addScript('admin.currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'));
+		WooBeWoo_CS_Frame::_()->addStyle('woobewoo-cs-admin-currency', $module->getModPath() . 'css/admin.currency.css');
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-wp-tabs', WOOBEWOO_CS_JS_PATH. 'wp.tabs.js');
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-admin-currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'));
 
-		WooBeWoo_CS_Frame::_()->addScript('cookie.handler', WOOBEWOO_CS_JS_PATH. 'CookieHandler.js');
-		WooBeWoo_CS_Frame::_()->addScript('admin.currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'cookie.handler', 'currency.flag_handler'));
-		WooBeWoo_CS_Frame::_()->addJSVar('admin.currency', 'wcuCssPath', WOOBEWOO_CS_CSS_PATH);
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-cookie-handler', WOOBEWOO_CS_JS_PATH. 'CookieHandler.js');
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-admin-currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'woobewoo-cs-cookie-handler', 'woobewoo-cs-currency-flag-handler'));
+		WooBeWoo_CS_Frame::_()->addJSVar('woobewoo-cs-admin-currency', 'wcuCssPath', WOOBEWOO_CS_CSS_PATH);
 
 		$this->assign('curDbOpt', $module->currencyDbOpt);
 		$this->assign('optDbOpt', $module->optionsDbOpt);

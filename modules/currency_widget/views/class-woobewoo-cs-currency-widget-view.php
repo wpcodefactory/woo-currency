@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Widget_View Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  *
  * @author woobewoo
  */
@@ -19,14 +19,14 @@ class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 	/**
 	 * displayWidget.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	public function displayWidget($instance, $template) {
 		if(class_exists('WooCommerce')) {
 			wp_enqueue_script( 'wp-color-picker' );
 			wp_enqueue_style( 'wp-color-picker' );
 			WooBeWoo_CS_Frame::_()->getModule('templates')->loadCoreJs();
-			WooBeWoo_CS_Frame::_()->addScript( 'frontend-currency-widget', $this->getModule()->getModPath() . 'js/frontend-currency-widget.js' );
+			WooBeWoo_CS_Frame::_()->addScript( 'woobewoo-cs-frontend-currency-widget', $this->getModule()->getModPath() . 'js/frontend-currency-widget.js' );
 
 			$show = false;
 			$showOn = !empty($instance['show_on']) ? $instance['show_on'] : 'both';
@@ -84,7 +84,7 @@ class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 				$this->assign('randId', $randId);
 				$this->assign('currentCurrency', WooBeWoo_CS_Frame::_()->getModule('currency')->getCurrentCurrency());
 				WooBeWoo_CS_Frame::_()->getModule('templates')->loadFontAwesome();
-				WooBeWoo_CS_Frame::_()->addStyle('widget.' . $template, $this->getModule()->getModPath(). 'css/widget.' . $template . '.css');
+				WooBeWoo_CS_Frame::_()->addStyle('woobewoo-cs-widget.' . $template, $this->getModule()->getModPath(). 'css/widget.' . $template . '.css');
 
 				return parent::getContent($template . 'Widget');
 
@@ -95,10 +95,10 @@ class WooBeWoo_CS_Currency_Widget_View extends WooBeWoo_CS_View {
 	/**
 	 * addCommonAdminAssets.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	public function addCommonAdminAssets() {
-		WooBeWoo_CS_Frame::_()->addStyle('wcu.widgets', $this->getModule()->getModPath(). 'css/wcu.widgets.css');
+		WooBeWoo_CS_Frame::_()->addStyle('woobewoo-cs-widgets', $this->getModule()->getModPath(). 'css/wcu.widgets.css');
 	}
 	/**
 	 * addCommonValidation.
