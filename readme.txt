@@ -236,7 +236,7 @@ The plugin only sends the currency codes and configured API key required to perf
 
 == Changelog ==
 
-= 2.5.1 - 24/12/2026 =
+= 2.5.1 - 28/12/2026 =
 * Fix - Fixed missing decimal precision for the base currency. It now uses the WooCommerce price decimals setting (default: 2).
 * Dev - Set minimum requirements to WordPress 6.1 and PHP 7.4.
 * Dev - Security - Added CSS value sanitization and validation.

@@ -33,10 +33,20 @@ class WooBeWoo_CS_Currency_Widget extends WooBeWoo_CS_Module {
 	 * @version 2.5.1
 	 */
 	function enqueue_scripts($hook){
+		if ( ! in_array( $hook, array( 'widgets.php', 'customize.php' ), true ) ) {
+			return;
+		}
 		wp_enqueue_script('wp-color-picker');
 		wp_enqueue_style('wp-color-picker');
 
-		WooBeWoo_CS_Frame::_()->addScript( 'woobewoo-cs-admin-options', WOOBEWOO_CS_JS_PATH . 'admin.options.js', array(), false, true );
+		WooBeWoo_CS_Frame::_()->addScript(
+			'woobewoo-cs-admin-widget',
+			$this->getModPath() . 'js/admin.widget.js',
+			array( 'jquery', 'wp-color-picker' ),
+			WOOBEWOO_CS_VERSION,
+			false,
+			true
+		);
 	}
 	/**
 	 * registerWidget.
