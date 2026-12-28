@@ -849,22 +849,10 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * detectRobot.
 	 *
-	 * @version 2.4.0
+	 * @version 2.5.2
 	 */
 	public function detectRobot() {
-		if ( isset( $this->optionsPro['geoip_rules'] ) && ! empty( $this->optionsPro['geoip_rules']['default_for_robots'] ) ) {
-
-			$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
-
-			if (
-				'' !== $user_agent &&
-				preg_match( '/bot|crawl|slurp|spider|mediapartners/i', $user_agent )
-			) {
-				return true;
-			}
-		}
-
-		return false;
+		return (bool) WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_is_robot', false );
 	}
 
 	public function getCurrencyCodes() {
@@ -1449,7 +1437,7 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 	/**
 	 * drawModuleAjax.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.2
 	 */
 	public function drawModuleAjax( $moduleName, $data, $isPro = false ) {
 		$moduleName = isset( $moduleName ) ? $moduleName : '';
@@ -1469,11 +1457,9 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 
 			if ($moduleName === 'currency_switcher') {
 				$templateType = strtolower(isset( $data[ $moduleName ][ 'design_tab' ][ 'type' ] ) ? $data[ $moduleName ][ 'design_tab' ][ 'type' ] : '');
-				$templateTypeDesign = '';
 				$templateTypeStyle = '';
 				if ($templateType === 'simple') {
-					$templateTypeDesign = isset( $data[ $moduleName ][ 'design_tab' ][ 'design' ] ) ? $data[ $moduleName ][ 'design_tab' ][ 'design' ] : '';
-					$templateTypeStyle = strtolower(isset( $data[ $moduleName ][ 'design_tab' ][ 'design' ] ) ? '.' . $data[ $moduleName ][ 'design_tab' ][ 'design' ] : '');
+					$templateTypeStyle = '.classic';
 				}
 				$styleLink = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'css/switcher.' . $templateType . $templateTypeStyle . '.css';
 				$styleLink2 = WooBeWoo_CS_Frame::_()->getModule( $moduleName )->getModPath() . 'css/frontend.switcher.css';
@@ -1505,9 +1491,14 @@ class WooBeWoo_CS_Currency extends WooBeWoo_CS_Module {
 
 		return array(
 			'html'   => $resHtml,
-			'assets' => array(
-				'styles'  => $styles,
-				'scripts' => $scripts,
+			'assets' => WooBeWoo_CS_Dispatcher::applyFilters(
+				'woobewoo_cs_preview_assets',
+				array(
+					'styles'  => $styles,
+					'scripts' => $scripts,
+				),
+				$moduleName,
+				$data
 			),
 		);
 	}

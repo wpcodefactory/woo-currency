@@ -26,15 +26,6 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 				return WooBeWoo_CS_Frame::_()->getModule( 'currency_switcher' )->drawModule( array(), true );
 			}
 		);
-		$proModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions();
-		if ( ! empty( $proModule ) ) {
-			add_shortcode(
-				WOOBEWOO_CS_SHORTCODE_FRONTEND_SWITCHER_EXTENDED,
-				function () {
-					return WooBeWoo_CS_Frame::_()->getModule( 'currency_switcher' )->drawModule( true, true, 'extended' );
-				}
-			);
-		}
 	}
 
 	/**
@@ -59,7 +50,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 	 *
 	 * @return string
 	 */
-	public function drawModule( $previewOptions = array(), $isShortcode = false, $mode = '' ) {
+	public function drawModule( $previewOptions = array(), $isShortcode = false ) {
 		if ( $previewOptions ) {
 			$show = true;
 		} else {
@@ -67,7 +58,7 @@ class WooBeWoo_CS_Currency_Switcher extends WooBeWoo_CS_Module {
 		}
 
 		if ( $show ) {
-			return $this->getView()->getCurrencySwitcher( $previewOptions, $isShortcode, $mode );
+			return $this->getView()->getCurrencySwitcher( $previewOptions, $isShortcode );
 		} else {
 			return '';
 		}

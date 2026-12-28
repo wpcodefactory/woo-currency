@@ -21,7 +21,7 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
      *
      * @return string
      */
-	public function getCurrencySwitcher( $previewOptions = array(), $isShortcode = false, $mode = '') {
+	public function getCurrencySwitcher( $previewOptions = array(), $isShortcode = false ) {
 	    $currencyModule = WooBeWoo_CS_Frame::_()->getModule( 'currency' );
 	    $currencyModel  = $currencyModule->getModel();
 	    if ( ! $previewOptions || $isShortcode ) {
@@ -31,26 +31,16 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
 	    }
 	    $moduleName = 'currency_switcher';
 
-	    if ( 'extended' === $mode ) {
-		    $templateType       = 'simple';
-		    $templateTypeDesign = 'Dropdown';
-		    $templateTypeStyle  = '.dropdown';
-	    } else {
-		    $templateType       = strtolower( isset( $options[ $moduleName ]['design_tab']['type'] ) ? $options[ $moduleName ]['design_tab']['type'] : '' );
-		    $templateTypeDesign = '';
-		    $templateTypeStyle = '';
-	    }
+	    $templateType       = strtolower( isset( $options[ $moduleName ]['design_tab']['type'] ) ? $options[ $moduleName ]['design_tab']['type'] : '' );
+	    $templateTypeDesign = '';
+	    $templateTypeStyle  = '';
 
         switch ( $templateType ) {
             case 'simple':
-	            if ( 'extended' === $mode ) {
-		            $currencies = $this->getCurrenciesOpts( 'floating', array( 'name', 'symbol', 'flag' ) );
-	            } else {
-			            $templateTypeDesign = isset( $options[ $moduleName ]['design_tab']['design'] ) ? $options[ $moduleName ]['design_tab']['design'] : '';
-			            $templateTypeStyle  = strtolower( isset( $options[ $moduleName ]['design_tab']['design'] ) ? '.' . $options[ $moduleName ]['design_tab']['design'] : '' );
-		            if ( ! empty( $templateTypeDesign ) ) {
-			            $currencies = $this->getCurrenciesOpts( $options[ $moduleName ]['design_tab']['show'], 'name' );
-		            }
+	            $templateTypeDesign = isset( $options[ $moduleName ]['design_tab']['design'] ) ? $options[ $moduleName ]['design_tab']['design'] : '';
+	            $templateTypeStyle  = strtolower( isset( $options[ $moduleName ]['design_tab']['design'] ) ? '.' . $options[ $moduleName ]['design_tab']['design'] : '' );
+	            if ( ! empty( $templateTypeDesign ) ) {
+		            $currencies = $this->getCurrenciesOpts( $options[ $moduleName ]['design_tab']['show'], 'name' );
 	            }
                 break;
             case 'rotating':
@@ -76,10 +66,9 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
         $prepareParams = $currencyModule->getView()->_prepareOptionsParams( $options, $defOptions );
         WooBeWoo_CS_Frame::_()->getModule( 'templates' )->loadCoreJs();
 	    WooBeWoo_CS_Frame::_()->addStyle( 'woobewoo-cs-frontend-switcher', $this->getModule()->getModPath() . 'css/frontend.switcher.css' );
-        $isProModule = WooBeWoo_CS_Frame::_()->getModule( 'promo' )->getProOptions( true );
         if ( ( $templateType === 'simple' ) && ( $templateTypeDesign === 'Dropdown' ) ) {
 	        ob_start();
-	        WooBeWoo_CS_Dispatcher::doAction( 'currencySwitcherSimpleDropdown', array( $currencies, $currentCurrency, $designTab, $displayRulesTab, $prepareParams, $isShortcode, $mode ) );
+	        WooBeWoo_CS_Dispatcher::doAction( 'currencySwitcherSimpleDropdown', array( $currencies, $currentCurrency, $designTab, $displayRulesTab, $prepareParams, $isShortcode, '' ) );
 	        $simpleDropdown = ob_get_clean();
 	        if ( '' !== trim( (string) $simpleDropdown ) ) {
 		        return $simpleDropdown;
@@ -97,7 +86,6 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
         $this->assign( 'designTab', $designTab );
         $this->assign( 'displayRulesTab', $displayRulesTab );
         $this->assign( 'optionsParams', $prepareParams );
-        $this->assign( 'proModule', $isProModule );
         $this->assign( 'isShortcode', $isShortcode );
 
         return parent::getContent( 'switcher' . str_replace( ' ', '', ucwords( str_replace( '_', ' ', $templateType . $templateTypeDesign ) ) ) );
@@ -105,25 +93,17 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
     /**
      * getCurrenciesOpts.
      *
-     * @version 2.5.0
+     * @version 2.5.2
      */
     public function getCurrenciesOpts( $template, $options = '' )
     {
         $currencies = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getModel()->getCurrencies();
         $currencySymbols = WooBeWoo_CS_Frame::_()->getModule( 'currency' )->getCurrencySymbols();
 
-	    $hasFlags  = (bool) WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_has_flags', false );
-	    $flagsList = $hasFlags ? WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_get_flags_list', array() ) : array();
-
         $currenciesOpts = array();
         foreach ( $currencies as $c ) {
             switch ( $template ) {
-                case 'flags':
-                    $name = ( !empty( $c[ 'name' ] ) ) ? $c[ 'name' ] : '';
-                    $flag = ( !empty( $c[ 'flag' ] ) && !empty( $flagsList[ $c[ 'flag' ] ] ) ) ? $flagsList[ $c[ 'flag' ] ] : '';
-                    $currenciesOpts[ $c[ 'name' ] ] = !empty( $flag ) ? '<img src="' . $flag . '" alt="' . esc_attr($name) . '">' : $name;
-                    break;
-                case 'currency_codes':
+                default:
                     $name = ( !empty( $c[ 'name' ] ) ) ? $c[ 'name' ] : '';
                     $currenciesOpts[ $name ] = $name;
                     break;
@@ -134,26 +114,23 @@ class WooBeWoo_CS_Currency_Switcher_View extends WooBeWoo_CS_View {
                 case 'rotating':
                     $name = ( !empty( $c[ 'name' ] ) ) ? $c[ 'name' ] : '';
                     $title = ( !empty( $c[ 'title' ] ) ) ? $c[ 'title' ] : '';
-					$flag = ( !empty( $c[ 'flag' ] ) && !empty( $flagsList[ $c[ 'flag' ] ] ) ) ? '<img src="' .$flagsList[ $c[ 'flag' ] ]. '" alt="' . esc_attr($name) . '">' : $title;
                     $currenciesOpts[ $name ][ 'title' ] = $title;
-					$currenciesOpts[ $name ][ 'flag' ] = $flag;
                     $currenciesOpts[ $name ][ 'symbol' ] = ( !empty( $c[ 'symbol' ] ) && !empty( $currencySymbols[ $c[ 'symbol' ] ] ) ) ? $currencySymbols[ $c[ 'symbol' ] ] : '';
                     break;
                 case 'floating':
                     $name = ( !empty( $c[ 'name' ] ) ) ? $c[ 'name' ] : '';
                     $title = ( !empty( $c[ 'title' ] ) ) ? $c[ 'title' ] : '';
                     $symbol = ( !empty( $c[ 'symbol' ] ) && !empty( $currencySymbols[ $c[ 'symbol' ] ] ) ) ? $currencySymbols[ $c[ 'symbol' ] ] : '';
-                    $rate = ( !empty( $currencies[ $name ][ 'rate' ] ) ) ? $currencies[ $name ][ 'rate' ] : '';
-                    $flag = ( !empty( $c[ 'flag' ] ) && !empty( $flagsList[ $c[ 'flag' ] ] ) ) ? $flagsList[ $c[ 'flag' ] ] : '';
-                    $flag = !empty( $flag ) ? '<img src="' . $flag . '" alt="' . esc_attr($name) . '">' : $name;
+                    $values = array( 'name' => $name, 'title' => $title, 'symbol' => $symbol );
+                    $currenciesOpts[ $name ] = array();
                     foreach ( $options as $option ) {
-                        $currenciesOpts[ $name ][ $option ] = ${$option};
+                        if ( isset( $values[ $option ] ) ) {
+                            $currenciesOpts[ $name ][ $option ] = $values[ $option ];
+                        }
                     }
-                    break;
-                default:
                     break;
             }
         }
-        return $currenciesOpts;
+        return WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_switcher_currencies_opts', $currenciesOpts, $template, $options );
     }
 }

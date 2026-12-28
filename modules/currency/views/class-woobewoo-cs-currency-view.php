@@ -172,7 +172,7 @@ class WooBeWoo_CS_Currency_View extends WooBeWoo_CS_View {
 		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-admin-currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'));
 
 		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-cookie-handler', WOOBEWOO_CS_JS_PATH. 'CookieHandler.js');
-		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-admin-currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'woobewoo-cs-cookie-handler', 'woobewoo-cs-currency-flag-handler'));
+		WooBeWoo_CS_Frame::_()->addScript('woobewoo-cs-admin-currency', $module->getModPath() . 'js/admin.currency.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'woobewoo-cs-cookie-handler'));
 		WooBeWoo_CS_Frame::_()->addJSVar('woobewoo-cs-admin-currency', 'wcuCssPath', WOOBEWOO_CS_CSS_PATH);
 
 		$this->assign('curDbOpt', $module->currencyDbOpt);

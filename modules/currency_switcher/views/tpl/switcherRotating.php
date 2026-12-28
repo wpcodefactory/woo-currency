@@ -103,11 +103,7 @@ foreach($this->displayRulesTab as $p) {
 	<ul>
 		<?php if ($cur_currency_top) {?>
 			<li class="wcuCurrent" data-currency="<?php echo esc_attr( $this->currentCurrency ); ?>">
-				<?php if ( $this->proModule && isset( $show_flags_rotating ) && $show_flags_rotating ) {?>
-					<?php echo wp_kses_post( $this->currencies[$this->currentCurrency]['flag'] ); ?>
-				<?php } else { ?>
-					<?php echo esc_html( $this->currencies[$this->currentCurrency]['title'] );  ?>
-				<?php } ?>
+				<?php echo wp_kses_post( WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_rotating_label', esc_html( $this->currencies[ $this->currentCurrency ]['title'] ), $this->currentCurrency, $this->currencies[ $this->currentCurrency ], $this->optionsParams ) ); ?>
 				&nbsp;<span><?php echo esc_html( empty( $show_symbol_rotating ) ? $this->currentCurrency : $this->currencies[ $this->currentCurrency ]['symbol'] ); ?></span>
 	        </li>
 		<?php }?>
@@ -115,11 +111,7 @@ foreach($this->displayRulesTab as $p) {
 			<?php $current = $key == $this->currentCurrency ? 'wcuCurrent' : '';?>
 				<?php if ( ($cur_currency_top) && isset($current) && !empty($current) ) continue; ?>
 				<li class="<?php echo esc_attr( $current ); ?>" data-currency="<?php echo esc_html( $key ); ?>">
-					<?php if ( $this->proModule && isset( $show_flags_rotating ) && $show_flags_rotating ) {?>
-						<?php echo wp_kses_post( $currency['flag'] ); ?>
-					<?php } else { ?>
-						<?php echo esc_html( $currency['title'] ); ?>
-					<?php } ?>
+					<?php echo wp_kses_post( WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_rotating_label', esc_html( $currency['title'] ), $key, $currency, $this->optionsParams ) ); ?>
 					&nbsp;<span><?php echo esc_html( empty( $show_symbol_rotating ) ? $key : $currency['symbol'] ); ?></span>
 				</li>
 		<?php }?>

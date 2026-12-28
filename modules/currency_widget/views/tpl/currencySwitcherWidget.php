@@ -39,11 +39,6 @@ $width = woobewoo_cs_sanitize_css_width( $this->instance['width'] ?? '' );
 $formStyles = 'margin-bottom: 20px;';
 $formStyles .= 'width: ' . $width . ';';
 
-if ( ! $this->moduleFlags ) {
-	$this->instance['show_flag_dropdown'] = false;
-	$this->instance['show_as']            = 'dropdown';
-}
-
 ?>
 
 	<div id="wcuCurrencySwitcherWidget_<?php echo absint( $this->randId ); ?>" class="wcuCurrencySwitcherWidget" style="<?php echo esc_attr( $formStyles ); ?>">
@@ -52,66 +47,16 @@ if ( ! $this->moduleFlags ) {
 			<div style="margin-bottom: 10px;"><?php echo esc_html( $this->instance['title'] ); ?></div>
 		<?php } ?>
 
-		<?php
-		if (
-			$this->showFlags &&
-			(
-				( ! empty( $this->instance['show_flag_dropdown'] ) && $this->instance['show_flag_dropdown'] != 'false' ) ||
-				( isset( $this->instance['show_as'] ) && ( $this->instance['show_as'] === 'flags' ) )
-			)
-		) { ?>
-			<?php if ( isset( $this->instance['show_as'] ) && ( $this->instance['show_as'] === 'dropdown' ) && isset( $this->instance['show_flag_dropdown'] ) ) { ?>
-				<div class="wcuFlagsSelectBoxDropdownWrapper">
-					<select name="wcu_currency_switcher" class="wcuFlagsSelectBoxDropdown">
-						<?php
-						foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-							<?php $current = $key == $this->currentCurrency ? 'selected' : ''; ?>
-							<option
-								<?php selected($this->currentCurrency, $key) ?>
-								value="<?php echo esc_attr( $key ); ?>"
-								title="<?php echo esc_html( $currency['flag'] ); ?>"
-							>
-								<?php echo esc_html( $currency['name'] ); ?>
-							</option>
-						<?php } ?>
-					</select>
-				</div>
-
-			<?php } else { ?>
-
-				<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-					<?php $current = $key == $this->currentCurrency ? 'wcuCurrent' : ''; ?>
-					<?php if ( ! empty( $currency['flag'] ) ) { ?>
-						<img
-							class="wcuCurrencySwitcherWidgetShowAsFlag <?php echo esc_attr( $current ); ?>"
-							data-currency="<?php echo esc_attr( $key ); ?>"
-							src="<?php echo esc_url( $currency['flag'] ); ?>"
-						>
-					<?php } else { ?>
-						<span
-							class="wcuCurrencySwitcherWidgetShowAsFlag <?php echo esc_attr( $current ) ?>"
-							data-currency="<?php echo esc_attr( $key ); ?>"
-						>
-							<?php echo esc_html( $key ); ?>
-						</span>
-					<?php } ?>
-				<?php } ?>
-
+		<select name="wcu_currency_switcher">
+			<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
+				<option
+					<?php selected( $this->currentCurrency, $key ) ?>
+					value="<?php echo esc_attr( $key ); ?>"
+				>
+					<?php echo esc_html( $currency['name'] ); ?>
+				</option>
 			<?php } ?>
-
-		<?php } else { ?>
-			<select name="wcu_currency_switcher">
-				<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-					<?php $current = $key == $this->currentCurrency ? 'selected' : ''; ?>
-					<option
-						<?php selected( $this->currentCurrency, $key ) ?>
-						value="<?php echo esc_attr( $key ); ?>"
-					>
-						<?php echo esc_html( $currency['name'] ); ?>
-					</option>
-				<?php } ?>
-			</select>
-		<?php } ?>
+		</select>
 
 	</div>
 <?php

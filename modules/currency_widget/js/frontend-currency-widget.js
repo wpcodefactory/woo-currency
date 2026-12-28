@@ -1,7 +1,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Frontend Currency Widget JS
  *
- * @version 2.4.0
+ * @version 2.5.2
  * @since   2.4.0
  *
  * @author woobewoo
@@ -14,14 +14,6 @@ jQuery(document).ready(function ($) {
 
 		if (!select.length) {
 			return;
-		}
-
-		// Initialize flag dropdown.
-		if (
-			typeof $.fn.msDropDown === "function" &&
-			select.hasClass("wcuFlagsSelectBoxDropdown")
-		) {
-			select.msDropDown();
 		}
 
 		select.on("change", function () {
@@ -66,26 +58,10 @@ jQuery(document).ready(function ($) {
 		var widget = $(this);
 		var shell = widget.find(".wcuCurrencyConverterShell");
 
-		// Initialize flag dropdowns.
-		if (typeof $.fn.msDropDown === "function") {
-			widget.find(".wcuFlagsSelectBoxDropdown").each(function () {
-				var select = $(this);
-
-				if (!select.data("dd")) {
-					select.msDropDown();
-				}
-			});
-		}
-
 		// Set default destination currency.
 		var currencyTo = widget.find('select[name="currency_to"]');
 		if (currencyTo.length && currencyTo.find("option").length > 1) {
 			currencyTo.prop("selectedIndex", 1);
-
-			var handler = currencyTo.data("dd");
-			if (handler) {
-				handler.set("selectedIndex", 1);
-			}
 		}
 	});
 
@@ -99,19 +75,11 @@ jQuery(document).ready(function ($) {
 
 			button.toggleClass("wcuRotateAnimation");
 
-			if (button.hasClass("wcuExchangeIconHorizontal")) {
-				var from = widget.find('[name="amount"]');
-				var to = widget.find('[name="result"]');
+			var from = widget.find('[name="currency_from"]');
+			var to = widget.find('[name="currency_to"]');
 
-				from.attr("name", "result");
-				to.attr("name", "amount");
-			} else {
-				var from = widget.find('[name="currency_from"]');
-				var to = widget.find('[name="currency_to"]');
-
-				from.attr("name", "currency_to");
-				to.attr("name", "currency_from");
-			}
+			from.attr("name", "currency_to");
+			to.attr("name", "currency_from");
 		},
 	);
 
@@ -139,61 +107,12 @@ jQuery(document).ready(function ($) {
 });
 
 jQuery(document).ready(function ($) {
-	var wcuGlobalFlagsDD = window.wcuGlobalFlagsDD || 0;
-	window.wcuDDList = window.wcuDDList || {};
-
-	// Initialize each currency switcher widget.
+	// Currency selection.
 	$(".wcuCurrencySwitcherWidget").each(function () {
-		var widget = $(this);
-		var select = widget.find('[name="wcu_currency_switcher"]');
-
-		// Initialize flag dropdown.
-		if (
-			typeof $.fn.msDropDown === "function" &&
-			widget.find(".wcuFlagsSelectBoxDropdown").length
-		) {
-			widget.find(".wcuFlagsSelectBoxDropdown").each(function () {
-				var dropdown = $(this);
-
-				if (
-					!dropdown.attr("id") &&
-					!dropdown.closest(".ddOutOfVision").length
-				) {
-					wcuGlobalFlagsDD++;
-
-					var id = "wcuFlagsSelectBoxDropdown_" + wcuGlobalFlagsDD;
-					dropdown.attr("id", id);
-					window.wcuDDList[id] = dropdown.msDropDown().data("dd");
-				}
+		$(this)
+			.find('[name="wcu_currency_switcher"]')
+			.on("change", function () {
+				wcuUpdateUrlParam("currency", $(this).val());
 			});
-		}
-
-		// Currency selection.
-		select.on("change", function () {
-			wcuUpdateUrlParam("currency", $(this).val());
-		});
 	});
-
-	window.wcuGlobalFlagsDD = wcuGlobalFlagsDD;
-
-	// Select currency using flag images.
-	$(document).on("click", ".wcuCurrencySwitcherWidgetShowAsFlag", function () {
-		wcuUpdateUrlParam("currency", $(this).attr("data-currency"));
-	});
-
-	// Reinitialize flag dropdowns on window resize.
-	$(window)
-		.off("resize.wcuCurrencySwitcher")
-		.on("resize.wcuCurrencySwitcher", function () {
-			$.each(window.wcuDDList, function (id, handler) {
-				if (handler) {
-					handler.destroy();
-				}
-
-				var dropdown = $("#" + id);
-				if (dropdown.length && typeof $.fn.msDropDown === "function") {
-					window.wcuDDList[id] = dropdown.msDropDown().data("dd");
-				}
-			});
-		});
 });

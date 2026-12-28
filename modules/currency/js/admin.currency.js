@@ -1,7 +1,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Admin Currency JS
  *
- * @version 2.5.0
+ * @version 2.5.2
  *
  * @author woobewoo
  */
@@ -100,7 +100,6 @@ jQuery(document).ready(function ($) {
 				nameValue = $name.val();
 
 			$parent.find('[name="wcu_currencies[symbol][]"]').val(nameValue);
-			$parent.find('[name="wcu_currencies[flag][]"]').val(nameValue);
 
 			if (jQuery.trim($title.val()) == $name.data("value")) {
 				$title.val(nameValue);
@@ -470,30 +469,10 @@ jQuery(document).ready(function ($) {
 			}, 3000);
 			return true;
 		}
-
-		if (
-			typeof wcuRemoveCustomFlagArr != "undefined" &&
-			wcuRemoveCustomFlagArr != null
-		) {
-			jQuery.sendFormWcu({
-				data: {
-					mod: "flags",
-					action: "removeCustomlag",
-					data: wcuRemoveCustomFlagArr,
-				},
-				onSuccess: function (res) {
-					if (!res.error) {
-					}
-				},
-			});
-		}
 		return true;
 	});
 	// Validate Currencies TAB before Save END
 
-	if (jQuery(".wcuFlagsSelectBox").length > 0) {
-		jQuery(".wcuFlagsSelectBox").msDropDown();
-	}
 	jQuery(".wcuTabContentInner .wcuProPreviewLink").click(function (e) {
 		e.stopPropagation();
 	});

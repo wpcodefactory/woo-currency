@@ -190,9 +190,12 @@ foreach ($this->displayRulesTab as $p) {
 		<?php } ?>
 	</style>
 
-<?php if ( ($switcher_opening_button === 'flags') && !$this->proModule ) {
-    $switcher_opening_button = 'currency_codes';
-} ?>
+<?php
+$opening_buttons = WooBeWoo_CS_Dispatcher::applyFilters( 'woobewoo_cs_switcher_opening_buttons', array( 'currency_codes', 'currency_symbols', 'text' ) );
+if ( ! empty( $switcher_opening_button ) && ! in_array( $switcher_opening_button, $opening_buttons, true ) ) {
+	$switcher_opening_button = 'currency_codes';
+}
+?>
 
 <div
 	id="wcuCurrencySwitcherFloating"
@@ -227,7 +230,6 @@ foreach ($this->displayRulesTab as $p) {
                     <?php $current = $key == $this->currentCurrency ? 'wcuCurrent' : ''; ?>
                     <tr class="<?php echo esc_attr( $current )?>" data-currency="<?php echo esc_attr( $key ); ?>">
                         <?php foreach ($currency as $key => $option) { ?>
-                            <?php if ( ( ($key === 'flag') || ($key === 'rate') ) && !$this->proModule ) continue; ?>
                             <td>
 	                            <div class="wcuCurrencySwitcherFloatingDiv wcuCurrencySwitcherFloating_<?php echo esc_attr( $key ); ?>">
 		                            <?php echo wp_kses_post( $option ); ?>

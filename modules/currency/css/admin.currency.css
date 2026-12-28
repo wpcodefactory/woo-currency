@@ -371,13 +371,6 @@
 	display: none !important;
 }
 
-.wcuCurrencyItem .dd .ddChild li img {
-	padding: 0 6px 0 0;
-	width: 100%;
-	height: auto;
-	max-width: 24px;
-}
-
 #wpfooter #footer-left {
 	display: none;
 }

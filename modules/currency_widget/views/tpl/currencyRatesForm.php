@@ -72,7 +72,7 @@ $woobewoo_cs_pro_sup        = ! $woobewoo_cs_show_flags ? '<sup>PRO</sup>' : '';
 			array(
 				'attrs'   => "style='float:left; margin-top:0px; margin-right:5px;' id='" . esc_attr( $this->widget->get_field_id( 'show_flag_dropdown' ) ) . "' " . $woobewoo_cs_flags_Disabled . ' ',
 				'value'   => '1',
-				'checked' => ( $woobewoo_cs_flags_Disabled && isset( $this->data['show_flag_dropdown'] ) ) ? 'checked' : '',
+				'checked' => ( $woobewoo_cs_show_flags && isset( $this->data['show_flag_dropdown'] ) ) ? 'checked' : '',
 			)
 		)
 	);

@@ -180,14 +180,6 @@
 .wcuCurrencyConverterWidget .wcuCurrencyConverterShell .wcuMargin {
     margin-bottom: 10px;
 }
-.wcuCurrencyConverterWidget .wcuCurrencySwitcherWidgetShowAsFlag {
-    display:inline-block;
-    position:relative;
-    cursor:pointer;
-    opacity:.8;
-    width:32px;
-    height:32px;
-}
 .wcuCurrencyConverterWidget li:before {
     display:none !important;
 }
@@ -226,12 +218,6 @@
 }
 .theme-generatepress .wcuCurrencyConverterWidget.wcuCurrencyConverterWidget_vertical .wcuExchangeIcon {
 	margin-top: inherit !important;
-}
-.wcuCurrencyConverterWidget.wcuCurrencyConverterWidget_horizontal .wcuExchangeIcon {
-    margin-top: -8px;
-}
-.wcuCurrencyConverterWidget .ddcommon .ddTitle .ddTitleText img, .wcuCurrencyConverterWidget .dd .ddChild li img {
-    width:32px;
 }
 .wcuCol-row {
 	display:block;

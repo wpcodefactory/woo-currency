@@ -112,35 +112,16 @@ $styles['width'] = 'width: ' . $width . ';';
 					?>
 				</div>
 				<div class="wcuCol-md-5 wcuCol-xs-12 wcuMargin">
-					<?php
-					if (
-						$this->showFlags &&
-						isset( $this->instance['show_flag_dropdown'] ) && $this->instance['show_flag_dropdown'] !== 'false'
-					) { ?>
-						<select name="currency_from" class="wcuFlagsSelectBoxDropdown">
-							<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-								<?php $current = $key == $this->currentCurrency ? 'selected' : ''; ?>
-								<option
-									<?php selected( $this->currentCurrency, $key ); ?>
-									value="<?php echo esc_attr( $key ); ?>"
-									title="<?php echo esc_html( $currency['flag'] ); ?>"
-								>
-									<?php echo esc_html( $currency['name'] ); ?>
-								</option>
-							<?php } ?>
-						</select>
-					<?php } else { ?>
-						<select name="currency_from">
-							<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-								<option
-									<?php selected( $this->currentCurrency, $key ); ?>
-									value="<?php echo esc_attr( $key ); ?>"
-								>
-									<?php echo esc_html( $currency['name'] ); ?>
-								</option>
-							<?php } ?>
-						</select>
-					<?php } ?>
+					<select name="currency_from">
+						<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
+							<option
+								<?php selected( $this->currentCurrency, $key ); ?>
+								value="<?php echo esc_attr( $key ); ?>"
+							>
+								<?php echo esc_html( $currency['name'] ); ?>
+							</option>
+						<?php } ?>
+					</select>
 				</div>
 
 				<div class="wcuCol-md-2 wcuCol-xs-12 wcuMargin">
@@ -149,35 +130,16 @@ $styles['width'] = 'width: ' . $width . ';';
 				</div>
 
 				<div class="wcuCol-md-5 wcuCol-xs-12 wcuMargin">
-					<?php
-					if (
-						$this->showFlags &&
-						isset( $this->instance['show_flag_dropdown'] ) &&
-						$this->instance['show_flag_dropdown'] !== 'false'
-					) { ?>
-						<select name="currency_to" class="wcuFlagsSelectBoxDropdown">
-							<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-								<option
-									<?php selected( $this->currentCurrency, $key ); ?>
-									value="<?php echo esc_attr( $key ); ?>"
-									title="<?php echo esc_html( $currency['flag'] ); ?>"
-								>
-									<?php echo esc_html( $currency['name'] ); ?>
-								</option>
-							<?php } ?>
-						</select>
-					<?php } else { ?>
-						<select name="currency_to">
-							<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
-								<option
-									<?php selected( $this->currentCurrency, $key ); ?>
-									value="<?php echo esc_attr( $key ); ?>"
-								>
-									<?php echo esc_html( $currency['name'] ); ?>
-								</option>
-							<?php } ?>
-						</select>
-					<?php } ?>
+					<select name="currency_to">
+						<?php foreach ( $this->currenciesOpts as $key => $currency ) { ?>
+							<option
+								<?php selected( $this->currentCurrency, $key ); ?>
+								value="<?php echo esc_attr( $key ); ?>"
+							>
+								<?php echo esc_html( $currency['name'] ); ?>
+							</option>
+						<?php } ?>
+					</select>
 				</div>
 
 				<div class="wcuCol-md-12 wcuCol-xs-12 wcuMargin">

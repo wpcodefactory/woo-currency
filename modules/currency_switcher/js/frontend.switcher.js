@@ -1,7 +1,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - Frontend Switcher JS
  *
- * @version 2.5.0
+ * @version 2.5.2
  *
  * @author woobewoo
  */
@@ -14,11 +14,8 @@ jQuery(document).ready(function () {
 	}
 
 	var switcherSimpleClassic = jQuery("#wcuCurrencySwitcherSimpleClassic");
-	var switcherSimpleDropdown = jQuery(".wcuCurrencySwitcherSimpleDropdown");
 	var switcherRotating = jQuery("#wcuCurrencySwitcherRotating");
 	var switcherFloating = jQuery("#wcuCurrencySwitcherFloating");
-
-	jQuery("body").find(".ddChild").css("height", "auto");
 
 	if (switcherSimpleClassic.length) {
 		if (jQuery("#wpadminbar").length && switcherSimpleClassic.hasClass("top")) {
@@ -27,48 +24,12 @@ jQuery(document).ready(function () {
 		switcherSimpleClassic.find("li").on("click", function () {
 			if (
 				!isPreview &&
-				!jQuery(this).hasClass("wcuCurrent") &&
-				!jQuery(this).hasClass("wcuCurrencySwitcherSimpleDropdownClose")
+				!jQuery(this).hasClass("wcuCurrent")
 			) {
 				wcuUpdateUrlParam("currency", jQuery(this).data("currency"));
 			}
 		});
 		switcherSimpleClassic.show();
-	}
-
-	if (switcherSimpleDropdown.length) {
-		if (
-			jQuery("#wpadminbar").length &&
-			switcherSimpleDropdown.hasClass("top")
-		) {
-			switcherSimpleDropdown.css("top", "32px");
-		}
-		switcherSimpleDropdown.find("li").on("click", function () {
-			if (
-				!isPreview &&
-				!jQuery(this).hasClass("wcuCurrent") &&
-				!jQuery(this).hasClass("wcuCurrencySwitcherSimpleDropdownClose")
-			) {
-				wcuUpdateUrlParam("currency", jQuery(this).data("currency"));
-			}
-		});
-		switcherSimpleDropdown.show();
-		jQuery(".wcuCurrencySwitcherSimpleDropdown .wcuCurrent").click(
-			function (e) {
-				e.preventDefault();
-				var wrapper = jQuery(this).closest("div");
-				wrapper.addClass("wcuCsdToggleSwitcherClick");
-				return false;
-			},
-		);
-		jQuery(
-			".wcuCurrencySwitcherSimpleDropdown .wcuCurrencySwitcherSimpleDropdownClose",
-		).click(function (e) {
-			e.preventDefault();
-			var wrapper = jQuery(this).closest("div");
-			wrapper.removeClass("wcuCsdToggleSwitcherClick");
-			return false;
-		});
 	}
 
 	if (switcherRotating.length) {
@@ -109,8 +70,7 @@ jQuery(document).ready(function () {
 			.on("click", function () {
 				if (
 					!isPreview &&
-					!jQuery(this).hasClass("wcuCurrent") &&
-					!jQuery(this).hasClass("wcuCurrencySwitcherSimpleDropdownClose")
+					!jQuery(this).hasClass("wcuCurrent")
 				) {
 					wcuUpdateUrlParam("currency", jQuery(this).data("currency"));
 				}
@@ -140,10 +100,6 @@ jQuery(document).ready(function () {
 			}
 		});
 	}
-
-	jQuery(".dd").on("click", function (e) {
-		jQuery(this).find(".ddChild").css("height", "auto");
-	});
 
 	jQuery(".wcuCurrencySwitcherPopupClose").on("click", function (e) {
 		e.preventDefault();
@@ -182,7 +138,6 @@ function getCookie(cname) {
 }
 
 jQuery(document).ready(function ($) {
-	$(".ddChild").css("height", "auto");
 	var wcuTableBoxHeight = $("#wcuCurrencySwitcherFloating").height();
 	if (wcuTableBoxHeight > 250) {
 		$(".wcuCurrencySwitcherFloatingTableCurrenciesBox").slimScroll({
