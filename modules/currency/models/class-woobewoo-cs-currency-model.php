@@ -2,7 +2,7 @@
 /**
  * WBW Currency Switcher for WooCommerce - WooBeWoo_CS_Currency_Model Class
  *
- * @version 2.5.0
+ * @version 2.5.1
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -73,22 +73,27 @@ class WooBeWoo_CS_Currency_Model extends WooBeWoo_CS_Model {
 		return self::$savedCurrencies;
 	}
 
+	/**
+	 * getDefaultCurrency.
+	 *
+	 * @version 2.5.1
+	 */
 	public function getDefaultCurrency() {
 		$wcCurrency = get_option('woocommerce_currency', 'USD');
 		$wcCurrencyPos = get_option('woocommerce_currency_pos', 'left');
 		$currencies = array();
 
 		$currencies[$wcCurrency] = array(
-			'name' => $wcCurrency,
-			'title' => $wcCurrency,
-			'symbol' => $this->getCurrencySymbol($wcCurrency),
-			'show_cents' => $wcCurrency,
-			'decimals' => absint( get_option( 'woocommerce_price_num_decimals', 2 ) ),
-			'position' => $wcCurrencyPos,
-			'etalon' => 1,
-			'rate' => 1,
+			'name'        => $wcCurrency,
+			'title'       => $wcCurrency,
+			'symbol'      => $this->getCurrencySymbol($wcCurrency),
+			'show_cents'  => $wcCurrency,
+			'decimals'    => absint( get_option( 'woocommerce_price_num_decimals', 2 ) ),
+			'position'    => $wcCurrencyPos,
+			'etalon'      => 1,
+			'rate'        => 1,
 			'rate_custom' => '',
-			'sort_order' => 1,
+			'sort_order'  => 1,
 		);
 		return $currencies;
 	}

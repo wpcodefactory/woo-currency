@@ -842,6 +842,7 @@ class WooBeWoo_CS_Utils {
 		}
 		return false;
 	}
+
 	static public function isOrderType( $id ) {
 		if (self::isHPOS()) {
 			return 'shop_order' === \Automattic\WooCommerce\Utilities\OrderUtil::get_order_type($id);
@@ -849,6 +850,4 @@ class WooBeWoo_CS_Utils {
 		$post = get_post($id);
 		return 'shop_order' == $post->post_type;
 	}
-
-
 }
